@@ -8,6 +8,24 @@ import { FavoriteService } from '../../shared/favorite.service';
 import { JewelrySaleVariant, jewelryVariant, jewelryImageColor } from '../../shared/jewelry-order';
 import { JEWELRY_PRODUCTS } from '../../shared/content/jewelry-products';
 describe('Jewelry ordering flow', () => {
+    it('shows only the selected category across all six Shopify jewelry groups and honors material and color filters', async () => {
+        const groups: Array<[string,string]> = [["Women's Rings",'womens-rings'],["Men's Rings",'mens-rings'],['Couple Rings','couple-rings'],['Necklace','necklaces'],['Earrings','earrings'],['Bracelets','bracelets']];
+        sales.products.and.resolveTo(groups.map(([category,id])=>({id:'qa-'+id,shopifyHandle:'qa-'+id,name:category,category,price:9000,shape:'',source:'Shopify',images:[],variants:[
+            {id:'white-'+id,material:'18k',color:'white',amount:9000,currency:'THB',available:true},
+            {id:'yellow-'+id,material:'9k',color:'yellow',amount:5000,currency:'THB',available:true},
+        ]})));
+        const harness=await RouterTestingHarness.create();
+        for(const [category,id] of groups){
+            const page=await harness.navigateByUrl('/jewelry?category='+id+'&material=18k&color=white',JewelryCatalog);
+            await harness.fixture.whenStable();harness.detectChanges();
+            expect(page.cards().length).withContext(category).toBe(1);
+            expect(page.cards()[0].product.category).withContext(category).toBe(category);
+            expect(page.cardParams(page.cards()[0].product,'18k')).withContext(category).toEqual(jasmine.objectContaining({material:'18k',color:'white'}));
+            page.toggleColor('white');page.toggleColor('yellow');expect(page.cards().length).withContext(category+' mismatched variant').toBe(0);
+            page.toggleMaterial('9k');expect(page.cards().length).withContext(category+' multiselect').toBe(1);
+            page.clearFilters();expect(page.cards().length).withContext(category+' reset').toBe(6);
+        }
+    });
     it('shows bracelet material and color filters and carries the matching variant to direct ordering', async () => {
         const product={id:'bracelet-options',shopifyHandle:'bracelet-options',name:'Bracelet',category:'Bracelets',price:5000,shape:'',source:'Shopify',images:[],variants:[
             {id:'yellow-9k',material:'9k',color:'yellow',amount:5000,currency:'THB',available:true},

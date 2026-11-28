@@ -15,3 +15,8 @@ export function parseShopifySpecs(html: string): Record<string, string> {
   }
   return specs;
 }
+
+/** Resolve the declared origin consistently in the catalog and checkout. */
+export function shopifyDiamondOrigin(productType: string | undefined, specs: Record<string,string>): string {
+  return /lab|synthetic/i.test(specs.origin || productType || '') ? 'Lab-Grown Diamond' : 'Natural';
+}

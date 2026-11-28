@@ -1,6 +1,6 @@
 ﻿import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import { parseShopifySpecs } from './shopify-description';
+import { parseShopifySpecs, shopifyDiamondOrigin } from './shopify-description';
 import { shopifyJewelryOptions, shopifyJewelryCategory } from './shopify-jewelry';
 
 interface CheckoutItem {
@@ -294,7 +294,7 @@ export class ShopifyCheckoutService {
             ['_Color', specs.color],
             ['_Clarity', specs.clarity],
             ['Cut', specs.cut],
-            ['Origin', 'Natural'],
+            ['Origin', shopifyDiamondOrigin(diamond.productType, specs)],
             ['_Polish', specs.polish],
             ['_Symmetry', specs.symmetry],
             ['_Fluorescence', specs.fluorescence],

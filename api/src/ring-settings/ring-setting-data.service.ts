@@ -18,16 +18,18 @@ export class RingSettingDataService {
   ) {}
 
   async loadRingSettingRows(): Promise<RingSettingRow[]> {
+    // Share Shopify's catalog cache instead of extending stale data in a second cache.
+    if (this.shopifyCatalogService.isConfigured) {
+      return this.shopifyCatalogService.loadRingSettingRows();
+    }
     const now = Date.now();
     if (this.cache && now < this.cacheExpiresAt) {
       return this.cache;
     }
 
-    const rows = this.shopifyCatalogService.isConfigured
-      ? await this.shopifyCatalogService.loadRingSettingRows()
-      : await this.fetchFromSheet();
+    const rows = await this.fetchFromSheet();
     this.cache = rows;
-    this.cacheExpiresAt = now + (this.shopifyCatalogService.isConfigured ? 60_000 : CACHE_TTL_MS);
+    this.cacheExpiresAt = now + CACHE_TTL_MS;
     return rows;
   }
 
