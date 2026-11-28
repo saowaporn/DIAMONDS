@@ -1,20 +1,15 @@
 <main class="tr-theme">
   <div class="tr-container" style="padding-top: 32px; padding-bottom: 80px;">
-    <nav class="breadcrumbs tr-breadcrumb-slim">
-      <ol>
-        <li><a routerLink="/">Home</a></li>
-        <li class="current">Favorites</li>
-      </ol>
-    </nav>
+
 
     <div class="tr-section-title">
-      <div class="tr-eyebrow">Your Selections</div>
-      <h1>Favorites</h1>
+      <div class="tr-eyebrow">{{ 'Your Selections' | translate }}</div>
+      <h1>{{ 'Favorites' | translate }}</h1>
     </div>
 
     @if (favorites.items().length === 0) {
       <p class="tr-lede" style="text-align: center;">
-        No favorites saved yet. <a routerLink="/jewelry/engagement-ring">Start designing your ring</a>.
+        {{ 'No favorites saved yet.' | translate }} <a routerLink="/jewelry/engagement-ring">{{ 'Start designing your ring' | translate }}</a>.
       </p>
     } @else {
       <div class="tr-card" style="padding: 8px;">
@@ -30,17 +25,17 @@
                 <div class="tr-card-title" style="font-size: 16px;">{{ item.settingName || item.diamondTitle }}</div>
                 @if (item.settingName) {
                   <div class="tr-card-meta">
-                    {{ item.settingMaterialLabel }} &middot; {{ item.settingColorLabel }}
-                    @if (item.ringSize) { &middot; Size {{ item.ringSize }} }
+                    {{ (item.settingMaterialLabel) | translate }} {{ '&middot;' | translate }} {{ (item.settingColorLabel) | translate }}
+                    @if (item.ringSize) { {{ '&middot; Size' | translate }} {{ item.ringSize }} }
                   </div>
                   <div class="tr-card-meta">{{ item.diamondTitle }}</div>
                 }
-                <div class="tr-card-price">THB {{ formatPrice(item.totalPrice) }}</div>
+                <div class="tr-card-price">@if (item.requiresQuote) { {{ 'Quotation required' | translate }} } @else { {{ 'THB' | translate }} {{ formatPrice(item.totalPrice) }} }</div>
               </div>
             </button>
             <div style="display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0;">
-              <button type="button" class="tr-btn tr-btn-primary" (click)="moveToCart(item.id, $event)">Move to Bag</button>
-              <button type="button" class="tr-btn tr-btn-outline" (click)="remove(item.id)">Remove</button>
+              <button type="button" class="tr-btn tr-btn-primary" (click)="moveToCart(item.id, $event)">{{ 'Move to Bag' | translate }}</button>
+              <button type="button" class="tr-btn tr-btn-outline" (click)="remove(item.id)">{{ 'Remove' | translate }}</button>
             </div>
           </div>
         }

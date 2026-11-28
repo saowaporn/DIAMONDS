@@ -4,12 +4,7 @@
   } @else {
     <div class="tr-theme">
       <div class="container" style="padding-top: 24px;">
-        <nav class="breadcrumbs tr-breadcrumb-slim">
-          <ol>
-            <li><a routerLink="/">Home</a></li>
-            <li class="current">Diamonds</li>
-          </ol>
-        </nav>
+
       </div>
     </div>
   }
@@ -17,82 +12,84 @@
   <section id="product-list" class="product-list section">
     <div class="container" data-aos="fade-up" data-aos-delay="100">
       <div class="row my-3 g-3">
-        @if (!shapeLocked()) {
+        @if (!simpleFilters) {
           <div class="col-12">
             <div class="filter-card">
               <div class="filter-card__header">
-                <span>Shape</span>
-                <app-hint-button label="Shape guide">
+                <span>{{ 'Shape' | translate }}</span>
+                <app-hint-button [label]="'Shape guide' | translate">
                   <div class="tr-hint-diagram">
-                    <img src="/assets/img/hint/Shape.png" alt="Diamond shape guide">
+                    <img src="/assets/img/hint/Shape.jpg" [alt]="'Diamond shape guide' | translate">
                   </div>
                   <dl>
                     @for (g of shapeGuide; track g.key) {
-                      <dt>{{ g.label }}</dt>
-                      <dd>{{ g.description }}</dd>
+                      <dt>{{ (g.label) | translate }}</dt>
+                      <dd>{{ (g.description) | translate }}</dd>
                     }
                   </dl>
                 </app-hint-button>
+                <app-clear-filters (cleared)="clearFilters()" />
               </div>
               <div class="shape-selector" id="shape_filter">
                 <button id="shape_all" type="button" class="shape-option" data-shape="*">
-                  <span>All</span>
+                  <span>{{ 'All' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Round">
-                  <img src="/assets/img/product/jewelry_icon/Round.avif" alt="Round Shape Button">
-                  <span>Round</span>
+                  <img [src]="shapeIconPath('Round')" [alt]="'Round Shape Button' | translate">
+                  <span>{{ 'Round' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Oval">
-                  <img src="/assets/img/product/jewelry_icon/Oval.avif" alt="Oval Shape Button">
-                  <span>Oval</span>
+                  <img [src]="shapeIconPath('Oval')" [alt]="'Oval Shape Button' | translate">
+                  <span>{{ 'Oval' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Pear">
-                  <img src="/assets/img/product/jewelry_icon/Pear.avif" alt="Pear Shape Button">
-                  <span>Pear</span>
+                  <img [src]="shapeIconPath('Pear')" [alt]="'Pear Shape Button' | translate">
+                  <span>{{ 'Pear' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Emerald">
-                  <img src="/assets/img/product/jewelry_icon/Emerald.webp" alt="Emerald Shape Button">
-                  <span>Emerald</span>
+                  <img [src]="shapeIconPath('Emerald')" [alt]="'Emerald Shape Button' | translate">
+                  <span>{{ 'Emerald' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Marquise">
-                  <img src="/assets/img/product/jewelry_icon/Marquise.avif" alt="Marquise Shape Button">
-                  <span>Marquise</span>
+                  <img [src]="shapeIconPath('Marquise')" [alt]="'Marquise Shape Button' | translate">
+                  <span>{{ 'Marquise' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Radiant">
-                  <img src="/assets/img/product/jewelry_icon/Radiant.avif" alt="Radiant Shape Button">
-                  <span>Radiant</span>
+                  <img [src]="shapeIconPath('Radiant')" [alt]="'Radiant Shape Button' | translate">
+                  <span>{{ 'Radiant' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Cushion">
-                  <img src="/assets/img/product/jewelry_icon/Cushion.avif" alt="Cushion Shape Button">
-                  <span>Cushion</span>
+                  <img [src]="shapeIconPath('Cushion')" [alt]="'Cushion Shape Button' | translate">
+                  <span>{{ 'Cushion' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Asscher">
-                  <img src="/assets/img/product/jewelry_icon/Asscher.svg" alt="Asscher Shape Button">
-                  <span>Asscher</span>
+                  <img [src]="shapeIconPath('Asscher')" [alt]="'Asscher Shape Button' | translate">
+                  <span>{{ 'Asscher' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Heart">
-                  <img src="/assets/img/product/jewelry_icon/Heart.svg" alt="Heart Shape Button">
-                  <span>Heart</span>
+                  <img [src]="shapeIconPath('Heart')" [alt]="'Heart Shape Button' | translate">
+                  <span>{{ 'Heart' | translate }}</span>
                 </button>
                 <button type="button" class="shape-option" data-shape="Princess">
-                  <img src="/assets/img/product/jewelry_icon/Princess.svg" alt="Princess Shape Button">
-                  <span>Princess</span>
+                  <img [src]="shapeIconPath('Princess')" [alt]="'Princess Shape Button' | translate">
+                  <span>{{ 'Princess' | translate }}</span>
                 </button>
               </div>
             </div>
           </div>
         }
 
-        <div class="col-lg-4 col-md-6 col-12">
+        <div [class]="simpleFilters ? 'col-md-6 col-12' : 'col-lg-4 col-md-6 col-12'">
           <div class="filter-card">
             <div class="filter-card__header">
-              <span>Carat</span>
-              <app-hint-button label="Carat guide">
+              <span>{{ 'Carat' | translate }}</span>
+              <app-hint-button [label]="'Carat guide' | translate">
                 <div class="tr-hint-diagram">
-                  <img src="/assets/img/hint/Carat.png" alt="Carat guide">
+                  <img src="/assets/img/hint/Carat.jpg" [alt]="'Carat guide' | translate">
                 </div>
-                <p>Carat measures a diamond's weight, not its size (1 carat = 0.2 grams). Two diamonds with the same carat weight can still look different in size depending on how they're cut and proportioned.</p>
+                <p>{{ 'Carat measures a diamond\'s weight, not its size (1 carat = 0.2 grams). Two diamonds with the same carat weight can still look different in size depending on how they\'re cut and proportioned.' | translate }}</p>
               </app-hint-button>
+              @if (simpleFilters) { <app-clear-filters (cleared)="clearFilters()" /> }
             </div>
             <div class="range-slider">
               <div class="range-slider__track">
@@ -104,66 +101,37 @@
               </div>
             </div>
             <div class="minmax-row">
-              <div class="minmax-field"><label for="carat_min">Min</label><input id="carat_min" type="number"></div>
+              <div class="minmax-field"><label for="carat_min">{{ 'Min' | translate }}</label><input id="carat_min" type="number"></div>
               <div class="minmax-separator">&#8212;</div>
-              <div class="minmax-field"><label for="carat_max">Max</label><input id="carat_max" type="number"></div>
+              <div class="minmax-field"><label for="carat_max">{{ 'Max' | translate }}</label><input id="carat_max" type="number"></div>
             </div>
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-6 col-12">
-          <div class="filter-card">
-            <div class="filter-card__header">
-              <span>Price</span>
-            </div>
-            <div class="range-slider">
-              <div class="range-slider__track">
-                <div id="price_slider_fill" class="range-slider__fill"></div>
-              </div>
-              <div class="range-slider__inputs">
-                <input id="price_min_range" type="range">
-                <input id="price_max_range" type="range">
-              </div>
-            </div>
-            <div class="minmax-row mb-0">
-              <div class="minmax-field">
-                <label for="price_min">From</label>
-                <div class="input-currency-wrapper">
-                  <span class="input-currency-prefix">THB</span>
-                  <input id="price_min" type="number" placeholder="0">
-                </div>
-              </div>
-              <div class="minmax-separator">&#8212;</div>
-              <div class="minmax-field">
-                <label for="price_max">To</label>
-                <div class="input-currency-wrapper">
-                  <span class="input-currency-prefix">THB</span>
-                  <input id="price_max" type="number">
-                </div>
-              </div>
-            </div>
-          </div>
+        <div [class]="simpleFilters ? 'col-md-6 col-12' : 'col-lg-4 col-md-6 col-12'">
+          <app-price-range-filter [min]="priceRange().min" [max]="priceRange().max" (rangeChange)="setPriceRange($event)" />
         </div>
 
+        @if (!simpleFilters) {
         <div class="col-lg-4 col-md-12 col-12">
           <div class="filter-card">
             <div class="filter-card__header">
-              <span>Certificate</span>
-              <app-hint-button label="Certificate guide">
+              <span>{{ 'Certificate' | translate }}</span>
+              <app-hint-button [label]="'Certificate guide' | translate">
                 <dl>
                   @for (g of certificateGuide; track g.key) {
-                    <dt>{{ g.label }}</dt>
-                    <dd>{{ g.description }}</dd>
+                    <dt>{{ (g.label) | translate }}</dt>
+                    <dd>{{ (g.description) | translate }}</dd>
                   }
                 </dl>
-                <p style="margin-top: 10px;">Selecting "ANY" simply includes diamonds from every lab instead of narrowing to one.</p>
+                <p style="margin-top: 10px;">{{ 'Selecting "ANY" simply includes diamonds from every lab instead of narrowing to one.' | translate }}</p>
               </app-hint-button>
             </div>
             <div class="cert-grid">
-              <button class="cert-btn active" data-value="ANY">ANY</button>
-              <button class="cert-btn" data-value="GIA">GIA</button>
-              <button class="cert-btn" data-value="IGI">IGI</button>
-              <button class="cert-btn" data-value="HRD">HRD</button>
+              <button class="cert-btn active" data-value="ANY">{{ 'ANY' | translate }}</button>
+              <button class="cert-btn" data-value="GIA">{{ 'GIA' | translate }}</button>
+              <button class="cert-btn" data-value="IGI">{{ 'IGI' | translate }}</button>
+              <button class="cert-btn" data-value="HRD">{{ 'HRD' | translate }}</button>
             </div>
           </div>
         </div>
@@ -171,15 +139,15 @@
         <div class="col-lg-4 col-md-6 col-12 filter-col--auto">
           <div class="filter-card">
             <div class="filter-card__header">
-              <span>Clarity</span>
-              <app-hint-button label="Clarity guide">
+              <span>{{ 'Clarity' | translate }}</span>
+              <app-hint-button [label]="'Clarity guide' | translate">
                 <div class="tr-hint-diagram">
-                  <img src="/assets/img/hint/Carity.png" alt="Clarity guide">
+                  <img src="/assets/img/hint/Carity.jpg" [alt]="'Clarity guide' | translate">
                 </div>
                 <dl>
                   @for (g of clarityGuide; track g.key) {
-                    <dt>{{ g.label }}</dt>
-                    <dd>{{ g.description }}</dd>
+                    <dt>{{ (g.label) | translate }}</dt>
+                    <dd>{{ (g.description) | translate }}</dd>
                   }
                 </dl>
               </app-hint-button>
@@ -200,15 +168,15 @@
         <div class="col-lg-4 col-md-6 col-12">
           <div class="filter-card">
             <div class="filter-card__header">
-              <span>Cut</span>
-              <app-hint-button label="Cut guide">
+              <span>{{ 'Cut' | translate }}</span>
+              <app-hint-button [label]="'Cut guide' | translate">
                 <div class="tr-hint-diagram">
-                  <img src="/assets/img/hint/Cut.png" alt="Cut guide">
+                  <img src="/assets/img/hint/Cut.jpg" [alt]="'Cut guide' | translate">
                 </div>
                 <dl>
                   @for (g of cutGuide; track g.key) {
-                    <dt>{{ g.label }}</dt>
-                    <dd>{{ g.description }}</dd>
+                    <dt>{{ (g.label) | translate }}</dt>
+                    <dd>{{ (g.description) | translate }}</dd>
                   }
                 </dl>
               </app-hint-button>
@@ -229,15 +197,15 @@
         <div class="col-lg-4 col-md-12 col-12 filter-col--auto">
           <div class="filter-card">
             <div class="filter-card__header">
-              <span>Color</span>
-              <app-hint-button label="Color guide">
+              <span>{{ 'Color' | translate }}</span>
+              <app-hint-button [label]="'Color guide' | translate">
                 <div class="tr-hint-diagram">
-                  <img src="/assets/img/hint/Color.png" alt="Color guide">
+                  <img src="/assets/img/hint/Color.jpg" [alt]="'Color guide' | translate">
                 </div>
                 <dl>
                   @for (g of colorGuide; track g.key) {
-                    <dt>{{ g.label }}</dt>
-                    <dd>{{ g.description }}</dd>
+                    <dt>{{ (g.label) | translate }}</dt>
+                    <dd>{{ (g.description) | translate }}</dd>
                   }
                 </dl>
               </app-hint-button>
@@ -254,13 +222,15 @@
             <div id="color_scale_labels" class="slider-labels"></div>
           </div>
         </div>
+        }
       </div>
 
+      @if (!simpleFilters) {
       <div class="row">
         <div class="col-12 more-detail-toggle">
           <button id="more_detail_btn" class="more-detail-btn" type="button" aria-expanded="false"
             aria-controls="advanced_filters">
-            <span id="more_detail_text">More Detail</span>
+            <span id="more_detail_text">{{ 'More Detail' | translate }}</span>
             <i class="bi bi-chevron-down"></i>
           </button>
         </div>
@@ -271,15 +241,15 @@
           <div class="col-lg-3 col-md-6 col-12">
             <div class="filter-card">
               <div class="filter-card__header">
-                <span>Polish</span>
-                <app-hint-button label="Polish guide">
+                <span>{{ 'Polish' | translate }}</span>
+                <app-hint-button [label]="'Polish guide' | translate">
                   <div class="tr-hint-diagram">
-                    <img src="/assets/img/hint/Polish.png" alt="Polish guide">
+                    <img src="/assets/img/hint/Polish.jpg" [alt]="'Polish guide' | translate">
                   </div>
                   <dl>
                     @for (g of polishGuide; track g.key) {
-                      <dt>{{ g.label }}</dt>
-                      <dd>{{ g.description }}</dd>
+                      <dt>{{ (g.label) | translate }}</dt>
+                      <dd>{{ (g.description) | translate }}</dd>
                     }
                   </dl>
                 </app-hint-button>
@@ -300,15 +270,15 @@
           <div class="col-lg-3 col-md-6 col-12">
             <div class="filter-card">
               <div class="filter-card__header">
-                <span>Symmetry</span>
-                <app-hint-button label="Symmetry guide">
+                <span>{{ 'Symmetry' | translate }}</span>
+                <app-hint-button [label]="'Symmetry guide' | translate">
                   <div class="tr-hint-diagram">
-                    <img src="/assets/img/hint/Symmetry.png" alt="Symmetry guide">
+                    <img src="/assets/img/hint/Symmetry.jpg" [alt]="'Symmetry guide' | translate">
                   </div>
                   <dl>
                     @for (g of symmetryGuide; track g.key) {
-                      <dt>{{ g.label }}</dt>
-                      <dd>{{ g.description }}</dd>
+                      <dt>{{ (g.label) | translate }}</dt>
+                      <dd>{{ (g.description) | translate }}</dd>
                     }
                   </dl>
                 </app-hint-button>
@@ -329,15 +299,15 @@
           <div class="col-lg-6 col-md-12 col-12">
             <div class="filter-card">
               <div class="filter-card__header">
-                <span>Fluorescence</span>
-                <app-hint-button label="Fluorescence guide">
+                <span>{{ 'Fluorescence' | translate }}</span>
+                <app-hint-button [label]="'Fluorescence guide' | translate">
                   <div class="tr-hint-diagram">
-                    <img src="/assets/img/hint/Florescence.png" alt="Fluorescence guide">
+                    <img src="/assets/img/hint/Florescence.jpg" [alt]="'Fluorescence guide' | translate">
                   </div>
                   <dl>
                     @for (g of fluorescenceGuide; track g.key) {
-                      <dt>{{ g.label }}</dt>
-                      <dd>{{ g.description }}</dd>
+                      <dt>{{ (g.label) | translate }}</dt>
+                      <dd>{{ (g.description) | translate }}</dd>
                     }
                   </dl>
                 </app-hint-button>
@@ -360,12 +330,12 @@
           <div class="col-lg-3 col-md-6 col-12">
             <div class="filter-card">
               <div class="filter-card__header">
-                <span>Table %</span>
-                <app-hint-button label="Table % guide">
+                <span>{{ 'Table %' | translate }}</span>
+                <app-hint-button [label]="'Table % guide' | translate">
                   <div class="tr-hint-diagram">
-                    <img src="/assets/img/hint/Table.png" alt="Table % diagram">
+                    <img src="/assets/img/hint/Table.jpg" [alt]="'Table % diagram' | translate">
                   </div>
-                  <p>The table is the flat facet on the top of a diamond. Table % compares its width to the diamond's overall width. Different table proportions can affect how a diamond reflects light; commonly referenced ranges (for example, roughly 54–62% on round diamonds) are general guidance rather than a strict rule, and can vary by shape.</p>
+                  <p>{{ 'The table is the flat facet on the top of a diamond. Table % compares its width to the diamond\'s overall width. Different table proportions can affect how a diamond reflects light; commonly referenced ranges (for example, roughly 54–62% on round diamonds) are general guidance rather than a strict rule, and can vary by shape.' | translate }}</p>
                 </app-hint-button>
               </div>
               <div class="range-slider range-slider--with-bubbles">
@@ -387,9 +357,9 @@
                 <span class="end">90%</span>
               </div>
               <div class="minmax-row">
-                <div class="minmax-field"><label for="table_min">Min %</label><input id="table_min" type="number"></div>
+                <div class="minmax-field"><label for="table_min">{{ 'Min %' | translate }}</label><input id="table_min" type="number"></div>
                 <div class="minmax-separator">&#8212;</div>
-                <div class="minmax-field"><label for="table_max">Max %</label><input id="table_max" type="number"></div>
+                <div class="minmax-field"><label for="table_max">{{ 'Max %' | translate }}</label><input id="table_max" type="number"></div>
               </div>
             </div>
           </div>
@@ -397,12 +367,12 @@
           <div class="col-lg-3 col-md-6 col-12">
             <div class="filter-card">
               <div class="filter-card__header">
-                <span>Depth %</span>
-                <app-hint-button label="Depth % guide">
+                <span>{{ 'Depth %' | translate }}</span>
+                <app-hint-button [label]="'Depth % guide' | translate">
                   <div class="tr-hint-diagram">
-                    <img src="/assets/img/hint/Depth.png" alt="Depth % diagram">
+                    <img src="/assets/img/hint/Depth.jpg" [alt]="'Depth % diagram' | translate">
                   </div>
-                  <p>Depth % compares a diamond's total height to its width. Proportions that are unusually shallow or deep may affect how light returns through the top of the stone. Commonly referenced ranges (for example, roughly 59–63% on round diamonds) are general guidance rather than a strict rule, and can vary by shape.</p>
+                  <p>{{ 'Depth % compares a diamond\'s total height to its width. Proportions that are unusually shallow or deep may affect how light returns through the top of the stone. Commonly referenced ranges (for example, roughly 59–63% on round diamonds) are general guidance rather than a strict rule, and can vary by shape.' | translate }}</p>
                 </app-hint-button>
               </div>
               <div class="range-slider range-slider--with-bubbles">
@@ -424,9 +394,9 @@
                 <span class="end">90%</span>
               </div>
               <div class="minmax-row">
-                <div class="minmax-field"><label for="depth_min">Min %</label><input id="depth_min" type="number"></div>
+                <div class="minmax-field"><label for="depth_min">{{ 'Min %' | translate }}</label><input id="depth_min" type="number"></div>
                 <div class="minmax-separator">&#8212;</div>
-                <div class="minmax-field"><label for="depth_max">Max %</label><input id="depth_max" type="number"></div>
+                <div class="minmax-field"><label for="depth_max">{{ 'Max %' | translate }}</label><input id="depth_max" type="number"></div>
               </div>
             </div>
           </div>
@@ -434,12 +404,12 @@
           <div class="col-lg-6 col-md-12 col-12">
             <div class="filter-card">
               <div class="filter-card__header">
-                <span>Length / Width Ratio</span>
-                <app-hint-button label="Length / Width Ratio guide">
+                <span>{{ 'Length / Width Ratio' | translate }}</span>
+                <app-hint-button [label]="'Length / Width Ratio guide' | translate">
                   <div class="tr-hint-diagram">
-                    <img src="/assets/img/hint/Lenght_Width_Ratio.png" alt="Length / Width Ratio diagram">
+                    <img src="/assets/img/hint/Lenght_Width_Ratio.jpg" [alt]="'Length / Width Ratio diagram' | translate">
                   </div>
-                  <p>Length/Width Ratio compares a diamond's length to its width. A ratio near 1.00 generally corresponds to more square or round proportions, while a higher ratio describes a more elongated shape. This is most relevant for fancy shapes such as Oval, Pear, Marquise, and Emerald, and preferred proportions are largely a matter of personal taste.</p>
+                  <p>{{ 'Length/Width Ratio compares a diamond\'s length to its width. A ratio near 1.00 generally corresponds to more square or round proportions, while a higher ratio describes a more elongated shape. This is most relevant for fancy shapes such as Oval, Pear, Marquise, and Emerald, and preferred proportions are largely a matter of personal taste.' | translate }}</p>
                 </app-hint-button>
               </div>
               <div class="range-slider range-slider--with-bubbles">
@@ -465,27 +435,43 @@
                 <span class="end">2.20</span>
               </div>
               <div class="minmax-row">
-                <div class="minmax-field"><label for="lw_ratio_min">Min</label><input id="lw_ratio_min" type="number"></div>
+                <div class="minmax-field"><label for="lw_ratio_min">{{ 'Min' | translate }}</label><input id="lw_ratio_min" type="number"></div>
                 <div class="minmax-separator">&#8212;</div>
-                <div class="minmax-field"><label for="lw_ratio_max">Max</label><input id="lw_ratio_max" type="number"></div>
+                <div class="minmax-field"><label for="lw_ratio_max">{{ 'Max' | translate }}</label><input id="lw_ratio_max" type="number"></div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
+      }
+
       <div class="row mt-5 mb-3">
         <div class="col-12">
-          <div id="result_count_text" class="small text-muted">found 0 diamonds</div>
+          <div id="result_count_text" class="small brand-muted">{{ 'found 0 diamonds' | translate }}</div>
         </div>
       </div>
 
-      <div class="row product-container isotope-container" data-aos="fade-up" data-aos-delay="200"></div>
+      @if (diamondStatus() !== 'ready') {
+        <div class="diamond-results-state" [attr.role]="diamondStatus() === 'error' ? 'alert' : 'status'">
+          @if (diamondStatus() === 'loading') {
+            <p>{{ 'Loading diamonds...' | translate }}</p>
+          } @else if (diamondStatus() === 'error') {
+            <p>{{ 'Could not load diamonds. Please try again.' | translate }}</p>
+            <button type="button" class="tr-btn tr-btn-outline" (click)="retryDiamonds()">{{ 'Try again' | translate }}</button>
+          } @else {
+            <p>{{ 'No diamonds found for current filters.' | translate }}</p>
+            <p>{{ 'Try adjusting the carat or price range.' | translate }}</p>
+            @if (shapeLocked()) { <a href="/jewelry/engagement-ring">{{ 'Choose another setting' | translate }} →</a> }
+          }
+        </div>
+      }
+      <div class="row g-4 product-container"></div>
 
       <div class="row mt-4">
         <div class="col-12 text-center">
-          <button id="load_more_btn" type="button" class="btn btn-dark px-4 py-2" hidden>Load More</button>
-          <div id="load_more_meta" class="small text-muted mt-2"></div>
+          <button id="load_more_btn" type="button" class="brand-button" hidden>{{ 'Load More' | translate }}</button>
+          <div id="diamond_load_sentinel" aria-hidden="true" style="height: 1px;"></div>
         </div>
       </div>
     </div>

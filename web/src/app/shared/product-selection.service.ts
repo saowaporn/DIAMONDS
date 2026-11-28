@@ -80,6 +80,12 @@ export class ProductSelectionService {
     localStorage.removeItem(KEYS.selectedDiamondApiDataForSettingSummary);
   }
 
+  clearSelectedDiamond(): void {
+    if (!this.isBrowser) return;
+    localStorage.removeItem(KEYS.selectedProduct);
+    this.clearSelectedDiamondApiData();
+  }
+
   getSelectedRing(): SelectedRing {
     return this.read<SelectedRing>(KEYS.selectedRing) || {};
   }

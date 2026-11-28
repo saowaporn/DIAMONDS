@@ -1,37 +1,35 @@
-<dialog #dialogRef class="tr-hint-dialog" style="width: 380px;" (click)="onBackdropClick($event)">
-  <button type="button" class="tr-hint-close" aria-label="Close" (click)="close()">&times;</button>
+<dialog #dialogRef class="tr-hint-dialog consult-dialog" aria-labelledby="consult-dialog-title" (click)="onBackdropClick($event)">
+  <button type="button" class="tr-hint-close" [attr.aria-label]="'Close' | translate" (click)="close()">{{ '&times;' | translate }}</button>
   <div class="tr-hint-body">
     @if (status() === 'sent') {
-      <p><strong>Thank you!</strong></p>
-      <p>Your request has been sent. One of our jewelry specialists will reach out to you shortly.</p>
+      <h2 id="consult-dialog-title">{{ 'Thank you!' | translate }}</h2>
+      <p>{{ 'Your request has been sent. One of our jewelry specialists will reach out to you shortly.' | translate }}</p>
       <button type="button" class="tr-btn tr-btn-primary" style="width: 100%; margin-top: 8px;" (click)="close()">
-        Close
+        {{ 'Close' | translate }}
       </button>
     } @else {
-      <p><strong>Consult a Jewelry Specialist</strong></p>
+      <span class="consult-kicker">YANIGA · PERSONAL CONSULTATION</span>
+      <h2 id="consult-dialog-title">{{ 'Consult a Jewelry Specialist' | translate }}</h2>
       <p style="margin-bottom: 16px;">
-        Share your email and we'll send your selection to our team so they can follow up with you.
+        {{ 'Share your email and we\'ll send your selection to our team so they can follow up with you.' | translate }}
       </p>
 
-      <label class="tr-eyebrow" style="display: block; margin-bottom: 6px;">Email</label>
-      <input type="email" [value]="email()" (input)="onEmailInput($event)" placeholder="you@example.com"
-        style="width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--tr-outline-variant); border-radius: var(--tr-radius); font-family: inherit;">
+      <label for="consult-email">{{ 'Email' | translate }}</label>
+      <input id="consult-email" type="email" autocomplete="email" [value]="email()" (input)="onEmailInput($event)" [placeholder]="'you@example.com' | translate">
 
-      <label class="tr-eyebrow" style="display: block; margin-bottom: 6px;">Phone</label>
-      <input type="tel" [value]="phone()" (input)="onPhoneInput($event)" placeholder="08X-XXX-XXXX"
-        style="width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--tr-outline-variant); border-radius: var(--tr-radius); font-family: inherit;">
+      <label for="consult-phone">{{ 'Phone' | translate }}</label>
+      <input id="consult-phone" type="tel" autocomplete="tel" [value]="phone()" (input)="onPhoneInput($event)" [placeholder]="'08X-XXX-XXXX' | translate">
 
-      <label class="tr-eyebrow" style="display: block; margin-bottom: 6px;">Message (optional)</label>
-      <textarea [value]="message()" (input)="onMessageInput($event)" rows="3" placeholder="Any questions or requests?"
-        style="width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--tr-outline-variant); border-radius: var(--tr-radius); font-family: inherit; resize: vertical;"></textarea>
+      <label for="consult-message">{{ 'Message (optional)' | translate }}</label>
+      <textarea id="consult-message" [value]="message()" (input)="onMessageInput($event)" rows="3" [placeholder]="'Any questions or requests?' | translate"></textarea>
 
       @if (errorMessage()) {
-        <p style="color: var(--tr-error); font-size: 13px; margin-bottom: 12px;">{{ errorMessage() }}</p>
+        <p style="color: var(--tr-error); font-size: 13px; margin-bottom: 12px;">{{ (errorMessage()) | translate }}</p>
       }
 
       <button type="button" class="tr-btn tr-btn-primary" style="width: 100%;" [disabled]="status() === 'sending'"
         (click)="submit()">
-        {{ status() === 'sending' ? 'Sending...' : 'Send to Specialist' }}
+        {{ (status() === 'sending' ? 'Sending...' : 'Send to Specialist') | translate }}
       </button>
     }
   </div>

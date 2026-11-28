@@ -1,0 +1,12 @@
+.consult-dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--boutique-line); border-radius: 8px; background: var(--boutique-cream); color: var(--boutique-ink); box-shadow: 0 20px 80px #0004; }
+.consult-dialog::backdrop { background: rgb(21 5 9 / 55%); }
+.consult-dialog .tr-hint-body { padding: 36px; font-family: var(--default-font); }
+.consult-kicker { display: block; margin-bottom: 12px; padding-right: 20px; font-size: 10px; letter-spacing: .14em; line-height: 1.8; color: #8a652d; }
+.consult-dialog h2 { margin: 0 0 16px; font-family: var(--editorial-font); font-size: 28px; font-weight: 400; line-height: 1.4; color: var(--boutique-red); }
+.consult-dialog p { font-size: 14px; line-height: 1.8; color: var(--boutique-muted); }
+.consult-dialog label { display: block; margin: 16px 0 8px; font-size: 12px; color: var(--boutique-ink); }
+.consult-dialog :is(input, textarea) { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--boutique-line); border-radius: 2px; background: #fff9; font: inherit; font-size: 14px; color: var(--boutique-ink); }
+.consult-dialog textarea { resize: vertical; }
+.consult-dialog .tr-btn { min-height: 48px; margin-top: 20px; border-radius: 2px; }
+.consult-dialog .tr-hint-close { top: 12px; right: 12px; color: var(--boutique-red); }
+@media (max-width: 575px) { .consult-dialog .tr-hint-body { padding: 28px 24px; } .consult-dialog h2 { font-size: 25px; } }

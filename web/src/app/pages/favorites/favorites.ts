@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FavoriteService } from '../../shared/favorite.service';
@@ -10,7 +11,7 @@ import { FlyToTargetService } from '../../shared/fly-to-target.service';
 @Component({
   selector: 'app-favorites',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './favorites.html',
 })
 export class Favorites {
@@ -47,6 +48,11 @@ export class Favorites {
   viewOrEdit(id: string): void {
     const item = this.favorites.items().find((i) => i.id === id);
     if (!item) return;
+    if (item.jewelrySnapshot) {
+      const selection=item.jewelrySnapshot;
+      this.router.navigate(['/jewelry/design',selection.productId,'summary'],{queryParams:{material:selection.material,color:selection.color,size:selection.size,variant:selection.variantId,favoriteItemId:item.id}});
+      return;
+    }
     loadItemIntoSelection(item, this.settingSelection, this.productSelection);
     this.router.navigate(['/jewelry/engagement-summary'], { queryParams: { favoriteItemId: item.id } });
   }

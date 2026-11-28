@@ -95,6 +95,7 @@ export class VendorLibsService {
 
       newBtn.addEventListener('click', () => {
         document.querySelector('body')?.classList.toggle('mobile-nav-active');
+          newBtn.setAttribute('aria-expanded', String(document.body.classList.contains('mobile-nav-active')));
         newBtn.classList.toggle('bi-list');
         newBtn.classList.toggle('bi-x');
       });
@@ -107,6 +108,7 @@ export class VendorLibsService {
           document.querySelector('body')?.classList.remove('mobile-nav-active');
           mobileNavBtn?.classList.remove('bi-x');
           mobileNavBtn?.classList.add('bi-list');
+            mobileNavBtn?.setAttribute('aria-expanded', 'false');
         }
       });
     });

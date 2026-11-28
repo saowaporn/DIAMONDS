@@ -1,0 +1,39 @@
+/* Article presentation is scoped so FAQ and shop content retain their layout. */
+.knowledge-page .knowledge-article { max-width: none; margin-top: 0; }
+.knowledge-page .knowledge-article-header { max-width: 840px; margin: 0 auto 36px; padding-bottom: 28px; border-bottom: 1px solid var(--boutique-line); }
+.knowledge-page .knowledge-article-header h1 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.4; text-wrap: balance; margin: 18px 0; }
+.knowledge-reading-time { font-size: 13px; color: var(--boutique-muted); margin: 0; }
+.knowledge-article-cover { margin: 0 0 52px; }
+.knowledge-article-cover.editorial-masthead .editorial-masthead-photo { height: 100%; }
+.knowledge-reading-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
+.knowledge-reading-aside { align-self: start; position: sticky; top: calc(var(--header-height, 88px) + 32px); border-top: 2px solid #a18451; padding-top: 24px; }
+.knowledge-reading-aside nav { display: grid; gap: 4px; max-height: 55vh; overflow-y: auto; }
+.knowledge-reading-aside nav a { padding: 10px 0; font-size: 13px; line-height: 1.65; color: var(--boutique-muted); border-bottom: 1px solid var(--boutique-line); }
+.knowledge-reading-aside nav a:hover { color: var(--boutique-red); }
+.knowledge-aside-back { display: inline-block; margin-top: 24px; font-size: 13px; color: var(--boutique-red); }
+.knowledge-reading-body { max-width: 760px; min-width: 0; }
+.knowledge-reading-section { scroll-margin-top: calc(var(--header-height, 88px) + 32px); margin-bottom: 36px; }
+.knowledge-reading-section + .knowledge-reading-section { padding-top: 28px; border-top: 1px solid var(--boutique-line); }
+.knowledge-page .knowledge-reading-section h2 { font-family: var(--tr-font-display); color: var(--boutique-red); font-size: clamp(23px, 2.2vw, 30px); line-height: 1.5; margin: 0 0 22px; text-wrap: balance; }
+.knowledge-page .knowledge-reading-body app-content-blocks { display: block; font-size: 16px; line-height: 1.95; }
+.knowledge-reading-body p { margin-bottom: 20px; }
+.knowledge-reading-section:first-child app-content-blocks > p:first-child { font-size: 18px; line-height: 1.85; color: var(--boutique-red); padding-left: 22px; border-left: 2px solid #a18451; margin-bottom: 28px; }
+.knowledge-reading-body .source-figure { background: #fff; padding: 20px; width: auto; max-width: 100%; border: 1px solid var(--boutique-line); margin: 32px auto; }
+.knowledge-reading-body .brand-table-scroll { border-top: 2px solid #a18451; margin-block: 28px; }
+.knowledge-reading-body .brand-table thead { background: #eee8de; font-weight: 600; color: var(--boutique-red); }
+.knowledge-reading-body .brand-table td, .knowledge-reading-body .brand-table th { padding: 14px 18px; }
+.knowledge-reading-body .brand-table tr:nth-child(even) { background: #faf8f3; }
+.knowledge-related { margin-top: 72px; }
+@media (max-width: 991px) {
+  .knowledge-reading-layout { grid-template-columns: 1fr; gap: 28px; }
+  .knowledge-reading-aside { position: static; padding: 22px; background: #eee8de; }
+  .knowledge-reading-aside nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-height: none; }
+  .knowledge-reading-body { max-width: none; }
+}
+@media (max-width: 575px) {
+  .knowledge-reading-body .brand-table td, .knowledge-reading-body .brand-table th { padding: 10px 7px; }
+  .knowledge-article-cover { margin-bottom: 28px; }
+  .knowledge-reading-aside nav { grid-template-columns: 1fr; }
+  .knowledge-reading-section:first-child app-content-blocks > p:first-child { font-size: 17px; padding-left: 16px; }
+  .knowledge-reading-body .source-figure { padding: 10px; }
+}

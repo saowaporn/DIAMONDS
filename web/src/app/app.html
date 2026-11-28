@@ -1,5 +1,6 @@
 @if (showChrome()) {
   <app-header></app-header>
+  <app-page-cover></app-page-cover>
 }
 
 <router-outlet></router-outlet>
@@ -8,10 +9,7 @@
   <app-footer></app-footer>
 }
 
-<!-- Scroll Top -->
-<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
-  <i class="bi bi-arrow-up-short"></i>
-</a>
+@if (showChrome()) { <app-contact-launcher></app-contact-launcher> }
 
 <!-- Preloader -->
 <div id="preloader"></div>

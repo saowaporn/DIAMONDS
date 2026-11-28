@@ -1,1 +1,142 @@
-/* You can add global styles to this file, and also import other style files */
+@import './brand-theme.css';
+@import './boutique-theme.css';
+@import './knowledge-reading.css';
+@import './site-refinements.css';
+@import './jewelry-theme.css';
+.jewelry-card-link { display:block; height:100%; text-decoration:none; color:inherit; }
+.jewelry-category-links { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
+.jewelry-category-links a { color:var(--tr-on-surface-variant); padding:8px 12px; border-bottom:2px solid transparent; }
+.jewelry-category-links a.active { color:var(--tr-primary); border-color:var(--tr-primary); }
+.jewelry-options { display:flex; gap:8px; flex-wrap:wrap; }
+.jewelry-thumbs { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.jewelry-heading-row { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:12px; }
+.jewelry-specs { display:grid; grid-template-columns:minmax(85px,1fr) 3fr; gap:8px 16px; font-size:13px; color:var(--tr-on-surface-variant); }
+.jewelry-specs dd { margin:0; }
+.jewelry-card-link .tr-card-title { overflow-wrap:anywhere; }
+@media (max-width:767px) {
+  .jewelry-flow .tr-flow-header { gap:12px; padding:16px; }
+  .jewelry-flow .tr-flow-header-label { flex:0 0 100%; border-right:0; padding-right:0; }
+  .jewelry-flow .tr-flow-step { flex:1 1 0; }
+  .jewelry-flow .tr-flow-step-title { font-size:12px; line-height:1.6; }
+  .jewelry-flow .tr-flow-step-meta { font-size:11px; }
+  .jewelry-flow .tr-flow-icon { display:none; }
+}
+
+.source-content { color: var(--default-color); }
+.source-content .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.source-content .breadcrumbs li + li::before { content: '/'; margin-right: 10px; color: var(--small-text-color); }
+.source-content .breadcrumbs a { color: var(--redwine-color); }
+.source-content h1 { color: var(--redwine-color); font-size: clamp(1.7rem, 3vw, 2.6rem); overflow-wrap: anywhere; }
+.source-reading { max-width: 860px; margin-inline: auto; line-height: 1.9; overflow-wrap: anywhere; }
+.source-subheading { font-size: 1.4rem; color: var(--redwine-color); margin-top: 32px; margin-bottom: 16px; line-height: 1.6; }
+.source-cover { width: 100%; height: 340px; object-fit: cover; object-position: center 48%; margin-bottom: 32px; }
+.source-figure { display: block; max-width: 100%; max-height: 620px; height: auto; object-fit: contain; margin: 24px auto; }
+.source-content .brand-table { font-size: .92rem; min-width: 0; }
+@media (max-width:575px) { .source-content .brand-table { font-size:12px; } }
+.source-content td { padding: 12px; vertical-align: middle; }
+.source-disclosure { border-bottom: 1px solid var(--gold-color); padding: 22px 24px; line-height: 1.9; scroll-margin-top: 130px; }
+.source-disclosure summary { cursor: pointer; font-size: 1.15rem; color: var(--redwine-color); font-weight: 600; }
+.source-disclosure app-content-blocks { display: block; padding-top: 24px; overflow-wrap: anywhere; }
+.faq-page {
+  --tr-on-surface: var(--brand-ink);
+  --tr-on-surface-variant: var(--brand-muted);
+  color: var(--brand-ink);
+  background: var(--background-color);
+}
+.faq-page h1,
+.faq-page .source-subheading { color: var(--brand-wine); }
+.faq-page .source-disclosure {
+  background: var(--brand-paper);
+  border-bottom-color: var(--brand-gold);
+}
+.faq-page .source-disclosure[open] { border-bottom-color: var(--brand-wine); }
+.faq-page .source-disclosure summary::marker { color: var(--brand-gold); }
+.faq-page .source-disclosure[open] summary::marker { color: var(--brand-wine); }
+.faq-page .source-reading {
+  font-family: var(--tr-font-body);
+  font-size: 16px;
+  line-height: 1.85;
+}
+.faq-page .source-disclosure summary {
+  color: var(--brand-wine);
+  font-family: var(--tr-font-body);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.75;
+}
+.faq-page .source-subheading { font-weight: 400; }
+.source-toc { display: grid; gap: 12px; padding: 24px; background: var(--surface-color); }
+.source-toc a { color: var(--redwine-color); line-height: 1.7; }
+.source-categories { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+.source-categories a { border: 1px solid var(--gold-color); padding: 10px 16px; color: var(--redwine-color); border-radius: 3px; }
+.source-categories a.selected { background: var(--redwine-color); color: var(--white-color); }
+.source-product-card { display: block; height: 100%; padding: 12px; color: var(--default-color); background: var(--surface-color); }
+.source-product-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.source-product-card h2 { font-size: 1rem; line-height: 1.6; margin-top: 18px; color: var(--redwine-color); }
+.source-product-card p { margin-bottom: 6px; }
+.source-product-main { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--surface-color); }
+.source-thumbnails { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.source-thumbnails button { width: 80px; padding: 3px; border: 1px solid var(--gold-color); background: var(--surface-color); }
+.source-thumbnails button.selected { outline: 2px solid var(--redwine-color); }
+.source-thumbnails img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.source-content a:focus-visible, .source-content summary:focus-visible { outline: 2px solid var(--redwine-color); outline-offset: 4px; }
+@media (max-width: 575px) { .source-product-card { padding: 8px; } .source-cover { height: 250px; } }
+
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-inline-end: 8px;
+  color: #746857;
+}
+
+.language-switcher button {
+  min-width: 34px;
+  min-height: 44px;
+  padding: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.language-switcher button.active {
+  color: #3f362a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.language-switcher button:focus-visible {
+  outline: 2px solid #8e744d;
+  outline-offset: 2px;
+}
+
+html[lang="th"] body {
+  --default-font: 'Noto Sans Thai', 'Inter', sans-serif;
+  --heading-font: 'Noto Sans Thai', 'Playfair Display', serif;
+  --nav-font: 'Noto Sans Thai', 'Inter', sans-serif;
+  --bellefair-font: 'Noto Sans Thai', 'Bellefair', serif;
+  --playfair-display-font: 'Noto Sans Thai', 'Playfair Display', serif;
+  --tr-font-display: 'Noto Sans Thai', 'Playfair Display', serif;
+  --tr-font-body: 'Noto Sans Thai', 'Inter', sans-serif;
+  font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+}
+
+html[lang="th"] .tr-theme {
+  --tr-font-display: 'Noto Sans Thai', 'Playfair Display', serif;
+  --tr-font-body: 'Noto Sans Thai', 'Inter', sans-serif;
+}
+
+@media (max-width: 575px) {
+  .header .main-header .header-nav { flex: 0 0 0; width: 0; }
+  .header .main-header .header-nav > .container-fluid { padding-inline: 0; }
+  .header .main-header .header-actions { gap: 4px; }
+  .header .main-header .header-icon-link { width: 30px; margin-left: 0; }
+  .language-switcher { margin-inline-end: 2px; }
+  .language-switcher button { min-width: 30px; padding-inline: 4px; }
+  .header .main-header .logo img { max-width: min(120px, 24vw); margin-right: 0; }
+}

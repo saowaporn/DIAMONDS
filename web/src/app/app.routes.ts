@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
-import { Knowledge } from './pages/knowledge/knowledge';
 import { Contact } from './pages/contact/contact';
 import { SettingSelection } from './pages/setting-selection/setting-selection';
 import { SettingDetail } from './pages/setting-detail/setting-detail';
@@ -12,12 +11,19 @@ import { SettingBespoke } from './pages/setting-bespoke/setting-bespoke';
 import { SettingSummary } from './pages/setting-summary/setting-summary';
 import { Cart } from './pages/cart/cart';
 import { Favorites } from './pages/favorites/favorites';
-import { Admin } from './pages/admin/admin';
-import { authGuard } from './shared/auth.guard';
 
 export const routes: Routes = [
+  { path: 'about', loadComponent: () => import('./pages/brand-content/brand-content').then(m => m.BrandContent), data: { page: 'about' } },
+  { path: 'custom-jewelry', loadComponent: () => import('./pages/brand-content/brand-content').then(m => m.BrandContent), data: { page: 'custom' } },
+  { path: 'diamond-guide', loadComponent: () => import('./pages/brand-content/brand-content').then(m => m.BrandContent), data: { page: 'diamonds' } },
+  { path: 'faq', loadComponent: () => import('./pages/brand-content/brand-content').then(m => m.BrandContent), data: { page: 'faq' } },
+  { path: 'policies', loadComponent: () => import('./pages/brand-content/brand-content').then(m => m.BrandContent), data: { page: 'policies' } },
+  { path: 'jewelry', loadComponent: () => import('./pages/jewelry-catalog/jewelry-catalog').then(m => m.JewelryCatalog) },
+  { path: 'jewelry/design/:id/summary', loadComponent: () => import('./pages/jewelry-catalog/jewelry-catalog').then(m => m.JewelryCatalog), data: {summary:true} },
+  { path: 'jewelry/design/:id', loadComponent: () => import('./pages/jewelry-catalog/jewelry-catalog').then(m => m.JewelryCatalog) },
   { path: '', component: Home },
-  { path: 'knowledge', component: Knowledge },
+  { path: 'knowledge', loadComponent: () => import('./pages/knowledge/knowledge').then(m => m.Knowledge) },
+  { path: 'knowledge/:id', loadComponent: () => import('./pages/knowledge/knowledge').then(m => m.Knowledge) },
   { path: 'contact', component: Contact },
 
   // Setting-first engagement ring configurator
@@ -33,7 +39,7 @@ export const routes: Routes = [
 
   { path: 'cart', component: Cart },
   { path: 'favorites', component: Favorites },
-  { path: 'admin', component: Admin, canActivate: [authGuard] },
+  { path: 'admin', redirectTo: '', pathMatch: 'full' },
 
   // Older ring-setting wizard (separate feature, untouched)
   { path: 'setting/custom', component: SettingCustom },

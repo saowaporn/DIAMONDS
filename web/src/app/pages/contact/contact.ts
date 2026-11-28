@@ -1,6 +1,7 @@
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { resolveApiBaseUrl } from '../../shared/api-base-url';
 
 type ContactStatus = 'idle' | 'sending' | 'sent' | 'error';
@@ -10,8 +11,15 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TranslatePipe],
   templateUrl: './contact.html',
+  styles: `
+    :host .contact-2.section { padding-top:28px; }
+    .contact-map-column,.contact-form-column { display:flex; }
+    .contact-form-column .php-email-form { width:100%; }
+    .contact-map-frame { display:block; flex:1; width:100%; min-height:400px; border:0; }
+    @media(max-width:991px) { .contact-map-frame { flex:none; height:360px; min-height:0; } }
+  `,
 })
 export class Contact {
   private readonly platformId = inject(PLATFORM_ID);
@@ -19,8 +27,8 @@ export class Contact {
   readonly name = signal('');
   readonly email = signal('');
   readonly phone = signal('');
-  readonly subject = signal('');
-  readonly message = signal('');
+  readonly subject = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('subject') ?? '');
+  readonly message = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('message') ?? '');
   readonly status = signal<ContactStatus>('idle');
   readonly errorMessage = signal('');
 

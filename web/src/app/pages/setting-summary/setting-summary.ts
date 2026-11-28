@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { AfterViewInit, Component, ElementRef, Signal, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { PricingService } from '../../shared/pricing.service';
@@ -10,10 +11,24 @@ const SHAPE_LIST = ['Cushion', 'Emerald', 'Marquise', 'Oval', 'Pear', 'Radiant',
 @Component({
   selector: 'app-setting-summary',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './setting-summary.html',
 })
 export class SettingSummary implements AfterViewInit {
+  readonly activePolicyTab = signal('description');
+
+  onPolicyTabKeydown(event: KeyboardEvent, tab: string): void {
+    const tabs = ['description', 'specifications', 'reviews'];
+    const index = tabs.indexOf(tab);
+    const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+      : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length
+      : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    this.activePolicyTab.set(tabs[next]);
+    const list = (event.currentTarget as HTMLElement).closest('[role="tablist"]');
+    list?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  }
   private readonly productSelection = inject(ProductSelectionService);
   private readonly pricing = inject(PricingService);
   private readonly vendorLibs = inject(VendorLibsService);

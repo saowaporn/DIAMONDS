@@ -30,17 +30,17 @@
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root {
-  --background-color: #f6f6f6;
+  --background-color: #f4f1ea;
   /* Background color for the entire website, including individual sections */
-  --default-color: #212529;
+  --default-color: #282420;
   /* ตัวหนังสือ ข้อความทั่วไป ตัวเล็ก*/
   --small-text-color: #999999;
   /* Default color used for the majority of the text content across the entire website */
-  --red-color: #640000;
+  --red-color: #3c1018;
   /* ตัวหนังสือ หัวข้อ ย่อย*/
   /* Color for headings, subheadings and title throughout the website */
-  --gold-color: #D4B585;
-  --redwine-color: #501022;
+  --gold-color: #b8a07b;
+  --redwine-color: #3c1018;
   /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
   --surface-color: #ffffff;
   /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
@@ -12107,44 +12107,7 @@ font-family: var(--bellefair-font);
   font-size: 0.95rem;
 }
 
-/* Hint tooltip (app-hint-button) — unscoped fallback for pages outside
-   .tr-theme, e.g. the diamond filter page. Values below are literal copies
-   of the .tr-theme design tokens used by the .tr-theme-prefixed rules in
-   engagement-theme.css (--tr-outline, --tr-on-surface-variant, --tr-primary,
-   --tr-on-surface, --tr-surface-container-lowest/high, --tr-radius-lg,
-   --tr-shadow-card-hover), so the hint looks identical on both pages. The
-   .tr-theme-prefixed rules always win by specificity inside .tr-theme, so
-   this cannot affect any page that already uses the tr-theme hint styling. */
-.tr-hint {
-  position: relative;
-  display: inline-flex;
-  margin-left: 6px;
-  vertical-align: middle;
-}
-
-.tr-hint-btn {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  border: 1px solid #857374;
-  background: #ffffff;
-  color: #524345;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-  font-family: inherit;
-}
-
-.tr-hint-btn:hover {
-  border-color: #340411;
-  color: #340411;
-}
-
+/* Shared hint dialogs; trigger appearance lives in hint-button.css. */
 .tr-hint-dialog {
   width: 520px;
   max-width: 92vw;

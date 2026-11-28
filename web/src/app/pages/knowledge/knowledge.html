@@ -1,31 +1,86 @@
-<main class="main">
-  <div class="tr-theme">
-    <div class="container" style="padding-top: 24px;">
-      <nav class="breadcrumbs tr-breadcrumb-slim">
-        <ol>
-          <li><a routerLink="/">Home</a></li>
-          <li class="current">Knowledge</li>
-        </ol>
-      </nav>
-    </div>
-  </div>
+<main class="main tr-theme knowledge-page">
+  <div class="tr-container" style="padding-top: 28px; padding-bottom: 80px;">
 
-  <section id="category-product-list" class="category-product-list section">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-      <div class="row gy-4">
-        <div class="col-lg-4">
-          <div class="product-box">
-            <div class="product-thumb">
-              <img src="/assets/img/knowledge/what is lab diamond.png" alt="What is a Lab-Grown Diamond?" class="main-img" loading="lazy">
-            </div>
-            <div class="product-content">
-              <div class="product-details">
-                <h5 class="product-title">What is a Lab-Grown Diamond?</h5>
+
+    @if (!articleId()) {
+      <section appEditorialCover class="knowledge-masthead" kicker="DIAMOND KNOWLEDGE"
+        [title]="language.language() === 'th' ? 'สาระน่ารู้เรื่องเพชร' : 'Diamond Knowledge'"
+        [description]="language.language() === 'th' ? 'รู้จักเพชร งานฝีมือ และรายละเอียด เพื่อเลือกเครื่องประดับได้อย่างมั่นใจ' : 'Discover diamonds, craftsmanship and the details that make every choice meaningful.'"
+        image="/assets/editorial/education-cover-v2.jpg"></section>
+      <div class="editorial-section-heading knowledge-stories-heading">
+        <h2>{{ language.language() === 'th' ? 'เรื่องราวและความรู้' : 'Stories & expertise' }}</h2>
+        <span>{{ cards().length }} {{ language.language() === 'th' ? 'บทความ' : 'articles' }}</span>
+      </div>
+      @if (cards()[0]; as featured) {
+        <a class="knowledge-featured" [routerLink]="['/knowledge', featured.id]">
+          <img [src]="featured.cover" [alt]="featured.title" width="640" height="420" loading="lazy">
+          <div class="knowledge-featured-copy">
+            <span class="editorial-kicker">{{ language.language() === 'th' ? 'เริ่มต้นรู้จักเพชร' : 'A closer look' }}</span>
+            <h2>{{ featured.title }}</h2>
+            <p>{{ featured.excerpt }}</p>
+            <span class="knowledge-read-link">{{ language.language() === 'th' ? 'อ่านเรื่องราว' : 'Read the story' }} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+      }
+      <div class="row g-4">
+        @for (card of cards().slice(1); track card.id) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <a [routerLink]="['/knowledge',card.id]" class="knowledge-card">
+              <div class="knowledge-card-image">
+                <img [src]="card.cover" [alt]="card.title" [loading]="$index < 3 ? 'eager' : 'lazy'" decoding="async" width="640" height="420">
               </div>
-            </div>
+              <div class="tr-card-body knowledge-card-body">
+                <div class="knowledge-card-kicker">{{ 'Knowledge' | translate }}</div>
+                <h2 class="tr-card-title">{{ card.title }}</h2>
+                @if (card.excerpt) { <p class="tr-card-meta knowledge-card-excerpt">{{ card.excerpt }}</p> }
+                <span class="knowledge-card-read">{{ language.language() === 'th' ? 'อ่านบทความ' : 'Read article' }} <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+    } @else if (selectedArticle(); as article) {
+      <article class="knowledge-article source-content" id="article-top">
+        <header appEditorialCover class="knowledge-article-cover" kicker="DIAMOND KNOWLEDGE"
+          [title]="article.title"
+          [description]="language.language() === 'th' ? 'ทำความเข้าใจรายละเอียด เพื่อเลือกเพชรที่ใช่สำหรับคุณ' : 'A closer look at the details, for a diamond choice made with confidence.'"
+          [image]="articleCover()"></header>
+        <p class="knowledge-reading-time">{{ readingMinutes() }} {{ language.language() === 'th' ? 'นาทีในการอ่าน' : 'minute read' }}</p>
+        <div class="knowledge-reading-layout">
+          <aside class="knowledge-reading-aside">
+            <span class="editorial-kicker">{{ language.language() === 'th' ? 'ในบทความนี้' : 'IN THIS ARTICLE' }}</span>
+            <nav [attr.aria-label]="language.language() === 'th' ? 'สารบัญบทความ' : 'Article contents'">
+              @for (section of articleToc(); track section.id) {
+                <a [routerLink]="['/knowledge', articleId()]" [fragment]="section.id">{{ section.title }}</a>
+              } @empty {
+                <a [routerLink]="['/knowledge', articleId()]" fragment="reading-section-1">{{ article.title }}</a>
+              }
+            </nav>
+            <a routerLink="/knowledge" class="knowledge-aside-back">← {{ 'Knowledge' | translate }}</a>
+          </aside>
+          <div class="knowledge-reading-body">
+            @for (section of articleSections(); track section.id) {
+              <section class="knowledge-reading-section" [id]="section.id">
+                @if (section.title) { <h2>{{ section.title }}</h2> }
+                <app-content-blocks [blocks]="section.blocks" [imageAlt]="article.title" />
+              </section>
+            }
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
+      <section class="knowledge-related">
+        <div class="editorial-section-heading"><h2>{{ language.language() === 'th' ? 'อ่านต่อเรื่องเพชร' : 'Continue discovering' }}</h2></div>
+        <div class="row g-4">
+          @for (card of relatedArticles(); track card.id) {
+            <div class="col-12 col-md-4"><a class="knowledge-card" [routerLink]="['/knowledge', card.id]">
+              <div class="knowledge-card-image"><img [src]="card.cover" [alt]="card.title" width="640" height="420" loading="lazy"></div>
+              <div class="knowledge-card-body"><h3 class="tr-card-title">{{ card.title }}</h3><span class="knowledge-card-read">{{ language.language() === 'th' ? 'อ่านบทความ' : 'Read article' }} <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+            </a></div>
+          }
+        </div>
+      </section>
+    } @else {
+      <div class="tr-section-title"><h1>{{ language.language() === 'th' ? 'ไม่พบบทความ' : 'Article not found' }}</h1><a routerLink="/knowledge" class="tr-btn tr-btn-outline">{{ 'Knowledge' | translate }}</a></div>
+    }
+  </div>
 </main>

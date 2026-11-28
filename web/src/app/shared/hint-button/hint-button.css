@@ -1,0 +1,15 @@
+:host { display:inline-flex; align-items:center; vertical-align:middle; line-height:1; }
+:host .tr-hint { position:relative; display:inline-flex; margin-left:1px; vertical-align:middle; line-height:1; }
+:host .tr-hint-btn {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; flex:0 0 11px; width:11px; height:11px; min-width:11px; min-height:11px;
+  margin:0; padding:0; border:1px solid #b79a64; border-radius:50%; background:transparent;
+  color:#71685d; font-family:Arial,sans-serif; font-size:8px; font-weight:400; line-height:1;
+  cursor:pointer; transform:translateY(-5px);
+}
+:host .tr-hint-btn::after { content:""; position:absolute; inset:-7px; border-radius:50%; }
+:host .tr-hint-btn svg { display:block; flex:none; width:9px; height:9px; overflow:visible; }
+:host .tr-hint-btn path { fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; }
+:host .tr-hint-btn circle { fill:currentColor; stroke:none; }
+:host .tr-hint-btn:hover { border-color:#92713c; color:#92713c; }
+:host .tr-hint-btn:focus-visible { outline:2px solid #d9bd87; outline-offset:3px; }

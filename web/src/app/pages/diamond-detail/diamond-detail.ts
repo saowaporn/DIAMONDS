@@ -1,3 +1,6 @@
+import { DiamondHint } from '../../shared/diamond-hint';
+import { ProductSelectionHeading, ProductSelectionDetails } from '../../shared/product-selection-presentation';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { DiamondApiData, ProductSelectionService } from '../../shared/product-selection.service';
@@ -60,7 +63,7 @@ function getDiamondImages(apiData: DiamondApiData): string[] {
 @Component({
   selector: 'app-diamond-detail',
   standalone: true,
-  imports: [RouterLink, RingFlowHeader, ConsultModal, GoodToKnow],
+  imports: [DiamondHint, ProductSelectionHeading, ProductSelectionDetails, TranslatePipe, RouterLink, RingFlowHeader, ConsultModal, GoodToKnow],
   templateUrl: './diamond-detail.html',
 })
 export class DiamondDetail {

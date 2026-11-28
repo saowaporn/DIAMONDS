@@ -1,0 +1,14 @@
+.collection-masthead { max-width:1600px; margin-inline:auto; }
+.jewelry-category-links { justify-content:center; gap:10px 28px; margin:12px 0 28px; padding-bottom:24px; border-bottom:1px solid var(--boutique-line); }
+.jewelry-category-links a { font-size:13px; }
+.collection-refine { margin-bottom:24px; }
+.collection-filter-layout { position:relative; }
+.collection-filter-layout > app-clear-filters { position:absolute; top:16px; right:0; z-index:1; }
+.collection-product { height:100%; }
+:host ::ng-deep .collection-product .tr-card-image { aspect-ratio:1; }
+:host ::ng-deep .collection-product .tr-card-image img { display:block; width:100%; height:100%; object-fit:cover; }
+@media(max-width:767px) {
+ .jewelry-category-links { justify-content:flex-start; gap:8px 20px; }
+ .jewelry-category-links a { white-space:normal; }
+ :host ::ng-deep .collection-product .tr-card-title { font-size:clamp(14px,3.4vw,18px); line-height:1.55; }
+}

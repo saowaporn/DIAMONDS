@@ -1,22 +1,17 @@
 <main class="main">
   <div class="tr-theme">
     <div class="container" style="padding-top: 24px;">
-      <nav class="breadcrumbs tr-breadcrumb-slim">
-        <ol>
-          <li><a routerLink="/">Home</a></li>
-          <li class="current">Setting Custom</li>
-        </ol>
-      </nav>
+
     </div>
   </div>
 
   <section class="step-navigation-section">
     <div class="container">
       <div class="step-navigation">
-        <div class="step completed"><span>1. SELECT YOUR SETTING</span></div>
-        <div class="step active"><span>2. CUSTOMISE YOUR SETTING</span></div>
-        <div class="step"><span>3. BESPOKE CUSTOMISATIONS</span></div>
-        <div class="step"><span>4. SUMMARY YOUR SETTING</span></div>
+        <div class="step completed"><span>{{ '1. SELECT YOUR SETTING' | translate }}</span></div>
+        <div class="step active"><span>{{ '2. CUSTOMISE YOUR SETTING' | translate }}</span></div>
+        <div class="step"><span>{{ '3. BESPOKE CUSTOMISATIONS' | translate }}</span></div>
+        <div class="step"><span>{{ '4. SUMMARY YOUR SETTING' | translate }}</span></div>
       </div>
     </div>
   </section>
@@ -28,7 +23,7 @@
           <div class="product-images">
             <div class="main-image-container mb-3">
               <div class="image-zoom-container">
-                <img #mainImage id="main-product-image" class="img-fluid main-image drift-zoom" src="" alt="Product Image">
+                <img #mainImage id="main-product-image" class="img-fluid main-image drift-zoom" src="" [alt]="'Product Image' | translate">
               </div>
             </div>
 
@@ -42,19 +37,19 @@
                     </div>
                   } @empty {
                     <div class="swiper-slide thumbnail-item active" data-image="/assets/img/product/product-details-1.webp">
-                      <img src="/assets/img/product/product-details-1.webp" alt="Product Thumbnail" class="img-fluid">
+                      <img src="/assets/img/product/product-details-1.webp" [alt]="'Product Thumbnail' | translate" class="img-fluid">
                     </div>
                     <div class="swiper-slide thumbnail-item" data-image="/assets/img/product/product-details-2.webp">
-                      <img src="/assets/img/product/product-details-2.webp" alt="Product Thumbnail" class="img-fluid">
+                      <img src="/assets/img/product/product-details-2.webp" [alt]="'Product Thumbnail' | translate" class="img-fluid">
                     </div>
                     <div class="swiper-slide thumbnail-item" data-image="/assets/img/product/product-details-3.webp">
-                      <img src="/assets/img/product/product-details-3.webp" alt="Product Thumbnail" class="img-fluid">
+                      <img src="/assets/img/product/product-details-3.webp" [alt]="'Product Thumbnail' | translate" class="img-fluid">
                     </div>
                     <div class="swiper-slide thumbnail-item" data-image="/assets/img/product/product-details-4.webp">
-                      <img src="/assets/img/product/product-details-4.webp" alt="Product Thumbnail" class="img-fluid">
+                      <img src="/assets/img/product/product-details-4.webp" [alt]="'Product Thumbnail' | translate" class="img-fluid">
                     </div>
                     <div class="swiper-slide thumbnail-item" data-image="/assets/img/product/product-details-5.webp">
-                      <img src="/assets/img/product/product-details-5.webp" alt="Product Thumbnail" class="img-fluid">
+                      <img src="/assets/img/product/product-details-5.webp" [alt]="'Product Thumbnail' | translate" class="img-fluid">
                     </div>
                   }
                 </div>
@@ -74,7 +69,7 @@
             </div>
 
             <div class="product-colors mb-4">
-              <h6 class="option-title">Precious Metal Type :<span class="selected-option"> {{ currentColor() }} Gold</span></h6>
+              <h6 class="option-title">{{ 'Precious Metal Type :' | translate }}<span class="selected-option"> {{ (currentColor()) | translate }} {{ 'Gold' | translate }}</span></h6>
               <div class="color-options">
                 <div class="color-option" [class.active]="currentColor() === 'Yellow'" data-color="Yellow"
                   style="background-color:#D5C19A;" (click)="selectColor('Yellow')">
@@ -92,10 +87,10 @@
             </div>
 
             <div class="option-title selector">
-              <h6><span>Metal Karat</span><span class="info-btn" (click)="showInfo('metal')"></span></h6>
+              <h6><span>{{ 'Metal Karat' | translate }}</span><span class="info-btn" (click)="showInfo('metal')"></span></h6>
               <div class="custom-dropdown" [class.open]="openDropdown() === 'metal'" id="metal">
                 <h6 class="dropdown-selected" [class.has-selection]="karat()" (click)="toggleDropdown('metal')">
-                  {{ karat() || 'Select Your Metal Type' }}
+                  {{ (karat() || 'Select Your Metal Type') | translate }}
                 </h6>
                 <div class="dropdown-options" id="karat-selector">
                   @for (opt of karatOptions; track opt) {
@@ -106,10 +101,10 @@
             </div>
 
             <div class="option-title selector">
-              <h6><span>Ring Size</span><span class="info-btn" (click)="showInfo('ringsize')"></span></h6>
+              <h6><span>{{ 'Ring Size' | translate }}</span><span class="info-btn" (click)="showInfo('ringsize')"></span></h6>
               <div class="custom-dropdown" [class.open]="openDropdown() === 'ringsize'" id="ringsize">
                 <h6 class="dropdown-selected" [class.has-selection]="ringSize()" (click)="toggleDropdown('ringsize')">
-                  {{ ringSize() || 'Select Your Ring Size' }}
+                  {{ (ringSize() || 'Select Your Ring Size') | translate }}
                 </h6>
                 <div class="dropdown-options" id="size-selector">
                   @for (opt of ringSizeOptions; track opt) {
@@ -121,32 +116,32 @@
 
             <div class="option-title selector">
               <h6>
-                <span>Gemstone</span>
+                <span>{{ 'Gemstone' | translate }}</span>
                 <span class="info-btn" (click)="showInfo('gemstone')"></span>
-                <span class="price-note">* price varies</span>
+                <span class="price-note">{{ '* price varies' | translate }}</span>
               </h6>
               <div class="custom-dropdown" [class.open]="openDropdown() === 'gemstone'" id="gemstone">
                 <h6 class="dropdown-selected" [class.has-selection]="gemstoneLabel()" (click)="toggleDropdown('gemstone')">
-                  {{ gemstoneLabel() || 'Select Your Gemstone' }}
+                  {{ (gemstoneLabel() || 'Select Your Gemstone') | translate }}
                 </h6>
                 <div class="dropdown-options" id="gemstone-selector">
                   @for (opt of gemstoneOptions; track opt.value) {
                     <div class="dropdown-option" [class.selected]="opt.value === gemstoneValue()"
-                      (click)="selectGemstone(opt)">{{ opt.label }}</div>
+                      (click)="selectGemstone(opt)">{{ (opt.label) | translate }}</div>
                   }
                 </div>
               </div>
             </div>
 
             <div class="product-actions">
-              <a routerLink="/" class="btn btn-outline-primary buy-now-btn">Back</a>
-              <button id="nextButton" class="btn btn-outline-primary buy-now-btn Next-Button" (click)="onNext()">Next</button>
+              <a routerLink="/" class="brand-button brand-button-outline buy-now-btn">{{ 'Back' | translate }}</a>
+              <button id="nextButton" class="brand-button brand-button-outline buy-now-btn Next-Button" (click)="onNext()">{{ 'Next' | translate }}</button>
             </div>
 
             <div class="additional-info mt-4">
-              <div class="info-item"><i class="bi bi-truck"></i><span>Shipping shown at checkout</span></div>
-              <div class="info-item"><i class="bi bi-arrow-repeat"></i><span>30-day return policy</span></div>
-              <div class="info-item"><i class="bi bi-shield-check"></i><span>2-year warranty</span></div>
+              <div class="info-item"><i class="bi bi-truck"></i><span>{{ 'Shipping shown at checkout' | translate }}</span></div>
+              <div class="info-item"><i class="bi bi-arrow-repeat"></i><span>{{ 'Exchange within 7 days of receipt, subject to conditions' | translate }}</span></div>
+              <div class="info-item"><i class="bi bi-shield-check"></i><span>{{ '3-year limited warranty' | translate }}</span></div>
             </div>
           </div>
         </div>
@@ -159,10 +154,10 @@
   <div class="info-modal active">
     <div class="info-modal-content">
       <div class="info-modal-header">
-        <h3>{{ modal.title }}</h3>
+        <h3>{{ (modal.title) | translate }}</h3>
         <button class="info-modal-close" (click)="closeInfo()"><i class="bi bi-x"></i></button>
       </div>
-      <div class="info-modal-body" [innerHTML]="modal.body"></div>
+      <div class="info-modal-body" [innerHTML]="modal.body | translateHelpHtml"></div>
     </div>
   </div>
 }

@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { AfterViewInit, Component, ElementRef, Signal, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { PricingService } from '../../shared/pricing.service';
@@ -13,23 +14,23 @@ interface BespokeOption {
 }
 
 const BESPOKE_OPTIONS: BespokeOption[] = [
-  { value: 'Pavé_Bridge 8500', label: 'Pavé Bridge - 8,500 B', name: 'Pavé Bridge', image: '/assets/img/product/bespoke/Pave_Bridge.avif' },
-  { value: 'Pavé_Band 9500', label: 'Pavé Band - 9,500 B', name: 'Pavé Band', image: '/assets/img/product/bespoke/Pave_Band.avif' },
-  { value: 'Hidden_Halo 9500', label: 'Hidden Halo - 9,500 B', name: 'Hidden_Halo', image: '/assets/img/product/bespoke/Hidden_Halo.avif' },
+  { value: 'Pavé_Bridge 8500', label: 'Pavé Bridge - 8,500 B', name: 'Pavé Bridge', image: '/assets/img/product/bespoke/Pave_Bridge.png' },
+  { value: 'Pavé_Band 9500', label: 'Pavé Band - 9,500 B', name: 'Pavé Band', image: '/assets/img/product/bespoke/Pave_Band.png' },
+  { value: 'Hidden_Halo 9500', label: 'Hidden Halo - 9,500 B', name: 'Hidden_Halo', image: '/assets/img/product/bespoke/Hidden_Halo.png' },
 ];
 
 const INFO_OPTIONS = [
-  { key: 'Pavé_Bridge', title: 'Pavé Bridge (+8,500 ฿)', body: 'การตกแต่งแบบ Pavé Bridge เป็นการฝังเพชรเล็กๆ หลายเม็ดบนตัวแหวนอย่างต่อเนื่อง ทำให้แหวนดูมีความหรูหราและส่องแสงระยิบระยับ เหมาะสำหรับผู้ที่ต้องการความโดดเด่นและความสวยงามที่ละเอียดอ่อน' },
-  { key: 'Secret_Halo', title: 'Secret Halo (+7,500 ฿)', body: 'การออกแบบ Secret Halo คือการฝังเพชรเล็กๆ รอบๆ เพชรเม็ดหลักในตำแหน่งที่ซ่อนอยู่ ทำให้เพชรเม็ดหลักดูใหญ่ขึ้นและมีความระยิบระยับมากยิ่งขึ้น โดยไม่ทำให้ดีไซน์ดูซับซ้อนเกินไป' },
-  { key: 'Prong_Setting', title: 'Prong Setting (+6,000 ฿)', body: 'การยึดเพชรแบบ Prong Setting เป็นการใช้ตัวยึดโลหะเล็กๆ (Prong) ในการยึดเพชร ทำให้แสงสามารถเข้าถึงเพชรได้มากที่สุด เพชรจึงส่องแสงได้อย่างเต็มที่ และดูสวยงามแบบคลาสสิค' },
-  { key: 'Gallery_Wire', title: 'Gallery Wire (+5,500 ฿)', body: 'การตกแต่ง Gallery Wire เป็นการใช้ลวดโลหะที่ประณีตในการสร้างลวดลายที่ละเอียดอ่อนรอบๆ แหวน ให้ความรู้สึกที่คลาสสิคและมีเอกลักษณ์ เหมาะสำหรับผู้ที่ชื่นชอบรายละเอียดที่ซับซ้อน' },
-  { key: 'Engraving', title: 'Engraving (+3,000 ฿)', body: 'การแกะสลักข้อความ (Engraving) เป็นการเพิ่มความหมายพิเศษให้กับแหวน สามารถแกะสลักชื่อ วันที่สำคัญ หรือข้อความที่มีความหมายได้ ทำให้แหวนมีเอกลักษณ์และความหมายเฉพาะตัว' },
+  { key: 'Pavé_Bridge', title: 'Pavé Bridge (+8,500 ฿)', body: "A pavé bridge sets small diamonds beneath the center setting for delicate, continuous sparkle." },
+  { key: 'Secret_Halo', title: 'Secret Halo (+7,500 ฿)', body: "A secret halo places small diamonds around the hidden base of the center stone, adding sparkle and a larger appearance without a complex design." },
+  { key: 'Prong_Setting', title: 'Prong Setting (+6,000 ฿)', body: "Prong settings hold the diamond with small metal claws, allowing light to reach the stone for a brilliant, classic look." },
+  { key: 'Gallery_Wire', title: 'Gallery Wire (+5,500 ฿)', body: "Gallery wire adds fine metalwork around the setting for a distinctive, classic look with intricate details." },
+  { key: 'Engraving', title: 'Engraving (+3,000 ฿)', body: "Engrave a name, special date, or meaningful message to give your ring a personal significance." },
 ];
 
 @Component({
   selector: 'app-setting-bespoke',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TranslatePipe, RouterLink],
   templateUrl: './setting-bespoke.html',
 })
 export class SettingBespoke implements AfterViewInit {

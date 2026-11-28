@@ -1,0 +1,131 @@
+.jewelry-menu.jewelry-menu { position: static; }
+.header-nav, .announcement-slider { min-width:0; max-width:100%; }
+.announcement-slider { width:100%; overflow:hidden; }
+.header-actions .mobile-nav-toggle { border:0; padding:0; background:transparent; min-height:44px; width:32px; flex-shrink:0; line-height:1; }
+.jewelry-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 15px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--boutique-cream, #f4f1ea);
+  font-family: var(--bellefair-font);
+  font-size: var(--header-menu-size, 13px);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.jewelry-menu-trigger.active { color: var(--boutique-gold); text-decoration: underline; text-underline-offset: 8px; }
+.jewelry-menu-trigger i { font-size: 11px; transition: transform .2s ease; }
+.is-open .jewelry-menu-trigger { color: var(--boutique-gold, #c7b08b); }
+.is-open .jewelry-menu-trigger i { transform: rotate(180deg); }
+.jewelry-menu-trigger i { background: transparent; color: inherit; }
+.jewelry-menu-trigger[aria-expanded="false"] i { transform: none; }
+.jewelry-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10001;
+  width: min(1120px, calc(100vw - 64px));
+  max-height: calc(100dvh - var(--header-height, 88px) - 24px);
+  padding: 28px;
+  overflow-y: auto;
+  border: 1px solid var(--boutique-line);
+  border-top: 2px solid var(--boutique-gold);
+  border-radius: 0 0 10px 10px;
+  background: var(--boutique-cream);
+  box-shadow: 0 12px 28px rgb(80 16 34 / 10%);
+  transform: translateX(-50%);
+}
+.jewelry-menu.is-open > .jewelry-dropdown { display: block; }
+@media (hover: hover) {
+  .jewelry-menu:not(.hover-dismissed):hover > .jewelry-dropdown { display: block; }
+}
+.jewelry-dropdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--boutique-line);
+  color: var(--redwine-color);
+  font-family: var(--default-font);
+  font-size: 14px;
+}
+.jewelry-dropdown .jewelry-dropdown-heading a {
+  display: inline-block;
+  padding: 0 0 3px;
+  border-bottom: 1px solid var(--gold-color);
+  font-family: var(--default-font);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.jewelry-menu-intro .editorial-kicker { font-size: 10px; margin-bottom: 7px; color: var(--boutique-muted); }
+.jewelry-menu-intro h2 { font-family: var(--heading-font); font-size: 28px; margin: 0; color: var(--boutique-red); }
+.jewelry-menu-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.jewelry-dropdown .jewelry-menu-card {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  white-space: normal;
+}
+.jewelry-menu-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px;
+  transition: transform .25s ease, filter .25s ease;
+}
+.jewelry-menu-card span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 2px 8px;
+  border-bottom: 1px solid transparent;
+  color: var(--redwine-color);
+  font-family: var(--default-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+}
+.jewelry-menu-card:hover img { transform: translateY(-3px); filter: brightness(1.1); }
+.jewelry-menu-card span i { font-size: 12px; color: #8a652d; }
+.jewelry-menu-card:hover span { border-bottom-color: var(--gold-color); }
+.jewelry-menu-trigger:focus-visible,
+.jewelry-dropdown a:focus-visible { outline: 2px solid var(--redwine-color); outline-offset: 4px; }
+@media (max-width: 1199px) {
+  .jewelry-menu-trigger { width: 100%; padding: 10px 20px; font-size: 15px; color: var(--boutique-ink, #282420); }
+  .jewelry-dropdown {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 0 12px 12px;
+    padding: 16px;
+    box-shadow: none;
+    transform: none;
+  }
+  .jewelry-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .jewelry-dropdown .jewelry-menu-card { border-bottom: 0; }
+  .jewelry-menu-card span { font-size: 13px; }
+  .jewelry-menu-trigger.active { color: #8a652d; }
+  .jewelry-dropdown-heading { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jewelry-menu-trigger i, .jewelry-menu-card img { transition: none; }
+  .jewelry-menu-card:hover img { transform: none; }
+}

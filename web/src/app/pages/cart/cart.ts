@@ -1,4 +1,5 @@
-﻿import { Component, inject, signal } from '@angular/core';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../../shared/cart.service';
 import { resolveApiBaseUrl } from '../../shared/api-base-url';
@@ -13,12 +14,14 @@ type CheckoutStatus = 'idle' | 'submitting' | 'error';
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [RouterLink, GoodToKnow],
+  imports: [TranslatePipe, RouterLink, GoodToKnow],
   templateUrl: './cart.html',
+  styleUrl: './cart.css',
 })
 export class Cart {
   readonly cart = inject(CartService);
   readonly trustBadges = TRUST_BADGES;
+  readonly hasQuoteItems = computed(()=>this.cart.items().some(item=>item.requiresQuote));
   private readonly router = inject(Router);
   private readonly settingSelection = inject(SettingSelectionService);
   private readonly productSelection = inject(ProductSelectionService);
@@ -37,16 +40,23 @@ export class Cart {
   viewOrEdit(id: string): void {
     const item = this.cart.items().find((candidate) => candidate.id === id);
     if (!item) return;
+    if (item.jewelrySnapshot) {
+      const selection=item.jewelrySnapshot;
+      this.router.navigate(['/jewelry/design',selection.productId,'summary'],{queryParams:{material:selection.material,color:selection.color,size:selection.size,variant:selection.variantId,cartItemId:item.id}});
+      return;
+    }
     loadItemIntoSelection(item, this.settingSelection, this.productSelection);
     this.router.navigate(['/jewelry/engagement-summary'], { queryParams: { cartItemId: item.id } });
   }
 
   async submit(): Promise<void> {
-    if (this.status() === 'submitting' || this.cart.items().length === 0) return;
+    if (this.status() === 'submitting' || this.cart.items().length === 0 || this.hasQuoteItems()) return;
     this.status.set('submitting');
     this.errorMessage.set('');
     try {
       const items = this.cart.items().map((item) => ({
+        quantity:this.cart.quantity(item),
+        jewelry: item.jewelrySnapshot,
         settingId: item.settingId,
         diamondId: item.diamondId,
         ringSize: item.ringSize,

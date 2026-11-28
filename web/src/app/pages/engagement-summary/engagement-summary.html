@@ -1,25 +1,25 @@
-<main class="main">
+<main class="main product-selection-page product-summary-page">
   <app-ring-flow-header [activeStep]="3" [subLabel]="'Complete Ring'"></app-ring-flow-header>
 
   <div class="tr-theme">
   <div class="tr-container" style="padding-top: 24px; padding-bottom: 80px;">
     @if (!setting() && !diamond()) {
       <p class="tr-lede" style="text-align: center;">
-        No configuration found yet. <a routerLink="/jewelry/engagement-ring">Start by choosing a setting</a>.
+        {{ 'No configuration found yet.' | translate }} <a routerLink="/jewelry/engagement-ring">{{ 'Start by choosing a setting' | translate }}</a>.
       </p>
     } @else {
-      <div class="row g-5">
-        <div class="col-lg-6 tr-sticky-col">
+      <div class="jewel-layout">
+        <div class="jewel-gallery">
           <div class="tr-card tr-card-image tr-zoom" style="aspect-ratio: 1 / 1; margin-bottom: 16px; position: relative;"
             (mousemove)="onImageMouseMove($event)" (mouseleave)="onImageMouseLeave()">
             <img #ringImage [src]="activeImage()" [alt]="setting()?.name || 'Selected ring'" class="tr-zoom-img"
               loading="eager" fetchpriority="high"
               [class.tr-zoom-img--active]="isZooming()" [style.transform-origin]="zoomOrigin()">
             @if (availableAngles().length > 1) {
-              <button type="button" class="tr-image-nav-btn tr-image-nav-btn--prev" aria-label="Previous image" (click)="prevAngle()">
+              <button type="button" class="tr-image-nav-btn tr-image-nav-btn--prev" [attr.aria-label]="'Previous image' | translate" (click)="prevAngle()">
                 <i class="bi bi-chevron-left"></i>
               </button>
-              <button type="button" class="tr-image-nav-btn tr-image-nav-btn--next" aria-label="Next image" (click)="nextAngle()">
+              <button type="button" class="tr-image-nav-btn tr-image-nav-btn--next" [attr.aria-label]="'Next image' | translate" (click)="nextAngle()">
                 <i class="bi bi-chevron-right"></i>
               </button>
             }
@@ -28,21 +28,21 @@
             @for (angle of angles; track angle.key) {
               @if (angleImage(angle.key); as thumbSrc) {
                 <button type="button" class="tr-thumb" [class.active]="activeAngle() === angle.key"
-                  [attr.aria-label]="angle.label" (click)="activeAngle.set(angle.key)">
-                  <img [src]="thumbSrc" [alt]="angle.label" loading="eager" fetchpriority="low" decoding="async">
+                  [attr.aria-label]="angle.label | translate" (click)="activeAngle.set(angle.key)">
+                  <img [src]="thumbSrc" [alt]="angle.label | translate" loading="eager" fetchpriority="low" decoding="async">
                 </button>
               }
             }
           </div>
         </div>
 
-        <div class="col-lg-6">
+        <div class="jewel-information">
           @if (setting(); as setting) {
-            <div class="tr-card" style="padding: 20px; margin-bottom: 16px;">
+            <div class="tr-card jewel-summary-card">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
-                <div class="tr-eyebrow">1 &middot; The Setting</div>
+                <div class="tr-eyebrow">{{ '1 &middot; The Setting' | translate }}</div>
                 <button type="button" (click)="goToChangeSetting()" class="tr-lede" style="font-size: 13px; text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0;">
-                  Change
+                  {{ 'Change' | translate }}
                 </button>
               </div>
               <div class="row g-3 align-items-center">
@@ -54,35 +54,35 @@
                 <div class="col-8">
                   <div class="tr-card-title">{{ setting.name }}</div>
                   <div class="tr-card-meta">
-                    {{ materialLabelText() }} &middot; {{ colorLabelText() }}
-                    @if (setting.ringSize) { &middot; Size {{ setting.ringSize }} }
+                    {{ materialLabelText() | translate }} {{ '&middot;' | translate }} {{ colorLabelText() | translate }}
+                    @if (setting.ringSize) { {{ '&middot; Size' | translate }} {{ setting.ringSize }} }
                   </div>
-                  <div class="tr-card-price">THB {{ formatPrice(setting.price) }}</div>
+                  <div class="tr-card-price">{{ 'THB' | translate }} {{ formatPrice(setting.price) }}</div>
                 </div>
               </div>
             </div>
           }
 
           @if (diamond(); as diamond) {
-            <div class="tr-card" style="padding: 20px; margin-bottom: 16px;">
+            <div class="tr-card jewel-summary-card">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
-                <div class="tr-eyebrow">2 &middot; The Diamond</div>
+                <div class="tr-eyebrow">{{ '2 &middot; The Diamond' | translate }}</div>
                 <a routerLink="/jewelry/diamond-selection" class="tr-lede" style="font-size: 13px; text-decoration: underline; cursor: pointer;">
-                  Change
+                  {{ 'Change' | translate }}
                 </a>
               </div>
               <div class="row g-3 align-items-center">
                 <div class="col-4">
                   <div class="tr-card-image" style="aspect-ratio: 1 / 1;">
-                    <img [src]="diamondImage()" alt="Selected diamond" loading="eager" fetchpriority="low" decoding="async">
+                    <img [src]="diamondImage()" [alt]="'Selected diamond' | translate" loading="eager" fetchpriority="low" decoding="async">
                   </div>
                 </div>
                 <div class="col-8">
                   <div class="tr-card-title">{{ diamondTitle() }}</div>
                   <div class="tr-card-meta">
-                    Color: {{ diamond['color'] }} &middot; Clarity: {{ diamond['clarity'] }} &middot; Cut: {{ diamond['cut'] }}
+                    {{ 'Color:' | translate }} {{ (diamond['color']) | translate }} {{ '&middot; Clarity:' | translate }} {{ (diamond['clarity']) | translate }} {{ '&middot; Cut:' | translate }} {{ (diamond['cut']) | translate }}
                   </div>
-                  <div class="tr-card-price">THB {{ formatPrice(diamond['price']) }}</div>
+                  <div class="tr-card-price">{{ 'THB' | translate }} {{ (formatPrice(diamond['price'])) | translate }}</div>
                 </div>
               </div>
             </div>
@@ -90,32 +90,32 @@
 
           <div class="tr-price-breakdown" style="margin-bottom: 20px;">
             <div class="tr-price-row">
-              <span>Setting Price</span>
-              <span>THB {{ formatPrice(setting()?.price || '0') }}</span>
+              <span>{{ 'Setting Price' | translate }}</span>
+              <span>{{ 'THB' | translate }} {{ formatPrice(setting()?.price || '0') }}</span>
             </div>
             <div class="tr-price-row">
-              <span>Diamond Price</span>
-              <span>THB {{ formatPrice(diamondPrice()) }}</span>
+              <span>{{ 'Diamond Price' | translate }}</span>
+              <span>{{ 'THB' | translate }} {{ formatPrice(diamondPrice()) }}</span>
             </div>
             <div class="tr-price-row tr-total">
-              <span>Estimated Total</span>
-              <span>THB {{ totalPrice() }}</span>
+              <span>{{ 'Estimated Total' | translate }}</span>
+              <span>{{ 'THB' | translate }} {{ totalPrice() }}</span>
             </div>
           </div>
 
-          <button type="button" class="tr-btn tr-btn-primary" style="width: 100%;" (click)="addToCart()">
-            {{ addedToCart() ? (isEditingCartItem() ? 'Updated ✓' : 'Added to Bag ✓') : (isEditingCartItem() ? 'Update Shopping Bag' : 'Add to Shopping Bag') }}
+          <button type="button" class="tr-btn tr-btn-primary jewel-primary" (click)="addToCart()">
+            {{ (addedToCart() ? (isEditingCartItem() ? 'Updated ✓' : 'Added to Bag ✓') : (isEditingCartItem() ? 'Update Shopping Bag' : 'Add to Shopping Bag')) | translate }}
           </button>
 
           <div class="row g-2" style="margin-top: 10px;">
             <div class="col-6">
               <button type="button" class="tr-btn tr-btn-outline" style="width: 100%;" (click)="addToFavorites()">
-                <i class="bi bi-heart"></i> {{ addedToFavorites() ? (isEditingFavoriteItem() ? 'Updated ✓' : 'Saved ✓') : (isEditingFavoriteItem() ? 'Update Favorites' : 'Save to Favorites') }}
+                <i class="bi bi-heart"></i> {{ (addedToFavorites() ? (isEditingFavoriteItem() ? 'Updated ✓' : 'Saved ✓') : (isEditingFavoriteItem() ? 'Update Favorites' : 'Save to Favorites')) | translate }}
               </button>
             </div>
             <div class="col-6">
               <button type="button" class="tr-btn tr-btn-outline" style="width: 100%;" (click)="consultModal.open()">
-                <i class="bi bi-chat-dots"></i> Consult an Expert
+                <i class="bi bi-chat-dots"></i> {{ 'Consult an Expert' | translate }}
               </button>
             </div>
           </div>
@@ -124,10 +124,12 @@
             @for (badge of trustBadges; track badge.label) {
               <div class="col-4">
                 <i class="bi {{ badge.icon }}" style="color: var(--tr-secondary); font-size: 18px;"></i>
-                <div style="font-size: 11px; color: var(--tr-on-surface-variant); margin-top: 4px;">{{ badge.label }}</div>
+                <div style="font-size: 11px; color: var(--tr-on-surface-variant); margin-top: 4px;">{{ (badge.label) | translate }}</div>
               </div>
             }
           </div>
+          <a routerLink="/jewelry/engagement-ring" class="jewel-back">{{ '&larr; See All Settings' | translate }}</a>
+          <p class="jewel-checkout-note"><i class="bi bi-shield-check" aria-hidden="true"></i>{{ 'Prices and availability are confirmed again at secure checkout.' | translate }}</p>
         </div>
       </div>
 

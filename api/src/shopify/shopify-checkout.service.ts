@@ -1,8 +1,11 @@
 ﻿import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { parseShopifySpecs } from './shopify-description';
+import { shopifyJewelryOptions, shopifyJewelryCategory } from './shopify-jewelry';
 
 interface CheckoutItem {
+  quantity?: number;
+  jewelry?: {productId?: string; variantId?: string; material?: string; color?: string; size?: string};
   settingId?: string;
   diamondId?: string;
   ringSize?: string;
@@ -12,12 +15,16 @@ interface CheckoutItem {
 interface ShopifyVariant {
   id: string;
   availableForSale: boolean;
+  price?: {amount: string; currencyCode: string};
   selectedOptions: Array<{ name: string; value: string }>;
 }
 
 interface ShopifyProduct {
   handle: string;
   title: string;
+  productType?: string;
+  tags?: string[];
+  collections?: { nodes: Array<{ handle: string; title: string }> };
   descriptionHtml: string;
   variants: { nodes: ShopifyVariant[] };
 }
@@ -36,8 +43,9 @@ interface CartLine {
 const PRODUCT_QUERY = [
   'query ProductForCheckout($handle: String!) {',
   '  product(handle: $handle) {',
-  '    handle title descriptionHtml',
-  '    variants(first: 100) { nodes { id availableForSale selectedOptions { name value } } }',
+  '    handle title descriptionHtml productType tags',
+  '    collections(first: 100) { nodes { handle title } }',
+  '    variants(first: 250) { nodes { id availableForSale price { amount currencyCode } selectedOptions { name value } } }',
   '  }',
   '}',
 ].join('\n');
@@ -79,6 +87,25 @@ function attributes(entries: Array<[string, unknown]>): Array<{ key: string; val
 export class ShopifyCheckoutService {
   private readonly domain = process.env.SHOPIFY_STORE_DOMAIN || 'pyesre-rc.myshopify.com';
   private readonly token = process.env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN || '';
+
+  private jewelryId(value: unknown): string {
+    if (typeof value !== 'string' || !/^(bracelets|earrings|necklace|wedding-rings-man|wedding-rings-woman|engagement-rings)-[a-z0-9-]{1,160}$/.test(value)) {
+      throw new HttpException('Jewelry ID is invalid', HttpStatus.BAD_REQUEST);
+    }
+    return value;
+  }
+
+  private jewelryOptions(variant: ShopifyVariant): {material: string; color: string; size?: string} {
+    return shopifyJewelryOptions(variant.selectedOptions);
+  }
+
+  async jewelryAvailability(rawId: string) {
+    const id=this.jewelryId(rawId);
+    const product=await this.product('yaniga-jewelry-'+id);
+    return {variants: product.variants.nodes.map(v=>({
+      ...this.jewelryOptions(v), amount:Number(v.price?.amount ?? 0), currency:v.price?.currencyCode ?? '', available:v.availableForSale,
+    }))};
+  }
 
   private async graphql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
     if (!this.token) {
@@ -156,6 +183,55 @@ export class ShopifyCheckoutService {
         throw new HttpException('Invalid cart item', HttpStatus.BAD_REQUEST);
       }
       const item = rawItem as CheckoutItem;
+      const quantity=item.quantity === undefined ? 1 : item.quantity;
+      if(!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+        throw new HttpException('Quantity must be an integer between 1 and 99',HttpStatus.BAD_REQUEST);
+      }
+      if (item.jewelry) {
+        if (item.settingId || item.diamondId) throw new HttpException('Jewelry cannot be combined with a separate setting or diamond in one item', HttpStatus.BAD_REQUEST);
+        if (item.jewelry.variantId !== undefined) {
+          const { productId, variantId } = item.jewelry;
+          if (typeof productId !== 'string' || !/^[a-z0-9][a-z0-9-]{0,254}$/.test(productId)
+            || typeof variantId !== 'string' || !/^gid:\/\/shopify\/ProductVariant\/\d+$/.test(variantId)) {
+            throw new HttpException('Invalid Shopify jewelry selection', HttpStatus.BAD_REQUEST);
+          }
+          const product = await getProduct(productId);
+          const variant = product.variants.nodes.find((candidate) => candidate.id === variantId);
+          if (!variant?.availableForSale || variant.price?.currencyCode !== 'THB'
+            || !Number.isFinite(Number(variant.price.amount)) || Number(variant.price.amount) <= 0) {
+            throw new HttpException('The selected jewelry is unavailable', HttpStatus.CONFLICT);
+          }
+          if (shopifyJewelryCategory(product) === 'Engagement Rings') {
+            throw new HttpException('This setting requires a complete quotation before payment', HttpStatus.CONFLICT);
+          }
+          const options = shopifyJewelryOptions(variant.selectedOptions, product.title);
+          const ringSize = options.size || item.jewelry.size;
+          if (!options.size && /Rings/.test(shopifyJewelryCategory(product))
+            && (typeof ringSize !== 'string' || !/^(4[4-9]|5[0-9])$/.test(ringSize))) {
+            throw new HttpException('Valid ring size is required', HttpStatus.BAD_REQUEST);
+          }
+          lines.push({ merchandiseId: variant.id, quantity, attributes: attributes([
+            ['_Configuration ID', randomUUID()], ['_Jewelry ID', productId], ['_Jewelry', product.title],
+            ...variant.selectedOptions.filter((option) => option.value !== 'Default Title')
+              .map((option): [string, unknown] => [option.name, option.value]),
+            ...(!options.size && ringSize ? [['Ring Size', ringSize] as [string, unknown]] : []),
+          ]) });
+          continue;
+        }
+        const id=this.jewelryId(item.jewelry.productId);
+        const {material,color}=item.jewelry;
+        if (!['silver','9k','14k','18k','platinum'].includes(material ?? '') || !(material === 'platinum' ? color === 'platinum' : ['white','yellow','rose'].includes(color ?? ''))) throw new HttpException('Jewelry material and color are required',HttpStatus.BAD_REQUEST);
+        if (id.startsWith('engagement-rings-')) throw new HttpException('This setting requires a complete quotation before payment',HttpStatus.CONFLICT);
+        const size=item.jewelry.size;
+        if (id.startsWith('wedding-rings-') && (typeof size!=='string' || !/^(4[4-9]|5[0-9])$/.test(size))) throw new HttpException('Valid ring size is required',HttpStatus.BAD_REQUEST);
+        const product=await getProduct('yaniga-jewelry-'+id);
+        const variant=product.variants.nodes.find(v=>{const options=this.jewelryOptions(v);return options.material===material && options.color===color && (!options.size || options.size===size);});
+        if (!variant?.availableForSale || variant.price?.currencyCode!=='THB' || !(Number(variant.price.amount)>0)) throw new HttpException('The selected jewelry configuration needs a confirmed quotation',HttpStatus.CONFLICT);
+        lines.push({merchandiseId:variant.id,quantity,attributes:attributes([
+          ['_Configuration ID',randomUUID()],['_Jewelry ID',id],['_Jewelry',product.title],['Material',material],['Color',color],['Ring Size',id.startsWith('wedding-rings-')?size:undefined],
+        ])});
+        continue;
+      }
       if (!item.settingId && !item.diamondId) {
         throw new HttpException('Cart item requires a setting or diamond', HttpStatus.BAD_REQUEST);
       }
@@ -186,7 +262,7 @@ export class ShopifyCheckoutService {
         }
         lines.push({
           merchandiseId: settingVariant.id,
-          quantity: 1,
+          quantity,
           attributes: attributes([
             ['_Configuration ID', configurationId],
             ['_Setting ID', item.settingId],
@@ -206,7 +282,7 @@ export class ShopifyCheckoutService {
         const variant = this.availableVariant(diamond);
         lines.push({
           merchandiseId: variant.id,
-          quantity: 1,
+          quantity,
           attributes: attributes([
             ['_Configuration ID', configurationId],
             ['_Diamond ID', item.diamondId],
@@ -241,6 +317,7 @@ export class ShopifyCheckoutService {
       cartCreate: {
         cart: { checkoutUrl: string; lines: { nodes: Array<{ id: string }> } } | null;
         userErrors: Array<{ message: string }>;
+        warnings?: Array<{message:string}>;
       };
     }>(CREATE_CART_MUTATION, {
       input: {
@@ -249,6 +326,9 @@ export class ShopifyCheckoutService {
       },
     });
     const payload = result.cartCreate;
+    if(payload.warnings?.length) {
+      throw new HttpException(payload.warnings.map(w=>w.message).join('; '),HttpStatus.CONFLICT);
+    }
     if (payload.userErrors.length || !payload.cart?.checkoutUrl) {
       throw new HttpException(
         payload.userErrors.map((error) => error.message).join('; ') || 'Shopify could not create checkout',

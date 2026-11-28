@@ -1,37 +1,34 @@
 <footer id="footer" class="footer">
   <div class="footer-newsletter">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8 text-center">
-          <h2>Consult with jewelry specialist</h2>
-          <p>Have a question or need guidance?<br>Our team is always here to help you. Feel free to reach out
-            anytime.</p>
-          <form action="forms/newsletter.php" method="post" class="php-email-form">
-            <div class="newsletter-form d-flex">
-              <input type="email" name="email" placeholder="Your email address" required>
-              <button type="submit">Subscribe</button>
-            </div>
-            <div class="loading">Loading</div>
-            <div class="error-message"></div>
-            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
-          </form>
+    <div class="container footer-consultation">
+        <div class="footer-consultation-copy">
+          <span class="editorial-kicker">{{ isCustomJewelry() ? 'YANIGA · YOUR IDEAS' : 'YANIGA · PERSONAL CONSULTATION' }}</span>
+          @if (isCustomJewelry()) {
+            <h2>{{ 'Tell Us Your Idea' | translate }}</h2>
+            <p>{{ 'Bring a reference, a sketch, or simply an idea. Let us help you turn it into your own piece of jewelry.' | translate }}</p>
+          } @else {
+            <h2>{{ 'Consult a Jewelry Specialist' | translate }}</h2>
+            <p>{{ 'Have a question or need guidance?' | translate }} {{ 'Our team is always here to help you. Feel free to reach out anytime.' | translate }}</p>
+          }
         </div>
-      </div>
+        <div class="footer-consultation-actions">
+          <a routerLink="/contact" class="brand-button footer-contact-button">{{ (isCustomJewelry() ? 'Share Your Idea' : 'Book a consultation') | translate }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
     </div>
   </div>
 
   <div class="footer-main">
     <div class="container">
       <div class="row gy-4">
-        <div class="col-lg-6 col-md-6 col-sm-12">
+        <div class="col-lg-5 col-md-12">
           <div class="footer-widget footer-about">
             <a routerLink="/" class="logo">
-              <span class="sitename">YANIGA DIAMONDS</span>
+              <span class="sitename">{{ 'YANIGA DIAMONDS' | translate }}</span>
             </a>
             <div class="footer-contact mt-4">
               <div class="contact-item">
                 <i class="bi bi-geo-alt"></i>
-                <span>BIS Building, 119 Mahesak Road, Room 4F12, 4th Floor, Suriyawong, Bang Rak, Bangkok 10500, Thailand</span>
+                <span>{{ 'BIS Building, 119 Mahesak Road, Room 4F12, 4th Floor, Suriyawong, Bang Rak, Bangkok 10500, Thailand' | translate }}</span>
               </div>
               <div class="contact-item">
                 <i class="bi bi-telephone"></i>
@@ -39,31 +36,39 @@
               </div>
               <div class="contact-item">
                 <i class="bi bi-envelope"></i>
-                <span>info&#64;yanigadiamond.com</span>
+                <span>{{ 'info&#64;yanigadiamond.com' | translate }}</span>
               </div>
             </div>
             <div class="social-links mt-4">
-              <h5>Connect With Us</h5>
+              <h5>{{ 'Connect With Us' | translate }}</h5>
               <div class="social-icons">
-                <a href="https://www.facebook.com/profile.php?id=61572200623795" aria-label="Facebook" target="_blank"><i class="bi bi-facebook"></i></a>
-                <a href="https://www.instagram.com/yanigadiamond/" aria-label="Instagram" target="_blank"><i class="bi bi-instagram"></i></a>
-                <a href="https://www.tiktok.com/@yanigadiamond" aria-label="TikTok" target="_blank"><i class="bi bi-tiktok"></i></a>
-                <a href="https://lin.ee/4yK7TDX" aria-label="Line" target="_blank"><i class="bi bi-line"></i></a>
-                <a href="https://wa.me/66858857888" aria-label="WhatsApp" target="_blank"><i class="bi bi-whatsapp"></i></a>
+                @for (channel of channels.slice(0, 5); track channel.name) {
+                  <a [href]="channel.href" [attr.aria-label]="channel.name" target="_blank" rel="noopener noreferrer"><i [class]="'bi bi-' + channel.icon" aria-hidden="true"></i></a>
+                }
               </div>
             </div>
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-6 col-sm-6 offset-lg-2 d-none d-lg-block">
-          <div class="footer-widget">
-            <h4>Explore</h4>
-            <ul class="footer-links">
-              <li><a routerLink="/jewelry/engagement-ring">Engagement Rings</a></li>
-              <li><a routerLink="/diamonds">Diamonds</a></li>
-              <li><a routerLink="/knowledge">Diamonds Education</a></li>
-            </ul>
-          </div>
+        <div class="col-lg-7 col-md-12">
+          <nav class="footer-explore" [attr.aria-label]="'Explore' | translate">
+            <div class="footer-widget"><h4>{{ 'Jewelry' | translate }}</h4><ul class="footer-links">
+              <li><a routerLink="/jewelry">{{ 'View all jewelry' | translate }}</a></li>
+              <li><a routerLink="/jewelry/engagement-ring">{{ 'Engagement Rings' | translate }}</a></li>
+              <li><a routerLink="/diamonds">{{ 'Diamonds' | translate }}</a></li>
+              <li><a routerLink="/custom-jewelry">{{ 'Custom Jewelry' | translate }}</a></li>
+            </ul></div>
+            <div class="footer-widget"><h4>{{ 'KNOWLEDGE' | translate }}</h4><ul class="footer-links">
+              <li><a routerLink="/knowledge">{{ 'Diamonds Education' | translate }}</a></li>
+              <li><a routerLink="/diamond-guide">{{ 'Diamond Guide' | translate }}</a></li>
+              <li><a routerLink="/about">{{ 'About Us' | translate }}</a></li>
+            </ul></div>
+            <div class="footer-widget"><h4>{{ 'Contact Us' | translate }}</h4><ul class="footer-links">
+              <li><a routerLink="/contact">{{ 'Contact Us' | translate }}</a></li>
+              <li><a routerLink="/faq">{{ 'FAQs' | translate }}</a></li>
+              <li><a routerLink="/policies">{{ 'Shipping & After-Sales Care' | translate }}</a></li>
+            </ul></div>
+          </nav>
         </div>
       </div>
     </div>
