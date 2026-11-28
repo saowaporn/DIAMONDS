@@ -1,7 +1,7 @@
 ﻿import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import type { DiamondRow } from '../diamonds/diamond-data.service';
 import type { RingSettingRow } from '../ring-settings/ring-setting-data.service';
-import { parseShopifySpecs } from './shopify-description';
+import { parseShopifySpecs, shopifyDiamondOrigin } from './shopify-description';
 import { shopifyJewelryCategory, shopifyJewelryOptions } from './shopify-jewelry';
 
 interface StorefrontProduct {
@@ -164,6 +164,7 @@ export class ShopifyCatalogService {
         certificate: specs.certificate || '',
         shape: specs.shape || '',
         carat: specs.carat || '',
+        origin: shopifyDiamondOrigin(product.productType, specs),
         color: specs.color || '',
         clarity: specs.clarity || '',
         price: variant.price.amount,

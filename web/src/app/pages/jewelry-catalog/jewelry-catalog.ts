@@ -6,8 +6,8 @@ import { CatalogSort } from '../../shared/catalog-sort';
 import { Component, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { DOCUMENT, Location } from '@angular/common';
 import { productDescription } from '../../shared/product-description';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { LanguageService } from '../../shared/i18n/language.service';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { JewelryProduct } from '../../shared/content/content-models';
@@ -236,6 +236,11 @@ export class JewelryCatalog {
         return category?.[this.language.language()] ?? '';
     });
     constructor() {
+        // Local filter edits use replaceState. When a real navigation selects a
+        // different category, the new URL must win over those previous edits.
+        this.router.events.pipe(takeUntilDestroyed()).subscribe(event => {
+            if (event instanceof NavigationEnd) this.localOptions.set({});
+        });
         void this.loadCatalog();
         effect(onCleanup => {
             const product = this.product();

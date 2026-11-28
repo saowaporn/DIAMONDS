@@ -19,16 +19,19 @@ export class DiamondDataService {
   ) {}
 
   async loadDiamondRows(): Promise<DiamondRow[]> {
+    // The Shopify catalog already owns its 60-second cache. A second cache here
+    // can retain old rows for another minute when pages are opened at different times.
+    if (this.shopifyCatalogService.isConfigured) {
+      return this.shopifyCatalogService.loadDiamondRows();
+    }
     const now = Date.now();
     if (this.cache && now < this.cacheExpiresAt) {
       return this.cache;
     }
 
-    const rows = this.shopifyCatalogService.isConfigured
-      ? await this.shopifyCatalogService.loadDiamondRows()
-      : await this.fetchFromSheets();
+    const rows = await this.fetchFromSheets();
     this.cache = rows;
-    this.cacheExpiresAt = now + (this.shopifyCatalogService.isConfigured ? 60_000 : CACHE_TTL_MS);
+    this.cacheExpiresAt = now + CACHE_TTL_MS;
     return rows;
   }
 
