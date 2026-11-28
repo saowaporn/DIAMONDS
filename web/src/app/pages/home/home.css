@@ -1,0 +1,182 @@
+.top-with-background { --home-hero-image: url('/assets/editorial/home-wine-editorial-v4.jpg'); min-height: clamp(440px, 39vw, 740px); background-image: var(--home-hero-image); }
+.top-with-background .top-content-white { padding-block: 56px; }
+.top-with-background .top-content-white h1 { font-size: clamp(40px, 4vw, 66px); font-weight: 400; line-height: 1.18; margin-bottom: 20px; text-wrap: balance; }
+.top-with-background .top-content-white p { max-width: 38ch; font-size: 17px; line-height: 1.8; margin-bottom: 24px; }
+.top-with-background .top-content-white .editorial-kicker { font-size: 10px; margin-bottom: 20px; }
+@media (max-width: 991px) {
+  .top-with-background { min-height: 0; display:block; padding:0; background-color:#160206; background-image:none; }
+  .top-with-background::after { content:''; display:block; height:clamp(320px,60vw,480px); background-image:var(--home-hero-image); background-repeat:no-repeat; background-size:auto 100%; background-position:right bottom; }
+  .top-with-background .top-overlay { display:none; }
+  .top-with-background .content-col .top-content-white { padding-block:32px; margin-bottom:0; text-align:left; }
+  .top-with-background .content-col .top-content-white .top-cta { margin-bottom:0; justify-content:flex-start; }
+  .top-with-background .top-content-white h1 { max-width:24ch; }
+  .top-with-background .top-content-white p { max-width:48ch; }
+  .top-with-background .image-col { display:none; }
+}
+@media (max-width: 767px) {
+  .top-with-background .top-content-white h1 { font-size:30px; font-size:clamp(28px,8vw,34px); line-height:1.4; margin-bottom:16px; }
+  .top-with-background .top-content-white p { font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
+}
+@media (max-width:575px) {
+  .top-with-background::after { height:75vw; max-height:340px; }
+  .top-with-background .content-col .top-content-white { padding-block:28px; }
+}
+
+.custom-jewelry {
+  padding: 32px 0 80px;
+  background: var(--background-color);
+}
+
+.yaniga-difference { padding:80px 0 88px; background:#240a10; color:#f3ebdd; }
+.difference-heading { max-width:740px; margin:0 auto 54px; text-align:center; }
+.difference-heading .editorial-kicker { display:block; margin-bottom:18px; color:#d4b679; font-size:11px; letter-spacing:.16em; }
+.difference-heading h2 { margin:0 0 22px; font-family:var(--heading-font); font-size:clamp(30px,3vw,44px); font-weight:400; line-height:1.45; color:#dec58f; text-wrap:balance; }
+.difference-heading p { max-width:60ch; margin:0 auto; font-size:15px; line-height:1.9; color:#d2c6bf; }
+.difference-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.difference-item { padding:0 28px; border-inline-start:1px solid rgb(212 182 121 / 25%); }
+.difference-item:first-child { padding-inline-start:0; border:0; }
+.difference-item:last-child { padding-inline-end:0; }
+.difference-item svg { width:38px; height:38px; margin-bottom:26px; color:#d4b679; }
+.difference-item h3 { color:#f3ebdd; font-family:var(--default-font); font-weight:500; font-size:17px; line-height:1.6; margin:0 0 14px; }
+.difference-item p { color:#d2c6bf; font-size:14px; line-height:1.9; margin:0; }
+@media(max-width:991px) {
+  .difference-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 0; }
+  .difference-item:nth-child(odd) { padding-inline-start:0; border:0; }
+}
+@media(max-width:575px) {
+  .yaniga-difference { padding:56px 0; }
+  .difference-heading { margin-bottom:36px; text-align:start; }
+  .difference-grid { grid-template-columns:1fr; gap:0; }
+  .difference-item, .difference-item:first-child { border:0; padding:26px 0; border-top:1px solid rgb(212 182 121 / 25%); }
+  .difference-item svg { width:32px; height:32px; margin-bottom:16px; }
+}
+
+.home-category-card { display: block; position: relative; overflow: hidden; border-radius: 6px; color: var(--boutique-ink); text-decoration: none; box-shadow: 0 5px 18px rgb(40 24 20 / 5%); }
+.home-category-image { aspect-ratio: 4 / 3; overflow: hidden; background: #eeeae5; }
+.home-category-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-category-overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: rgb(205 205 205 / 55%); opacity: 0; transition: opacity .2s ease; }
+.home-category-title { margin: 0; padding: 0; font-family: var(--heading-font); font-size: 23px; font-weight: 400; line-height: 1.5; text-align: center; color: #251b18; text-shadow: none; }
+.home-category-card:hover .home-category-overlay,
+.home-category-card:focus-visible .home-category-overlay { opacity: 1; }
+@media (hover: none) { .home-category-overlay { opacity: 1; background: rgb(205 205 205 / 35%); } }
+@media (prefers-reduced-motion: reduce) { .home-category-overlay { transition: none; } }
+
+.custom-jewelry-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  background: var(--surface-color);
+  border: 1px solid var(--gold-color);
+}
+
+.custom-jewelry-image {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.custom-jewelry-image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% center;
+}
+
+.custom-jewelry-copy {
+  align-self: center;
+  padding: 56px clamp(32px, 5vw, 72px);
+}
+
+.custom-jewelry-copy h2 {
+  margin: 0 0 24px;
+  color: var(--redwine-color);
+  font-family: var(--heading-font);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.custom-jewelry-intro {
+  max-width: 30ch;
+  margin: 0 0 20px;
+  color: var(--default-color);
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.custom-jewelry-description {
+  max-width: 48ch;
+  margin: 0 0 32px;
+  color: #524345;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.custom-jewelry-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 26px;
+  border: 1px solid var(--redwine-color);
+  border-radius: 3px;
+  background: var(--redwine-color);
+  color: var(--white-color);
+  font-family: var(--default-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.custom-jewelry-button:hover {
+  border-color: #340411;
+  background: #340411;
+  color: var(--white-color);
+}
+
+.custom-jewelry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 28px;
+}
+
+.custom-jewelry-links a {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--gold-color);
+  color: var(--redwine-color);
+  font-size: 13px;
+  line-height: 1.7;
+  text-decoration: none;
+}
+
+.custom-jewelry-button:focus-visible,
+.custom-jewelry-links a:focus-visible {
+  outline: 2px solid var(--redwine-color);
+  outline-offset: 5px;
+}
+
+@media (max-width: 991px) {
+  .custom-jewelry-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .custom-jewelry-image { min-height: 460px; }
+  .custom-jewelry-copy { padding: 40px 28px; }
+}
+
+@media (max-width: 767px) {
+  .custom-jewelry { padding: 16px 0 48px; }
+  .custom-jewelry-panel { grid-template-columns: minmax(0, 1fr); }
+  .custom-jewelry-image { min-height: 0; aspect-ratio: 4 / 3; }
+  .custom-jewelry-image img { object-position: 50% center; }
+  .custom-jewelry-copy { padding: 32px 24px; }
+  .custom-jewelry-copy h2 { margin-bottom: 20px; font-size: 36px; }
+  .custom-jewelry-intro { font-size: 18px; }
+  .custom-jewelry-button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-jewelry-button { transition: none; }
+}

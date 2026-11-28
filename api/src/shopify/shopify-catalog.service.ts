@@ -2,15 +2,19 @@
 import type { DiamondRow } from '../diamonds/diamond-data.service';
 import type { RingSettingRow } from '../ring-settings/ring-setting-data.service';
 import { parseShopifySpecs } from './shopify-description';
+import { shopifyJewelryCategory, shopifyJewelryOptions } from './shopify-jewelry';
 
 interface StorefrontProduct {
   handle: string;
   title: string;
   productType: string;
   descriptionHtml: string;
+  tags?: string[];
+  collections?: { nodes: Array<{ handle: string; title: string }> };
   images: { nodes: Array<{ url: string; altText: string | null }> };
   variants: {
     nodes: Array<{
+      id: string;
       sku: string | null;
       availableForSale: boolean;
       price: { amount: string; currencyCode: string };
@@ -31,10 +35,11 @@ const CATALOG_QUERY = [
   '  products(first: 100, after: $after) {',
   '    pageInfo { hasNextPage endCursor }',
   '    nodes {',
-  '      handle title productType descriptionHtml',
+  '      handle title productType descriptionHtml tags',
+  '      collections(first: 100) { nodes { handle title } }',
   '      images(first: 100) { nodes { url altText } }',
-  '      variants(first: 100) {',
-  '        nodes { sku availableForSale price { amount currencyCode } selectedOptions { name value } }',
+  '      variants(first: 250) {',
+  '        nodes { id sku availableForSale price { amount currencyCode } selectedOptions { name value } }',
   '      }',
   '    }',
   '  }',
@@ -111,6 +116,36 @@ export class ShopifyCatalogService {
       if (!cursor) break;
     }
     throw new HttpException('Shopify catalog pagination is incomplete', HttpStatus.BAD_GATEWAY);
+  }
+
+  async loadJewelryProducts() {
+    if (!this.isConfigured) {
+      throw new HttpException('Shopify catalog is not configured', HttpStatus.SERVICE_UNAVAILABLE);
+    }
+    return (await this.products()).flatMap((product) => {
+      if (product.variants.nodes.some((variant) => /^YAN-[DS]-/.test(variant.sku || ''))) return [];
+      const category = shopifyJewelryCategory(product);
+      if (category === 'Engagement Rings') return [];
+      if (category === 'Jewelry' && /^(Natural Diamond|Lab grown diamond|Ring Setting)$/i.test(product.productType)) return [];
+      const variants = product.variants.nodes.filter((variant) => variant.price.currencyCode === 'THB')
+        .map((variant) => ({
+          id: variant.id,
+          ...shopifyJewelryOptions(variant.selectedOptions, product.title),
+          selectedOptions: variant.selectedOptions,
+          amount: Number(variant.price.amount), currency: variant.price.currencyCode,
+          available: variant.availableForSale,
+        }));
+      if (!variants.length) return [];
+      const specs = parseShopifySpecs(product.descriptionHtml);
+      return [{
+        id: product.handle, shopifyHandle: product.handle, name: product.title,
+        category, categories: product.collections?.nodes || [], source: 'Shopify',
+        price: Math.min(...variants.map((variant) => variant.amount)),
+        shape: specs.shape || '', descriptionHtml: product.descriptionHtml,
+        available: variants.some((variant) => variant.available), variants,
+        images: product.images.nodes.map((image) => ({ src: image.url, name: image.altText || product.title, color: '' })),
+      }];
+    });
   }
 
   async loadDiamondRows(): Promise<DiamondRow[]> {

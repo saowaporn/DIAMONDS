@@ -1,5 +1,6 @@
+import { TranslateHelpHtmlPipe, TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { LanguageService } from '../../shared/i18n/language.service';
 import { AfterViewInit, Component, ElementRef, Signal, computed, inject, signal, viewChild } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink, Router } from '@angular/router';
 import { PricingService } from '../../shared/pricing.service';
 import { ProductSelectionService } from '../../shared/product-selection.service';
@@ -92,7 +93,7 @@ const INFO_CONTENT: Record<string, { title: string; body: string }> = {
 @Component({
   selector: 'app-setting-custom',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TranslatePipe, TranslateHelpHtmlPipe, RouterLink],
   templateUrl: './setting-custom.html',
 })
 export class SettingCustom implements AfterViewInit {
@@ -100,7 +101,7 @@ export class SettingCustom implements AfterViewInit {
   private readonly pricing = inject(PricingService);
   private readonly vendorLibs = inject(VendorLibsService);
   private readonly router = inject(Router);
-  private readonly sanitizer = inject(DomSanitizer);
+  private readonly language = inject(LanguageService);
 
   private readonly mainImage = viewChild<ElementRef<HTMLImageElement>>('mainImage');
   private readonly thumbSwiper = viewChild<ElementRef<HTMLElement>>('thumbSwiper');
@@ -123,7 +124,7 @@ export class SettingCustom implements AfterViewInit {
   );
 
   readonly openDropdown = signal<string | null>(null);
-  readonly infoModal = signal<{ title: string; body: SafeHtml } | null>(null);
+  readonly infoModal = signal<{ title: string; body: string } | null>(null);
 
   readonly activeThumbImage = signal<string | null>(null);
   readonly thumbnails: Signal<RingThumbnail[]> = computed(() =>
@@ -209,7 +210,7 @@ export class SettingCustom implements AfterViewInit {
   showInfo(key: string): void {
     const content = INFO_CONTENT[key];
     if (!content) return;
-    this.infoModal.set({ title: content.title, body: this.sanitizer.bypassSecurityTrustHtml(content.body) });
+    this.infoModal.set(content);
   }
 
   closeInfo(): void {
@@ -225,9 +226,9 @@ export class SettingCustom implements AfterViewInit {
 
     if (missing.length) {
       const message =
-        'Please complete all selections before proceeding to the next step:\n\n' +
-        missing.map((item) => `• ${item}\n`).join('') +
-        '\nKindly review and select the missing options above.';
+        this.language.translate('Please complete all selections before proceeding to the next step:') + '\n\n' +
+        missing.map((item) => `• ${this.language.translate(item)}\n`).join('') +
+        '\n' + this.language.translate('Kindly review and select the missing options above.');
       alert(message);
       return;
     }

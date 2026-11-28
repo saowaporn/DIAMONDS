@@ -7,27 +7,28 @@
     <div class="tr-filter-bar">
       <div class="tr-filter-section">
         <div class="tr-filter-title" style="display: flex; align-items: center;">
-          Shape
-          <app-hint-button label="Shape guide">
+          {{ 'Shape' | translate }}
+          <app-hint-button [label]="'Shape guide' | translate">
             <div class="tr-hint-diagram">
-              <img src="/assets/img/hint/Shape.png" alt="Diamond shape guide">
+              <img src="/assets/img/hint/Shape.jpg" [alt]="'Diamond shape guide' | translate">
             </div>
             <dl>
               @for (g of shapeGuide; track g.key) {
-                <dt>{{ g.label }}</dt>
-                <dd>{{ g.description }}</dd>
+                <dt>{{ (g.label) | translate }}</dt>
+                <dd>{{ (g.description) | translate }}</dd>
               }
             </dl>
           </app-hint-button>
+          <app-clear-filters (cleared)="clearFilters()" />
         </div>
         <div class="tr-filter-tile-grid tr-filter-tile-grid--shape">
-          <button type="button" class="tr-filter-tile" [class.active]="shapeFilter() === null" (click)="setShape(null)">
-            All
+          <button type="button" class="tr-filter-tile" [class.active]="shapeFilter().length === 0" [attr.aria-pressed]="shapeFilter().length === 0" (click)="setShape(null)">
+            {{ 'All' | translate }}
           </button>
           @for (shape of shapes; track shape) {
-            <button type="button" class="tr-filter-tile" [class.active]="shapeFilter() === shape" (click)="setShape(shape)">
+            <button type="button" class="tr-filter-tile" [class.active]="shapeFilter().includes(shape)" [attr.aria-pressed]="shapeFilter().includes(shape)" (click)="setShape(shape)">
               <img [src]="shapeIconPath(shape)" [alt]="shape + ' shape'">
-              {{ shape }}
+              {{ shape | translate }}
             </button>
           }
         </div>
@@ -37,24 +38,24 @@
         <div class="col-12 col-lg-4">
           <div class="tr-filter-section">
             <div class="tr-filter-title" style="display: flex; align-items: center;">
-              Setting
-              <app-hint-button label="Setting guide">
+              {{ 'Setting' | translate }}
+              <app-hint-button [label]="'Setting guide' | translate">
                 <div class="tr-hint-diagram">
-                  <img src="/assets/img/hint/Setting.png" alt="Ring setting guide">
+                  <img src="/assets/img/hint/Setting.jpg" [alt]="'Ring setting guide' | translate">
                 </div>
                 <dl>
                   @for (s of settingGuide; track s.key) {
-                    <dt>{{ s.label }}</dt>
-                    <dd>{{ s.description }}</dd>
+                    <dt>{{ (s.label) | translate }}</dt>
+                    <dd>{{ (s.description) | translate }}</dd>
                   }
                 </dl>
               </app-hint-button>
             </div>
             <div class="tr-filter-tile-grid tr-filter-tile-grid--balanced tr-tiles-setting">
               @for (type of settingStyles; track type) {
-                <button type="button" class="tr-filter-tile" [class.active]="settingTypeFilter() === type" (click)="setSettingType(type)">
+                <button type="button" class="tr-filter-tile" [class.active]="settingTypeFilter().includes(type)" [attr.aria-pressed]="settingTypeFilter().includes(type)" (click)="setSettingType(type)">
                   <img [src]="settingStyleIconPath(type)" [alt]="type + ' setting'">
-                  {{ type }}
+                  {{ type | translate }}
                 </button>
               }
             </div>
@@ -64,12 +65,12 @@
         <div class="col-12 col-md-6 col-lg-4">
           <div class="tr-filter-section">
             <div class="tr-filter-title" style="display: flex; align-items: center;">
-              Material
-              <app-hint-button label="Material guide">
+              {{ 'Material' | translate }}
+              <app-hint-button [label]="'Material guide' | translate">
                 <dl>
                   @for (m of materialGuide; track m.key) {
-                    <dt>{{ m.label }}</dt>
-                    <dd>{{ m.description }}</dd>
+                    <dt>{{ (m.label) | translate }}</dt>
+                    <dd>{{ (m.description) | translate }}</dd>
                   }
                 </dl>
               </app-hint-button>
@@ -78,7 +79,7 @@
               @for (material of materials; track material.value) {
                 <button type="button" class="tr-filter-tile" [class.active]="isMaterialSelected(material.value)"
                   (click)="toggleMaterial(material.value)">
-                  {{ material.label }}
+                  {{ (material.label) | translate }}
                 </button>
               }
             </div>
@@ -88,22 +89,22 @@
         <div class="col-12 col-md-6 col-lg-4">
           <div class="tr-filter-section">
             <div class="tr-filter-title" style="display: flex; align-items: center;">
-              Color
-              <app-hint-button label="Color guide">
+              {{ 'Color' | translate }}
+              <app-hint-button [label]="'Color guide' | translate">
                 <dl>
                   @for (c of colorGuide; track c.key) {
-                    <dt>{{ c.label }}</dt>
-                    <dd>{{ c.description }}</dd>
+                    <dt>{{ (c.label) | translate }}</dt>
+                    <dd>{{ (c.description) | translate }}</dd>
                   }
                 </dl>
               </app-hint-button>
             </div>
             <div class="tr-filter-tile-grid tr-tiles-color">
               @for (color of colorOptions; track color.key) {
-                <button type="button" class="tr-filter-tile" [class.active]="colorFilter() === color.key"
+                <button type="button" class="tr-filter-tile" [class.active]="colorFilter().includes(color.key)" [attr.aria-pressed]="colorFilter().includes(color.key)"
                   (click)="setColor(color.key)">
                   <span class="tr-swatch" [class]="'tr-swatch-' + color.key"></span>
-                  {{ color.label }}
+                  {{ (color.label) | translate }}
                 </button>
               }
             </div>
@@ -114,40 +115,26 @@
 
     <div>
         <div class="tr-results-bar">
-          <div class="tr-results-count">Showing {{ cards().length }} Settings</div>
+          <div class="tr-results-count">{{ 'Showing' | translate }} {{ cards().length }} {{ 'Settings' | translate }}</div>
           <select class="tr-sort-select" [value]="sortBy()" (change)="setSortBy($any($event.target).value)">
-            <option value="featured">Sort By: Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
+            <option value="featured">{{ 'Sort By: Featured' | translate }}</option>
+            <option value="price-asc">{{ 'Price: Low to High' | translate }}</option>
+            <option value="price-desc">{{ 'Price: High to Low' | translate }}</option>
           </select>
         </div>
 
         @if (loading()) {
-          <p class="tr-lede">Loading settings...</p>
+          <p class="tr-lede">{{ 'Loading settings...' | translate }}</p>
         } @else if (cards().length === 0) {
-          <p class="tr-lede">No settings found for the current filters.</p>
+          <p class="tr-lede">{{ 'No settings found for the current filters.' | translate }}</p>
         } @else {
           <div class="row g-4">
-            @for (card of cards(); track card.row.id) {
+            @for (card of cards(); track card.row.id + card.colorKey) {
               <div class="col-6 col-lg-3">
                 <a class="tr-card" style="display: block; text-decoration: none; color: inherit; cursor: pointer;"
                   (click)="selectSetting(card.row, card.colorKey)">
-                  <div class="tr-card-image tr-card-image-hover-swap">
-                    <img [src]="previewImage(card.row, card.colorKey)" [alt]="card.row.name" loading="lazy" decoding="async">
-                    <img class="tr-card-image-hover" [src]="hoverImage(card.row, card.colorKey)" [alt]="card.row.name" loading="lazy" decoding="async">
-                  </div>
-                  <div class="tr-card-body">
-                    <div class="tr-card-title">{{ card.row.name }}</div>
-                    <div class="tr-card-meta-row">
-                      <div class="tr-card-meta">{{ materialLabelFor(card.row.material) }} &middot; {{ card.row.settingType }}</div>
-                      <div class="tr-swatch-dots">
-                        @for (key of availableColorKeys(card.row); track key) {
-                          <span class="tr-swatch-dot" [class]="'tr-swatch-' + key"></span>
-                        }
-                      </div>
-                    </div>
-                    <div class="tr-card-price">THB {{ formatPrice(card.row.price) }}</div>
-                  </div>
+                  <app-product-card-content [preview]="previewImage(card.row, card.colorKey)" [hover]="hoverImage(card.row, card.colorKey)"
+                    [name]="card.row.name" [meta]="cardMeta(card.row)" [price]="cardPrice(card.row)" [colors]="availableColorKeys(card.row)" />
                 </a>
               </div>
             }

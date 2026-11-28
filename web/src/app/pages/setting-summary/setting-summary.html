@@ -1,22 +1,17 @@
 <main class="main">
   <div class="tr-theme">
     <div class="container" style="padding-top: 24px;">
-      <nav class="breadcrumbs tr-breadcrumb-slim">
-        <ol>
-          <li><a routerLink="/">Home</a></li>
-          <li class="current">Setting Summary</li>
-        </ol>
-      </nav>
+
     </div>
   </div>
 
   <section class="step-navigation-section">
     <div class="container">
       <div class="step-navigation">
-        <div class="step completed clickable" (click)="goTo('/setting/custom')"><span>1. SELECT YOUR SETTING</span></div>
-        <div class="step completed clickable" (click)="goTo('/setting/custom')"><span>2. CUSTOMISE YOUR SETTING</span></div>
-        <div class="step completed clickable" (click)="goTo('/setting/bespoke')"><span>3. BESPOKE CUSTOMISATIONS</span></div>
-        <div class="step active"><span>4. SUMMARY YOUR SETTING</span></div>
+        <div class="step completed clickable" (click)="goTo('/setting/custom')"><span>{{ '1. SELECT YOUR SETTING' | translate }}</span></div>
+        <div class="step completed clickable" (click)="goTo('/setting/custom')"><span>{{ '2. CUSTOMISE YOUR SETTING' | translate }}</span></div>
+        <div class="step completed clickable" (click)="goTo('/setting/bespoke')"><span>{{ '3. BESPOKE CUSTOMISATIONS' | translate }}</span></div>
+        <div class="step active"><span>{{ '4. SUMMARY YOUR SETTING' | translate }}</span></div>
       </div>
     </div>
   </section>
@@ -28,7 +23,7 @@
           <div class="product-images">
             <div class="main-image-container mb-3">
               <div class="image-zoom-container">
-                <img #mainImage id="main-product-image" class="img-fluid main-image drift-zoom" src="" alt="Product Image">
+                <img #mainImage id="main-product-image" class="img-fluid main-image drift-zoom" src="" [alt]="'Product Image' | translate">
               </div>
             </div>
 
@@ -52,80 +47,80 @@
         <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
           <div class="product-info">
             <div class="settings-summary mb-4">
-              <div class="option-title text-start mb-3"><h5 class="mb-0">Setting Summary</h5></div>
+              <div class="option-title text-start mb-3"><h5 class="mb-0">{{ 'Setting Summary' | translate }}</h5></div>
               <div class="setting-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Ring Setting</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ settingName() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Ring Setting' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ settingName() }}</span>
               </div>
               <div class="setting-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Precious Metal Type</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ metalType() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Precious Metal Type' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ metalType() | translate }}</span>
               </div>
               <div class="setting-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Metal Karat</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ metalKarat() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Metal Karat' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ metalKarat() }}</span>
               </div>
               <div class="setting-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Ring Size</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ ringSize() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Ring Size' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ ringSize() }}</span>
               </div>
               <div class="setting-item mb-3 d-flex align-items-center">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Bespoke Customisations</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ bespokeOptions() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Bespoke Customisations' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ bespokeOptions() | translate }}</span>
               </div>
             </div>
 
             <div class="gemstone-summary mb-4">
-              <div class="option-title text-start mb-3"><h5 class="mb-0">Gemstone Summary</h5></div>
+              <div class="option-title text-start mb-3"><h5 class="mb-0">{{ 'Gemstone Summary' | translate }}</h5></div>
               <div class="gemstone-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Diamond</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneName() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Diamond' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneName() | translate }}</span>
               </div>
               <div class="gemstone-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Shape</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneShape() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Shape' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneShape() | translate }}</span>
               </div>
               <div class="gemstone-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Carat Weight</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneCarat() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Carat Weight' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneCarat() }}</span>
               </div>
               <div class="gemstone-item mb-3 d-flex align-items-center border-bottom pb-2">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Type</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneType() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Type' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneType() }}</span>
               </div>
               <div class="gemstone-item mb-3 d-flex align-items-center">
-                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">Clarity</strong>
-                <span class="text-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneClarity() }}</span>
+                <strong class="text-start" style="width: 50%; flex-shrink: 0; font-weight: 400;">{{ 'Clarity' | translate }}</strong>
+                <span class="brand-muted" style="width: 50%; text-align: left; padding-left: 40px;">{{ gemstoneClarity() }}</span>
               </div>
             </div>
 
             <div class="price-breakdown mb-4">
-              <div class="option-title"><h5>Price Breakdown:</h5><hr></div>
+              <div class="option-title"><h5>{{ 'Price Breakdown:' | translate }}</h5><hr></div>
               <div class="price-item d-flex justify-content-between mb-2">
-                <span>Base Setting Price:</span><span>฿{{ basePrice().toLocaleString('th-TH') }}</span>
+                <span>{{ 'Base Setting Price:' | translate }}</span><span>{{ '฿' | translate }}{{ basePrice().toLocaleString('th-TH') }}</span>
               </div>
               <div class="price-item d-flex justify-content-between mb-2">
-                <span>Gemstone Price:</span><span>฿{{ gemstonePrice().toLocaleString('th-TH') }}</span>
+                <span>{{ 'Gemstone Price:' | translate }}</span><span>{{ '฿' | translate }}{{ gemstonePrice().toLocaleString('th-TH') }}</span>
               </div>
               <div class="price-item d-flex justify-content-between mb-2">
-                <span>Bespoke Options:</span><span>฿{{ bespokePrice().toLocaleString('th-TH') }}</span>
+                <span>{{ 'Bespoke Options:' | translate }}</span><span>{{ '฿' | translate }}{{ bespokePrice().toLocaleString('th-TH') }}</span>
               </div>
               <hr>
               <div class="price-total d-flex justify-content-between">
-                <strong>Total Price:</strong><strong>฿{{ totalPrice().toLocaleString('th-TH') }}</strong>
+                <strong>{{ 'Total Price:' | translate }}</strong><strong>{{ '฿' | translate }}{{ totalPrice().toLocaleString('th-TH') }}</strong>
               </div>
             </div>
 
             <div class="customer-notice mt-3 mb-4 w-100">
-              <p class="text-muted text-start small mb-0 d-flex align-items-start" style="width: 100%; padding-right: 0;">
+              <p class="brand-muted text-start small mb-0 d-flex align-items-start" style="width: 100%; padding-right: 0;">
                 <i class="bi bi-info-circle me-2 flex-shrink-0"></i>
-                <span>Please review the shipping, warranty, and refund details below before adding items to your cart.</span>
+                <span>{{ 'Please review the shipping, warranty, and refund details below before adding items to your cart.' | translate }}</span>
               </p>
             </div>
 
             <div class="product-actions">
-              <a routerLink="/setting/bespoke" class="btn btn-outline-primary buy-now-btn">Back</a>
-              <a routerLink="/cart" class="btn btn-outline-primary buy-now-btn">Add to Cart</a>
+              <a routerLink="/setting/bespoke" class="brand-button brand-button-outline buy-now-btn">{{ 'Back' | translate }}</a>
+              <a routerLink="/cart" class="brand-button brand-button-outline buy-now-btn">{{ 'Add to Cart' | translate }}</a>
             </div>
           </div>
         </div>
@@ -134,75 +129,75 @@
       <div class="row">
         <div class="col-12">
           <div class="product-details-tabs">
-            <ul class="nav nav-tabs" id="productTabs" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description"
-                  type="button" role="tab" aria-controls="description" aria-selected="true">Shipping & Delivery</button>
+            <ul class="brand-tabs" id="productTabs" role="tablist" [attr.aria-label]="'Shipping & After-Sales Care' | translate">
+              <li role="presentation">
+                <button class="brand-tab" id="description-tab" (click)="activePolicyTab.set('description')" (keydown)="onPolicyTabKeydown($event,'description')"
+                  type="button" role="tab" aria-controls="description" [attr.aria-selected]="activePolicyTab()==='description'" [tabIndex]="activePolicyTab()==='description' ? 0 : -1">{{ 'Shipping & Delivery' | translate }}</button>
               </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="specifications-tab" data-bs-toggle="tab" data-bs-target="#specifications"
-                  type="button" role="tab" aria-controls="specifications" aria-selected="false">Warranty & After-Sales Care</button>
+              <li role="presentation">
+                <button class="brand-tab" id="specifications-tab" (click)="activePolicyTab.set('specifications')" (keydown)="onPolicyTabKeydown($event,'specifications')"
+                  type="button" role="tab" aria-controls="specifications" [attr.aria-selected]="activePolicyTab()==='specifications'" [tabIndex]="activePolicyTab()==='specifications' ? 0 : -1">{{ 'Warranty & After-Sales Care' | translate }}</button>
               </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button"
-                  role="tab" aria-controls="reviews" aria-selected="false">Refund & Exchange Policy</button>
+              <li role="presentation">
+                <button class="brand-tab" id="reviews-tab" (click)="activePolicyTab.set('reviews')" (keydown)="onPolicyTabKeydown($event,'reviews')" type="button"
+                  role="tab" aria-controls="reviews" [attr.aria-selected]="activePolicyTab()==='reviews'" [tabIndex]="activePolicyTab()==='reviews' ? 0 : -1">{{ 'Refund & Exchange Policy' | translate }}</button>
               </li>
             </ul>
-            <div class="tab-content" id="productTabsContent">
-              <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="description-tab">
+            <div class="brand-tab-content" id="productTabsContent">
+              <div class="brand-tab-panel" id="description" role="tabpanel" aria-labelledby="description-tab" [hidden]="activePolicyTab()!=='description'" tabindex="0">
                 <div class="product-description">
-                  <h4>Domestic Delivery (Thailand)</h4>
-                  <p>Free shipping throughout Thailand. Estimated delivery is shown at checkout.</p>
-                  <h4>International Delivery</h4>
-                  <p>International shipping is a flat THB 1,006 (approximately USD 30). Import duties, taxes, and customs fees are the customer's responsibility.</p>
+                  <h4>{{ 'Domestic Delivery (Thailand)' | translate }}</h4>
+                  <p>{{ 'Free shipping throughout Thailand. Estimated delivery is shown at checkout.' | translate }}</p>
+                  <h4>{{ 'International Delivery' | translate }}</h4>
+                  <p>{{ 'International shipping is a flat THB 1,006 (approximately USD 30). Import duties, taxes, and customs fees are the customer\'s responsibility.' | translate }}</p>
                 </div>
               </div>
 
-              <div class="tab-pane fade" id="specifications" role="tabpanel" aria-labelledby="specifications-tab">
+              <div class="brand-tab-panel" id="specifications" role="tabpanel" aria-labelledby="specifications-tab" [hidden]="activePolicyTab()!=='specifications'" tabindex="0">
                 <div class="product-specifications">
                   <div class="product-description">
-                    <h4>Warranty Coverage</h4>
-                    <p class="mb-2"><span style="font-weight: 500; color: var(--heading-color);">Yaniga Diamond</span> offers a complimentary 3-year limited warranty on all fine jewelry purchases. This warranty covers quality issues resulting from manufacturing defects, including:</p>
+                    <h4>{{ 'Warranty Coverage' | translate }}</h4>
+                    <p class="mb-2"><span style="font-weight: 500; color: var(--heading-color);">{{ 'Yaniga Diamond' | translate }}</span> {{ 'offers a complimentary 3-year limited warranty on all fine jewelry purchases. This warranty covers quality issues resulting from manufacturing defects, including:' | translate }}</p>
                     <ul style="padding-left: 2.5rem;">
-                      <li>Loose or misaligned stones caused by faulty settings</li>
-                      <li>Defective prongs or mountings</li>
-                      <li>Broken clasps, soldering issues, or structural flaws</li>
+                      <li>{{ 'Loose or misaligned stones caused by faulty settings' | translate }}</li>
+                      <li>{{ 'Defective prongs or mountings' | translate }}</li>
+                      <li>{{ 'Broken clasps, soldering issues, or structural flaws' | translate }}</li>
                     </ul>
-                    <h4>What's Not Covered</h4>
+                    <h4>{{ 'What\'s Not Covered' | translate }}</h4>
                     <ul style="padding-left: 2.5rem;">
-                      <li>Normal wear and tear (e.g., scratches, dents, fading, tarnishing)</li>
-                      <li>Damage caused by accidents, improper care, or unauthorized third-party repairs</li>
+                      <li>{{ 'Normal wear and tear (e.g., scratches, dents, fading, tarnishing)' | translate }}</li>
+                      <li>{{ 'Damage caused by accidents, improper care, or unauthorized third-party repairs' | translate }}</li>
                     </ul>
-                    <h4>After-Sales Service</h4>
-                    <p class="mb-2">To keep your jewelry looking as beautiful as the day you received it, <span style="font-weight: 500; color: var(--heading-color);">Yaniga Diamond</span> provides the following complimentary services:</p>
+                    <h4>{{ 'After-Sales Service' | translate }}</h4>
+                    <p class="mb-2">{{ 'To keep your jewelry looking as beautiful as the day you received it,' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'Yaniga Diamond' | translate }}</span> {{ 'provides the following complimentary services:' | translate }}</p>
                     <ul style="padding-left: 2.5rem;" class="mb-2">
-                      <li>Deep Cleaning (includes setting inspection)</li>
-                      <li>Free Prong Tightening (up to 2 times)</li>
-                      <li>Free Polishing (up to 2 times)</li>
-                      <li>Free Resizing (up to 2 times)</li>
-                      <li>Free Rhodium Plating for white gold (up to 2 times)</li>
+                      <li>{{ 'Deep Cleaning (includes setting inspection)' | translate }}</li>
+                      <li>{{ 'Free Prong Tightening (up to 2 times)' | translate }}</li>
+                      <li>{{ 'Free Polishing (up to 2 times)' | translate }}</li>
+                      <li>{{ 'Free Resizing (up to 2 times)' | translate }}</li>
+                      <li>{{ 'Free Rhodium Plating for white gold (up to 2 times)' | translate }}</li>
                     </ul>
-                    <p class="mb-2"><span style="font-weight: 500; color: var(--heading-color);">Note:</span> Customers are responsible for the shipping cost of sending items to <span style="font-weight: 500; color: var(--heading-color);">Yaniga Diamond</span>. Any applicable customs duties or taxes upon arrival in Thailand are also the customer's responsibility.</p>
+                    <p class="mb-2"><span style="font-weight: 500; color: var(--heading-color);">{{ 'Note:' | translate }}</span> {{ 'Customers are responsible for the shipping cost of sending items to' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'Yaniga Diamond' | translate }}</span>{{ '. Any applicable customs duties or taxes upon arrival in Thailand are also the customer\'s responsibility.' | translate }}</p>
                   </div>
                 </div>
               </div>
 
-              <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+              <div class="brand-tab-panel" id="reviews" role="tabpanel" aria-labelledby="reviews-tab" [hidden]="activePolicyTab()!=='reviews'" tabindex="0">
                 <div class="product-reviews">
-                  <p>At <span style="font-weight: 500; color: var(--heading-color);">Yaniga Diamond</span>, we are committed to delivering high-quality diamond jewelry and a smooth shopping experience. While we do <span style="font-weight: 500; color: var(--heading-color);">not offer refunds</span>, we do provide an <span style="font-weight: 500; color: var(--heading-color);">exchange policy within 7 days</span> of purchase for eligible items.</p>
-                  <h4>Exchange Policy</h4>
+                  <p>{{ 'At' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'Yaniga Diamond' | translate }}</span>{{ ', we are committed to delivering high-quality diamond jewelry and a smooth shopping experience. While we do' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'not offer refunds' | translate }}</span>{{ ', we do provide an' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'exchange policy within 7 days' | translate }}</span> {{ 'of receiving the product for eligible items.' | translate }}</p>
+                  <h4>{{ 'Exchange Policy' | translate }}</h4>
                   <ul>
-                    <li>Exchanges must be requested within 7 days of the original purchase date.</li>
-                    <li><span style="font-weight: 500; color: var(--heading-color);">Custom-made items are not eligible</span> for exchange</li>
+                    <li>{{ 'Exchanges must be requested within 7 days of the date you receive the product.' | translate }}</li>
+                    <li><span style="font-weight: 500; color: var(--heading-color);">{{ 'Custom-made items are not eligible' | translate }}</span> {{ 'for exchange' | translate }}</li>
                   </ul>
-                  <h4>Conditions for Exchange</h4>
-                  <p class="mb-2">To be eligible for an exchange, the item must meet the following conditions:</p>
+                  <h4>{{ 'Conditions for Exchange' | translate }}</h4>
+                  <p class="mb-2">{{ 'To be eligible for an exchange, the item must meet the following conditions:' | translate }}</p>
                   <ul>
-                    <li>The <span style="font-weight: 500; color: var(--heading-color);">original packaging</span> must be included and in like-new condition.</li>
-                    <li><span style="font-weight: 500; color: var(--heading-color);">All tags, stickers, and identifying labels</span> must be intact and undamaged.</li>
-                    <li><span style="font-weight: 500; color: var(--heading-color);">All accompanying documentation</span> (certificates, invoices, etc.) must be included and in pristine condition.</li>
-                    <li>The product itself must be <span style="font-weight: 500; color: var(--heading-color);">undamaged and in like-new condition</span>.</li>
-                    <li>A <span style="font-weight: 500; color: var(--heading-color);">valid receipt</span> must be presented as proof of purchase.</li>
+                    <li>{{ 'The' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'original packaging' | translate }}</span> {{ 'must be included and in like-new condition.' | translate }}</li>
+                    <li><span style="font-weight: 500; color: var(--heading-color);">{{ 'All tags, stickers, and identifying labels' | translate }}</span> {{ 'must be intact and undamaged.' | translate }}</li>
+                    <li><span style="font-weight: 500; color: var(--heading-color);">{{ 'All accompanying documentation' | translate }}</span> {{ '(certificates, invoices, etc.) must be included and in pristine condition.' | translate }}</li>
+                    <li>{{ 'The product itself must be' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'undamaged and in like-new condition' | translate }}</span>.</li>
+                    <li>{{ 'A' | translate }} <span style="font-weight: 500; color: var(--heading-color);">{{ 'valid receipt' | translate }}</span> {{ 'must be presented as proof of purchase.' | translate }}</li>
                   </ul>
                 </div>
               </div>

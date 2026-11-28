@@ -16,7 +16,7 @@ export interface DiamondFilters {
   polish?: 'ALL' | ScaleValuesFilter;
   symmetry?: 'ALL' | ScaleValuesFilter;
   fluorescence?: 'ALL' | ScaleValuesFilter;
-  certificate?: 'ALL' | string;
+  certificate?: 'ALL' | string | ScaleValuesFilter;
   table?: NumberRange;
   depth?: NumberRange;
   lwRatio?: NumberRange;

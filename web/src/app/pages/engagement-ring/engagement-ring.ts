@@ -1,5 +1,9 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { PriceRangeFilter } from '../../shared/price-range-filter';
+import { ClearFilters } from '../../shared/clear-filters';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { AfterViewInit, Component, effect, ElementRef, inject, OnDestroy, signal } from '@angular/core';
+import { LanguageService } from '../../shared/i18n/language.service';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DiamondApiService } from '../../shared/diamond-api.service';
 import { ProductSelectionService } from '../../shared/product-selection.service';
 import { SettingSelectionService } from '../../shared/setting-selection.service';
@@ -7,7 +11,7 @@ import { VendorLibsService } from '../../shared/vendor-libs.service';
 import { RingFlowHeader } from '../../shared/ring-flow-header/ring-flow-header';
 import { HintButton } from '../../shared/hint-button/hint-button';
 import { DiamondFilters, NumberRange } from '../../shared/diamond-filters.model';
-import { RING_SETTING_SHAPES } from '../../shared/ring-setting-filters';
+import { RING_SETTING_SHAPES, shapeIconPath } from '../../shared/ring-setting-filters';
 import {
   CARAT_CONFIG,
   DEPTH_CONFIG,
@@ -64,11 +68,14 @@ function clampValue(value: number, min: number, max: number): number {
 @Component({
   selector: 'app-engagement-ring',
   standalone: true,
-  imports: [RingFlowHeader, RouterLink, HintButton],
+  imports: [ClearFilters, PriceRangeFilter, TranslatePipe, RingFlowHeader, HintButton],
   templateUrl: './engagement-ring.html',
 })
 export class EngagementRing implements AfterViewInit, OnDestroy {
+  private readonly language = inject(LanguageService);
+  private readonly productData = new WeakMap<HTMLElement, Record<string, unknown>>();
   private selectedShape = '*';
+  private selectedShapes=new Set<string>();
   private cartItemId: string | null = null;
   private favoriteItemId: string | null = null;
   private selectedColorRange: OrdinalRange = { min: 0, max: DIAMOND_COLOR_SCALE.length - 1 };
@@ -77,9 +84,10 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   private selectedPolishRange: OrdinalRange = { min: 0, max: DIAMOND_POLISH_SCALE.length - 1 };
   private selectedSymmetryRange: OrdinalRange = { min: 0, max: DIAMOND_SYMMETRY_SCALE.length - 1 };
   private selectedFluorescenceRange: OrdinalRange = { min: 0, max: DIAMOND_FLUORESCENCE_SCALE.length - 1 };
-  private selectedCertificate = 'ANY';
+  private selectedCertificates=new Set<string>();
+  private filtersCleared=false;
 
-  private isotope: ReturnType<VendorLibsService['createIsotope']> = null;
+  readonly diamondStatus = signal<'loading' | 'ready' | 'empty' | 'error'>('loading');
   private filterApplyTimer: ReturnType<typeof setTimeout> | null = null;
   private activeFilterAbortController: AbortController | null = null;
   private isInitializingFilters = true;
@@ -97,8 +105,12 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   private activeRequestToken = 0;
 
   readonly shapeLocked = signal(false);
+  readonly priceRange = signal<NumberRange>({min:PRICE_CONFIG.range[0],max:PRICE_CONFIG.range[1]});
+  setPriceRange(range:NumberRange):void { this.priceRange.set(range); this.applyCombinedFilter(); }
+  readonly simpleFilters = Boolean(inject(ActivatedRoute).snapshot.data['shapeLocked']);
 
   readonly shapeGuide = DIAMOND_SHAPE_GUIDE;
+  readonly shapeIconPath = shapeIconPath;
   readonly certificateGuide = DIAMOND_CERTIFICATE_GUIDE;
   readonly clarityGuide = DIAMOND_CLARITY_GUIDE;
   readonly cutGuide = DIAMOND_CUT_GUIDE;
@@ -115,7 +127,41 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     private readonly vendorLibs: VendorLibsService,
     private readonly router: Router,
     private readonly route: ActivatedRoute,
-  ) {}
+  ) {
+    effect(() => {
+      this.language.language();
+      if (!this.vendorLibs.isBrowser) return;
+      this.queryAll<HTMLElement>('.product-item').forEach((item) => {
+        const product = this.productData.get(item);
+        if (product) this.translateProductItem(item, product);
+      });
+      this.queryAll<HTMLElement>('[data-diamond-label]').forEach((label) => {
+        label.textContent = this.language.translate(label.dataset['diamondLabel'] || '');
+      });
+      this.updateLoadMoreUi();
+      this.updateDetailToggleText();
+    });
+  }
+
+  private translateProductItem(item: HTMLElement, product: Record<string, unknown>): void {
+    const t = (text: string) => this.language.translate(text);
+    const name = `${product['carat']} ${t('ct')} - ${t(String(product['shape']))}`;
+    const title = item.querySelector('.go-detail');
+    if (title) title.textContent = name;
+    const image = item.querySelector('img');
+    if (image) image.alt = name;
+    const price = item.querySelector('.product-price span');
+    if (price) price.textContent = `${t('THB')} ${formatPrice(parsePriceNumber(product['price']))}`;
+    const details = item.querySelector('.small');
+    if (details) details.textContent = `${t('Color')}: ${product['color'] || '-'} | ${t('Clarity')}: ${product['clarity'] || '-'} | ${t('Cut')}: ${t(String(product['cut'] || '-'))}`;
+  }
+
+  private updateDetailToggleText(): void {
+    const label = this.query<HTMLElement>('#more_detail_text');
+    if (label) label.textContent = this.language.translate(
+      this.query('#advanced_filters')?.classList.contains('is-open') ? 'Less Detail' : 'More Detail',
+    );
+  }
 
   async ngAfterViewInit(): Promise<void> {
     if (!this.vendorLibs.isBrowser) return;
@@ -133,24 +179,13 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
 
     await this.loadProductData(this.buildFilterRequestBody());
 
-    const container = this.query<HTMLElement>('.product-container');
-    if (!container) return;
-
-    this.isotope = this.vendorLibs.createIsotope(container, {
-      itemSelector: '.product-item',
-      layoutMode: 'fitRows',
-      filter: '*',
-    });
-    this.isotope?.layout();
-
-    this.vendorLibs.imagesLoaded(container, () => this.isotope?.layout());
-
     this.addFilterEvents();
     this.setupLoadMoreButton();
     this.setupAutoLoadObserver();
   }
 
   ngOnDestroy(): void {
+    this.activeRequestToken++;
     this.autoLoadObserver?.disconnect();
     if (this.filterApplyTimer) clearTimeout(this.filterApplyTimer);
     this.activeFilterAbortController?.abort();
@@ -172,7 +207,7 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     const primaryImage = media?.image ?? '';
 
     const productItem = document.createElement('div');
-    productItem.className = 'col-md-6 col-lg-3 product-item isotope-item';
+    productItem.className = 'col-6 col-lg-3 product-item';
     productItem.innerHTML = `
       <div class="product-card">
         <div class="product-image" data-name="${productName}" data-id="${diamondId}">
@@ -185,7 +220,7 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
           <div class="product-price">
             <span class="tm-text-gray-light">THB ${formatPrice(productPriceNumber)}</span>
           </div>
-          <div class="small text-muted">Color: ${product['color'] || '-'} | Clarity: ${product['clarity'] || '-'} | Cut: ${product['cut'] || '-'}</div>
+          <div class="small brand-muted">Color: ${product['color'] || '-'} | Clarity: ${product['clarity'] || '-'} | Cut: ${product['cut'] || '-'}</div>
         </div>
       </div>
     `;
@@ -210,6 +245,8 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
       });
     });
 
+    this.productData.set(productItem, product);
+    this.translateProductItem(productItem, product);
     return productItem;
   }
 
@@ -227,12 +264,6 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     productContainer.appendChild(fragment);
 
     this.renderedProductCount += nextItems.length;
-
-    if (this.isotope) {
-      this.isotope.reloadItems();
-      this.isotope.arrange({ filter: '*' });
-      this.isotope.layout();
-    }
 
     this.updateLoadMoreUi();
     return nextItems.length;
@@ -282,7 +313,7 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   private async fetchAllShapesRound(signal?: AbortSignal, requestToken = this.activeRequestToken): Promise<void> {
     const isFirstRound = this.allShapePagination.size === 0;
     const shapesToFetch = isFirstRound
-      ? RING_SETTING_SHAPES.map((shape) => shape.toUpperCase())
+      ? (this.selectedShapes.size?[...this.selectedShapes]:RING_SETTING_SHAPES).map((shape) => shape.toUpperCase())
       : [...this.allShapePagination.entries()].filter(([, state]) => state.hasNextPage).map(([shape]) => shape);
 
     if (!shapesToFetch.length) {
@@ -352,7 +383,7 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     this.autoLoadObserver?.disconnect();
     this.autoLoadObserver = null;
 
-    const triggerEl = this.query<HTMLElement>('#load_more_meta');
+    const triggerEl = this.query<HTMLElement>('#diamond_load_sentinel');
     if (!triggerEl) return;
 
     this.autoLoadObserver = new IntersectionObserver(
@@ -377,22 +408,13 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
 
   private updateLoadMoreUi(): void {
     const loadMoreBtn = this.query<HTMLButtonElement>('#load_more_btn');
-    const loadMoreMeta = this.query<HTMLElement>('#load_more_meta');
     const resultCountText = this.query<HTMLElement>('#result_count_text');
     const knownTotal = this.backendTotalCount || this.filteredProducts.length;
 
     if (resultCountText) {
-      resultCountText.textContent = `found ${knownTotal} diamonds`;
+      resultCountText.textContent = this.language.translate('found {count} diamonds', { count: knownTotal });
     }
 
-    if (loadMoreMeta) {
-      if (knownTotal > 0) {
-        const loadingText = this.loadingNextServerPage ? ' (loading next page...)' : '';
-        loadMoreMeta.textContent = `${this.renderedProductCount} / ${knownTotal} diamonds loaded (auto-load on scroll)${loadingText}`;
-      } else {
-        loadMoreMeta.textContent = '0 diamonds';
-      }
-    }
     if (!loadMoreBtn) return;
 
     const hasMore = this.renderedProductCount < this.filteredProducts.length || this.backendHasNextPage;
@@ -412,7 +434,8 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     container.innerHTML = '';
     values.forEach((value, index) => {
       const label = document.createElement('span');
-      label.textContent = value;
+      label.dataset['diamondLabel'] = value;
+      label.textContent = this.language.translate(value);
       const percent = values.length > 1 ? (index / (values.length - 1)) * 100 : 0;
       label.style.left = `${percent}%`;
       container.appendChild(label);
@@ -594,16 +617,18 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   }
 
   private buildFilterRequestBody(): DiamondFilters {
+    if(this.filtersCleared)return {};
+    if (this.simpleFilters) return { carat: this.readNumberPair('carat', CARAT_CONFIG.range), price: this.priceRange() };
     return {
       carat: this.readNumberPair('carat', CARAT_CONFIG.range),
-      price: this.readNumberPair('price', PRICE_CONFIG.range),
+      price: this.priceRange(),
       color: { values: this.getScaleValuesFromRange(DIAMOND_COLOR_SCALE, this.selectedColorRange) },
       clarity: this.toAllOrValues(DIAMOND_CLARITY_SCALE, this.selectedClarityRange),
       cut: this.toAllOrValues(DIAMOND_CUT_SCALE, this.selectedCutRange),
       polish: this.toAllOrValues(DIAMOND_POLISH_SCALE, this.selectedPolishRange),
       symmetry: this.toAllOrValues(DIAMOND_SYMMETRY_SCALE, this.selectedSymmetryRange),
       fluorescence: this.toAllOrValues(DIAMOND_FLUORESCENCE_SCALE, this.selectedFluorescenceRange),
-      certificate: this.selectedCertificate === 'ANY' ? 'ALL' : this.selectedCertificate,
+      certificate: this.selectedCertificates.size ? {values:[...this.selectedCertificates]} : 'ALL',
       table: this.readNumberPair('table', TABLE_CONFIG.range),
       depth: this.readNumberPair('depth', DEPTH_CONFIG.range),
       lwRatio: this.readNumberPair('lw_ratio', LW_RATIO_CONFIG.range),
@@ -611,12 +636,12 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   }
 
   private async loadProductData(requestBody: DiamondFilters, signal?: AbortSignal): Promise<void> {
+    const requestToken = ++this.activeRequestToken;
     try {
       const productContainer = this.query<HTMLElement>('.product-container');
       if (!productContainer) return;
 
-      const requestToken = this.activeRequestToken + 1;
-      this.activeRequestToken = requestToken;
+      this.diamondStatus.set('loading');
       this.currentFilterRequestBody = requestBody;
       productContainer.innerHTML = '';
       this.resetPaginationState();
@@ -625,35 +650,44 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
       if (requestToken !== this.activeRequestToken) return;
 
       if (!this.filteredProducts.length) {
-        productContainer.innerHTML =
-          '<div class="col-12"><div class="alert alert-light border text-center mb-0">No diamonds found for current filters.</div></div>';
+        this.diamondStatus.set('empty');
         this.updateLoadMoreUi();
         return;
       }
 
       this.renderNextProductBatch(productContainer);
+      this.diamondStatus.set('ready');
     } catch (err) {
-      if ((err as { name?: string })?.name !== 'AbortError') {
+      if (requestToken === this.activeRequestToken && (err as { name?: string })?.name !== 'AbortError') {
+        this.diamondStatus.set('error');
         console.error('Error loading product data:', err);
       }
     }
   }
 
+  retryDiamonds(): void { void this.loadProductData(this.buildFilterRequestBody()); }
+
   private addFilterEvents(): void {
     this.queryAll<HTMLElement>('#shape_filter .shape-option').forEach((btn) => {
       const btnShape = btn.getAttribute('data-shape') || '*';
       btn.classList.toggle('active', btnShape.toLowerCase() === this.selectedShape.toLowerCase());
+      btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));
 
       btn.addEventListener('click', () => {
-        this.query('#shape_filter .shape-option.active')?.classList.remove('active');
-        btn.classList.add('active');
-        this.selectedShape = btn.getAttribute('data-shape') || '*';
+        const value=btn.getAttribute('data-shape')||'*';
+        if(value==='*')this.selectedShapes.clear();
+        else if(this.selectedShapes.has(value))this.selectedShapes.delete(value);
+        else this.selectedShapes.add(value);
+        this.selectedShape=this.selectedShapes.size===1?[...this.selectedShapes][0]:'*';
+        this.queryAll<HTMLElement>('#shape_filter .shape-option').forEach(b=>{
+          const active=this.selectedShapes.size?this.selectedShapes.has(b.dataset['shape']||''):b.dataset['shape']==='*';
+          b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+        });
         this.applyCombinedFilter();
       });
     });
 
     this.setupNumericRangeFilter('carat', CARAT_CONFIG, 2);
-    this.setupNumericRangeFilter('price', PRICE_CONFIG, 0);
 
     this.buildScaleLabels('color_scale_labels', DIAMOND_COLOR_SCALE);
     this.buildScaleLabels('clarity_scale_labels', DIAMOND_CLARITY_SCALE);
@@ -674,10 +708,16 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     this.setupNumericRangeFilter('lw_ratio', LW_RATIO_CONFIG, 2);
 
     this.queryAll<HTMLElement>('.cert-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));
       btn.addEventListener('click', () => {
-        this.queryAll('.cert-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        this.selectedCertificate = btn.getAttribute('data-value') || 'ANY';
+        const value=btn.dataset['value']||'ANY';
+        if(value==='ANY')this.selectedCertificates.clear();
+        else if(this.selectedCertificates.has(value))this.selectedCertificates.delete(value);
+        else this.selectedCertificates.add(value);
+        this.queryAll<HTMLElement>('.cert-btn').forEach(b=>{
+          const active=this.selectedCertificates.size?this.selectedCertificates.has(b.dataset['value']||''):b.dataset['value']==='ANY';
+          b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+        });
         this.applyCombinedFilter();
       });
     });
@@ -690,7 +730,7 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
         const isOpen = advancedFilters.classList.toggle('is-open');
         detailToggleBtn.classList.toggle('is-open', isOpen);
         detailToggleBtn.setAttribute('aria-expanded', String(isOpen));
-        detailToggleText.textContent = isOpen ? 'Less Detail' : 'More Detail';
+        this.updateDetailToggleText();
       });
     }
 
@@ -699,6 +739,7 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
 
   private applyCombinedFilter(): void {
     if (this.isInitializingFilters) return;
+    this.filtersCleared=false;
 
     if (this.filterApplyTimer) clearTimeout(this.filterApplyTimer);
 
@@ -709,5 +750,26 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
       this.activeFilterAbortController = new AbortController();
       await this.loadProductData(requestBody, this.activeFilterAbortController.signal);
     }, 220);
+  }
+  clearFilters():void {
+    this.isInitializingFilters=true;
+    if(this.filterApplyTimer)clearTimeout(this.filterApplyTimer);
+    this.activeFilterAbortController?.abort();
+    this.selectedShapes.clear();
+    if(!this.shapeLocked())this.selectedShape='*';
+    this.queryAll<HTMLElement>('#shape_filter .shape-option').forEach(b=>{const active=(b.dataset['shape']||'*').toLowerCase()===this.selectedShape.toLowerCase();b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+    this.selectedCertificates.clear();
+    this.queryAll<HTMLElement>('.cert-btn').forEach(b=>{const active=b.dataset['value']==='ANY';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+    this.priceRange.set({min:PRICE_CONFIG.range[0],max:PRICE_CONFIG.range[1]});
+    for(const prefix of ['carat','table','depth','lw_ratio','color','clarity','cut','polish','symmetry','fluorescence']){
+      for(const bound of ['min','max']){
+        const input=this.query<HTMLInputElement>(`#${prefix}_${bound}_range`);
+        if(input){input.value=bound==='min'?input.min:input.max;}
+      }
+      this.query<HTMLInputElement>(`#${prefix}_min_range`)?.dispatchEvent(new Event('input'));
+    }
+    this.isInitializingFilters=false;this.filtersCleared=true;
+    this.activeFilterAbortController=new AbortController();
+    void this.loadProductData({},this.activeFilterAbortController.signal);
   }
 }

@@ -1,7 +1,7 @@
 <span class="tr-hint">
-  <button type="button" class="tr-hint-btn" [attr.aria-label]="label()" (click)="openDialog()">?</button>
-  <dialog #dialogRef class="tr-hint-dialog" (click)="onBackdropClick($event)">
-    <button type="button" class="tr-hint-close" aria-label="Close" (click)="close()">&times;</button>
+  <button type="button" class="tr-hint-btn" [attr.aria-label]="label()" (click)="openDialog()"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 4a2 2 0 0 1 4 0c0 1.5-2 1.5-2 3"/><circle cx="6" cy="9" r="0.6"/></svg></button>
+  <dialog #dialogRef class="tr-hint-dialog" [attr.aria-label]="label()" (click)="onBackdropClick($event)" (keydown.escape)="close()">
+    <button type="button" class="tr-hint-close" [attr.aria-label]="'Close' | translate" (click)="close()">{{ '&times;' | translate }}</button>
     <div class="tr-hint-body">
       <ng-content></ng-content>
     </div>

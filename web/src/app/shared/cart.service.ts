@@ -14,8 +14,21 @@ export class CartService {
 
   private readonly itemsSignal = signal<SavedRingItem[]>(this.readFromStorage());
   readonly items = this.itemsSignal.asReadonly();
-  readonly count = computed(() => this.itemsSignal().length);
-  readonly subtotal = computed(() => this.itemsSignal().reduce((sum, item) => sum + item.totalPrice, 0));
+  readonly count = computed(() => this.itemsSignal().reduce((sum,item)=>sum+this.quantity(item),0));
+  readonly subtotal = computed(() => this.itemsSignal().reduce((sum, item) => sum + this.lineTotal(item), 0));
+  quantity(item:SavedRingItem):number {
+    return Number.isFinite(item.quantity) ? Math.max(1,Math.min(99,Math.floor(item.quantity!))) : 1;
+  }
+  lineTotal(item:SavedRingItem):number { return item.totalPrice*this.quantity(item); }
+  adjustQuantity(id:string,change:number):void {
+    const item=this.itemsSignal().find(item=>item.id===id);
+    if(item)this.setQuantity(id,this.quantity(item)+change);
+  }
+  setQuantity(id:string,value:number):void {
+    if(!Number.isFinite(value))return;
+    const next=this.itemsSignal().map(item=>item.id===id?{...item,quantity:this.quantity({...item,quantity:value})}:item);
+    this.itemsSignal.set(next);this.persist(next);
+  }
 
   add(item: Omit<SavedRingItem, 'id' | 'addedAt'>): string {
     const newItem: SavedRingItem = { ...item, id: crypto.randomUUID(), addedAt: Date.now() };
@@ -27,7 +40,7 @@ export class CartService {
 
   update(id: string, item: Omit<SavedRingItem, 'id' | 'addedAt'>): void {
     const next = this.itemsSignal().map((existing) =>
-      existing.id === id ? { ...item, id: existing.id, addedAt: existing.addedAt } : existing,
+      existing.id === id ? { ...item, quantity:item.quantity??this.quantity(existing), id: existing.id, addedAt: existing.addedAt } : existing,
     );
     this.itemsSignal.set(next);
     this.persist(next);

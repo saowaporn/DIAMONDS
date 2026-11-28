@@ -1,11 +1,18 @@
+import { ProductSelectionHeading, ProductSelectionDetails } from '../../shared/product-selection-presentation';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { SettingSelectionService, SelectedSetting } from '../../shared/setting-selection.service';
+import { ProductSelectionService } from '../../shared/product-selection.service';
 import { RingSetting, RingSettingsApiService } from '../../shared/ring-settings-api.service';
 import { HintButton } from '../../shared/hint-button/hint-button';
 import { RingFlowHeader } from '../../shared/ring-flow-header/ring-flow-header';
+import { ProductGallery } from '../../shared/product-gallery/product-gallery';
+import { RingSizeSelector, RING_SIZES } from '../../shared/ring-size-selector/ring-size-selector';
 import {
   COLOR_GUIDE,
+  colorLabel,
+  materialLabel,
   MATERIAL_GUIDE,
   RING_IMAGE_ANGLES,
   RING_SETTING_MATERIALS,
@@ -20,7 +27,6 @@ import {
   shapeIconPath,
 } from '../../shared/ring-setting-filters';
 
-const RING_SIZES: string[] = Array.from({ length: 59 - 44 + 1 }, (_, i) => String(44 + i));
 
 function parsePrice(price: string): number {
   const cleaned = (price || '').replace(/,/g, '').replace(/[^0-9.-]/g, '');
@@ -35,10 +41,11 @@ function formatCircumferenceCm(size: string): string {
 @Component({
   selector: 'app-setting-detail',
   standalone: true,
-  imports: [RouterLink, HintButton, RingFlowHeader],
+  imports: [ProductSelectionHeading, ProductSelectionDetails, TranslatePipe, RouterLink, HintButton, RingFlowHeader, ProductGallery, RingSizeSelector],
   templateUrl: './setting-detail.html',
 })
 export class SettingDetail {
+  private readonly productSelection = inject(ProductSelectionService);
   private readonly settingSelection = inject(SettingSelectionService);
   private readonly ringSettingsApi = inject(RingSettingsApiService);
   private readonly router = inject(Router);
@@ -56,6 +63,8 @@ export class SettingDetail {
   readonly materials = RING_SETTING_MATERIALS;
   readonly materialGuide = MATERIAL_GUIDE;
   readonly colorGuide = COLOR_GUIDE;
+  readonly materialLabel = materialLabel;
+  readonly colorLabel = colorLabel;
   readonly setting = signal<SelectedSetting | null>(this.settingSelection.getSelectedSetting());
   private readonly originalShape = this.setting()?.shape ?? null;
   readonly activeAngle = signal<RingImageAngle>('front');
@@ -86,6 +95,7 @@ export class SettingDetail {
   readonly activeImage = computed(() => this.angleImage(this.activeAngle()) || this.angleImage('front') || '');
 
   readonly availableAngles = computed(() => this.angles.filter((angle) => !!this.angleImage(angle.key)));
+  readonly galleryImages = computed(() => this.availableAngles().map(angle => ({key:angle.key,label:angle.label,src:this.angleImage(angle.key)!})));
 
   constructor() {
     const current = this.setting();
@@ -156,6 +166,7 @@ export class SettingDetail {
 
     const row = resolveGroupRow(this.group, { shape, material: current.material });
     if (!row) return;
+      if (row.shape.toLowerCase() !== current.shape.toLowerCase()) this.productSelection.clearSelectedDiamond();
 
     this.currentRow.set(row);
     const availableColors = getAvailableColorOptions(row);

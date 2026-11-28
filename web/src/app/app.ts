@@ -3,12 +3,14 @@ import { NavigationEnd, Router, RouterOutlet, ActivatedRoute } from '@angular/ro
 import { filter } from 'rxjs/operators';
 import { Header } from './shared/header/header';
 import { Footer } from './shared/footer/footer';
+import { ContactLauncher } from './shared/contact-launcher/contact-launcher';
+import { PageCover } from './shared/page-cover';
 import { VendorLibsService } from './shared/vendor-libs.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Header, Footer],
+  imports: [RouterOutlet, Header, Footer, ContactLauncher, PageCover],
   templateUrl: './app.html',
 })
 export class App implements AfterViewInit {

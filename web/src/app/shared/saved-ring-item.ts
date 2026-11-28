@@ -1,7 +1,11 @@
 import { SelectedSetting } from './setting-selection.service';
 import { DiamondApiData } from './product-selection.service';
+import { JewelryConfiguration } from './jewelry-order';
 
 export interface SavedRingItem {
+  quantity?: number;
+  jewelrySnapshot?: JewelryConfiguration;
+  requiresQuote?: boolean;
   id: string;
   addedAt: number;
   settingId?: string;

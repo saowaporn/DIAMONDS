@@ -13,21 +13,10 @@ export const RING_SETTING_SHAPES = [
   'Princess',
 ];
 
-const SHAPE_ICON_FILENAMES: Record<string, string> = {
-  Round: 'Round.avif',
-  Oval: 'Oval.avif',
-  Pear: 'Pear.avif',
-  Emerald: 'Emerald.webp',
-  Marquise: 'Marquise.avif',
-  Radiant: 'Radiant.avif',
-  Cushion: 'Cushion.avif',
-  Asscher: 'Asscher.svg',
-  Heart: 'Heart.svg',
-  Princess: 'Princess.svg',
-};
-
+/** Shared vector artwork for every shape selector and selected-shape preview. */
 export function shapeIconPath(shape: string): string {
-  return `/assets/img/product/jewelry_icon/${SHAPE_ICON_FILENAMES[shape] || `${shape}.avif`}`;
+  const name = RING_SETTING_SHAPES.find(value => value.toLowerCase() === shape.toLowerCase()) || 'Round';
+  return `/assets/img/product/diamond-shapes/${name}.svg`;
 }
 
 export const RING_SETTING_STYLES = ['Solitaire', 'Halo', 'Pave', 'Sidestone', 'Hidden Halo', 'Bezel'];

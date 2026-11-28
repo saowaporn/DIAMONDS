@@ -1,9 +1,14 @@
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { ClearFilters } from '../../shared/clear-filters';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { RingSetting, RingSettingsApiService } from '../../shared/ring-settings-api.service';
 import { SettingSelectionService } from '../../shared/setting-selection.service';
+import { ProductSelectionService } from '../../shared/product-selection.service';
 import { HintButton } from '../../shared/hint-button/hint-button';
 import { RingFlowHeader } from '../../shared/ring-flow-header/ring-flow-header';
+import { ProductCardContent } from '../../shared/product-card-content';
+import { LanguageService } from '../../shared/i18n/language.service';
 import { DIAMOND_SHAPE_GUIDE } from '../../shared/diamond-scales';
 import {
   COLOR_GUIDE,
@@ -38,10 +43,14 @@ function parsePrice(price: string): number {
 @Component({
   selector: 'app-setting-selection',
   standalone: true,
-  imports: [HintButton, RingFlowHeader],
+  imports: [ClearFilters, TranslatePipe, HintButton, RingFlowHeader, ProductCardContent],
   templateUrl: './setting-selection.html',
 })
 export class SettingSelection {
+  private readonly productSelection = inject(ProductSelectionService);
+  private readonly language = inject(LanguageService);
+  cardMeta(row: RingSetting): string { return `${this.language.translate(materialLabel(row.material))} · ${this.language.translate(row.settingType)}`; }
+  cardPrice(row: RingSetting): string { return `${this.language.translate('THB')} ${this.formatPrice(row.price)}`; }
   private readonly ringSettingsApi = inject(RingSettingsApiService);
   private readonly settingSelection = inject(SettingSelectionService);
   private readonly router = inject(Router);
@@ -60,10 +69,10 @@ export class SettingSelection {
   readonly loading = signal(true);
   readonly allSettings = signal<RingSetting[]>([]);
 
-  readonly shapeFilter = signal<string | null>(null);
+  readonly shapeFilter = signal<string[]>([]);
   readonly materialFilter = signal<Set<string>>(new Set(['silver']));
-  readonly colorFilter = signal<string | null>('gold');
-  readonly settingTypeFilter = signal<string | null>('Solitaire');
+  readonly colorFilter = signal<string[]>(['gold']);
+  readonly settingTypeFilter = signal<string[]>(['Solitaire']);
   readonly sortBy = signal<SortOption>('featured');
 
   readonly settingGroups = computed(() => groupBySettingType(this.allSettings()));
@@ -73,13 +82,13 @@ export class SettingSelection {
     const selectedMaterials = this.materialFilter();
     const color = this.colorFilter();
     const settingType = this.settingTypeFilter();
-    const shapesToShow = shapeFilter ? [shapeFilter] : this.shapes;
+    const shapesToShow = shapeFilter.length ? shapeFilter : this.shapes;
     const materialsToShow = selectedMaterials.size
       ? Array.from(selectedMaterials)
       : this.materials.map((m) => m.value);
 
-    const groups = settingType
-      ? this.settingGroups().filter((g) => g.settingType.toLowerCase() === settingType.toLowerCase())
+    const groups = settingType.length
+      ? this.settingGroups().filter((g) => settingType.some(type=>g.settingType.toLowerCase() === type.toLowerCase()))
       : this.settingGroups();
 
     const seen = new Set<string>();
@@ -92,8 +101,8 @@ export class SettingSelection {
           if (!row || seen.has(row.id)) return;
           seen.add(row.id);
 
-          const colorKey = row.material === 'platinum' ? 'platinum' : color || getDefaultColorKey(row);
-          result.push({ row, colorKey });
+          const colors=color.length ? (row.material==='platinum' ? (color.includes('white_gold')?['platinum']:[]) : color.filter(key=>!!row.images?.[key])) : [getDefaultColorKey(row)];
+          for(const colorKey of colors)result.push({row,colorKey});
         });
       });
     });
@@ -117,7 +126,11 @@ export class SettingSelection {
   }
 
   setShape(shape: string | null): void {
-    this.shapeFilter.set(shape);
+    this.shapeFilter.update(values=>shape===null?[]:values.includes(shape)?values.filter(v=>v!==shape):[...values,shape]);
+  }
+  clearFilters():void {
+    this.shapeFilter.set([]);this.materialFilter.set(new Set());this.colorFilter.set([]);
+    this.settingTypeFilter.set([]);this.sortBy.set('featured');
   }
 
   toggleMaterial(material: string): void {
@@ -132,11 +145,11 @@ export class SettingSelection {
   }
 
   setColor(color: string | null): void {
-    this.colorFilter.set(color);
+    this.colorFilter.update(values=>color===null?[]:values.includes(color)?values.filter(v=>v!==color):[...values,color]);
   }
 
   setSettingType(settingType: string | null): void {
-    this.settingTypeFilter.set(settingType);
+    this.settingTypeFilter.update(values=>settingType===null?[]:values.includes(settingType)?values.filter(v=>v!==settingType):[...values,settingType]);
   }
 
   setSortBy(value: string): void {
@@ -164,6 +177,7 @@ export class SettingSelection {
   }
 
   selectSetting(row: RingSetting, colorKey: string): void {
+    this.productSelection.clearSelectedDiamond();
     this.settingSelection.setSelectedSetting({
       settingId: row.id,
       settingType: row.settingType,

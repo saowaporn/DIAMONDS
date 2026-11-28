@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../i18n/translate.pipe';
 import { Component, ElementRef, PLATFORM_ID, inject, input, signal, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { resolveApiBaseUrl } from '../api-base-url';
@@ -7,7 +8,9 @@ type ConsultStatus = 'idle' | 'sending' | 'sent' | 'error';
 @Component({
   selector: 'app-consult-modal',
   standalone: true,
+  imports: [TranslatePipe],
   templateUrl: './consult-modal.html',
+  styleUrl: './consult-modal.css',
 })
 export class ConsultModal {
   readonly summaryText = input<string>('');

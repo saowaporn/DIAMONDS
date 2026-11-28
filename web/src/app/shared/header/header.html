@@ -6,9 +6,9 @@
         <div class="text-center">
           <div class="announcement-slider swiper init-swiper" #announcementSlider>
             <div class="swiper-wrapper">
-              <div class="swiper-slide">Choose Your Diamond Create Your Perfect Ring</div>
-              <div class="swiper-slide">Need help? Call us: (+66) 085 885 7888</div>
-              <div class="swiper-slide">Yaniga Diamond</div>
+              <div class="swiper-slide">{{ 'Create Your Perfect Piece' | translate }}</div>
+              <div class="swiper-slide">{{ 'Need help? Call us: (+66) 085 885 7888' | translate }}</div>
+              <div class="swiper-slide">{{ 'Yaniga Diamond' | translate }}</div>
             </div>
           </div>
         </div>
@@ -23,7 +23,7 @@
 
         <!-- Logo -->
         <a routerLink="/" class="logo d-flex align-items-center">
-          <img src="/assets/img/YANIGA Logo.png" alt="YANIGA DIAMONDS">
+          <img src="/assets/img/YANIGA Logo.png" [alt]="'YANIGA DIAMONDS' | translate">
         </a>
 
         <!-- Nav -->
@@ -32,10 +32,35 @@
             <div class="position-relative">
               <nav id="navmenu" class="navmenu">
                 <ul>
-                  <li><a routerLink="/jewelry/engagement-ring">ENGAGEMENT RINGS</a></li>
-                  <li><a routerLink="/diamonds">DIAMONDS</a></li>
-                  <li><a routerLink="/knowledge">LEARN</a></li>
-                  <li><a routerLink="/contact">CONTACT US</a></li>
+                  <li><a routerLink="/jewelry/engagement-ring" [class.active]="engagementActive()" [attr.aria-current]="engagementActive() ? 'page' : null">{{ 'ENGAGEMENT RINGS' | translate }}</a></li>
+                  <li #jewelryMenu class="jewelry-menu" [class.is-open]="jewelryMenuOpen()" [class.hover-dismissed]="jewelryHoverDismissed()"
+                    (pointerenter)="onJewelryPointerEnter($event)" (pointerleave)="onJewelryPointerLeave($event)"
+                    (focusout)="onJewelryFocusOut($event)" (keydown.escape)="onJewelryEscape($event)">
+                    <button #jewelryTrigger type="button" class="jewelry-menu-trigger" [class.active]="jewelryActive()" [attr.aria-current]="jewelryActive() ? 'page' : null"
+                      aria-controls="jewelry-dropdown" [attr.aria-expanded]="jewelryMenuOpen()" (click)="toggleJewelryMenu()">
+                      {{ language.language() === 'th' ? 'เครื่องประดับ' : 'JEWELRY' }}
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div id="jewelry-dropdown" class="jewelry-dropdown">
+                      <div class="jewelry-dropdown-heading">
+                        <div class="jewelry-menu-intro"><span class="editorial-kicker">THE YANIGA COLLECTION</span><h2>{{ 'Shop by category' | translate }}</h2></div>
+                        <a routerLink="/jewelry" (click)="closeJewelryMenu()">{{ 'View all jewelry' | translate }}</a>
+                      </div>
+                      <div class="jewelry-menu-grid">
+                        @for (category of jewelryCategories; track category.id) {
+                          <a class="jewelry-menu-card" routerLink="/jewelry" [queryParams]="{category:category.id}" (click)="closeJewelryMenu()">
+                            <img [src]="category.image" alt="" width="180" height="180" loading="lazy" decoding="async">
+                            <span>{{ category.title | translate }}<i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                          </a>
+                        }
+                      </div>
+                    </div>
+                  </li>
+                  <li><a routerLink="/diamonds" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'DIAMONDS' | translate }}</a></li>
+                  <li><a routerLink="/custom-jewelry" routerLinkActive="active" ariaCurrentWhenActive="page">{{ language.language() === 'th' ? 'สั่งทำ' : 'CUSTOM' }}</a></li>
+                  <li><a routerLink="/knowledge" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'KNOWLEDGE' | translate }}</a></li>
+                  <li><a routerLink="/faq" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'FAQ' | translate }}</a></li>
+                  <li><a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">{{ 'CONTACT US' | translate }}</a></li>
                 </ul>
               </nav>
             </div>
@@ -44,28 +69,34 @@
 
         <!-- Actions -->
         <div class="header-actions d-flex align-items-center justify-content-end">
-          <a routerLink="/favorites" class="header-icon-link" aria-label="Favorites" data-fly-target="favorites">
+          <div class="language-switcher" role="group" aria-label="Language | ภาษา">
+            <button type="button" lang="th" aria-label="ภาษาไทย"
+              [class.active]="language.language() === 'th'"
+              [attr.aria-pressed]="language.language() === 'th'"
+              (click)="language.setLanguage('th')">TH</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" lang="en" aria-label="English"
+              [class.active]="language.language() === 'en'"
+              [attr.aria-pressed]="language.language() === 'en'"
+              (click)="language.setLanguage('en')">EN</button>
+          </div>
+          <a routerLink="/favorites" class="header-icon-link" [attr.aria-label]="'Favorites' | translate" data-fly-target="favorites">
             <i class="bi bi-heart"></i>
             @if (favorites.count() > 0) {
               <span class="header-icon-badge">{{ favorites.count() }}</span>
             }
           </a>
-          <a routerLink="/cart" class="header-icon-link" aria-label="Shopping bag" data-fly-target="bag">
+          <a routerLink="/cart" class="header-icon-link" [attr.aria-label]="'Shopping bag' | translate" data-fly-target="bag">
             <i class="bi bi-bag"></i>
             @if (cart.count() > 0) {
               <span class="header-icon-badge">{{ cart.count() }}</span>
             }
           </a>
-          <button type="button" class="header-icon-link" aria-label="Account"
-            (click)="auth.isLoggedIn() ? router.navigateByUrl('/admin') : loginModal.open()">
-            <i class="bi" [class.bi-person-check-fill]="auth.isLoggedIn()" [class.bi-person]="!auth.isLoggedIn()"></i>
-          </button>
           <!-- Mobile Navigation Toggle -->
-          <i class="mobile-nav-toggle d-xl-none bi bi-list me-0"></i>
+          <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list me-0" aria-label="เมนูหลัก | Main menu" aria-controls="navmenu" aria-expanded="false"></button>
         </div>
       </div>
     </div>
   </div>
 
-  <app-login-modal #loginModal></app-login-modal>
 </header>

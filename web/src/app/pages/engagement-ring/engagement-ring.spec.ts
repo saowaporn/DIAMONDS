@@ -1,0 +1,95 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { EngagementRing } from './engagement-ring';
+import { DiamondApiService } from '../../shared/diamond-api.service';
+import { SettingSelectionService } from '../../shared/setting-selection.service';
+import { ProductSelectionService } from '../../shared/product-selection.service';
+import { VendorLibsService } from '../../shared/vendor-libs.service';
+
+describe('Choosing a diamond for an empty setting', () => {
+  it('clears every range and requests all diamonds compatible with the selected setting',async()=>{
+    api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
+    const harness=await RouterTestingHarness.create();
+    const page=await harness.navigateByUrl('/jewelry/diamond-selection',EngagementRing);
+    await harness.fixture.whenStable();harness.detectChanges();
+    page.setPriceRange({min:10000,max:20000});
+    page.clearFilters();await harness.fixture.whenStable();harness.detectChanges();
+    const last=api.fetchDiamondsByShape.calls.mostRecent().args;
+    expect(last[0]).toBe('ROUND');expect(last[1]).toEqual({});
+    expect(page.priceRange()).toEqual({min:0,max:2000000});
+    expect(harness.routeNativeElement!.querySelector<HTMLInputElement>('#carat_min')!.value).toBe('0.00');
+    expect(page.diamondStatus()).toBe('ready');
+  });
+  let api: jasmine.SpyObj<DiamondApiService>;
+  const diamond={id:'diamond',carat:1,shape:'ROUND',price:20000,color:'D',clarity:'VS1',cut:'EX'};
+  const response=(data: typeof diamond[])=>({status:'success',data,total:data.length,count:data.length,page:1,limit:50,totalPages:1,hasNextPage:false,hasPrevPage:false});
+  beforeEach(()=>{
+    api=jasmine.createSpyObj('DiamondApiService',['fetchDiamondsByShape']);
+    TestBed.configureTestingModule({providers:[
+      provideRouter([{path:'jewelry/diamond-selection',component:EngagementRing,data:{shapeLocked:true}},{path:'diamonds',component:EngagementRing}]),
+      {provide:DiamondApiService,useValue:api},
+      {provide:SettingSelectionService,useValue:{getSelectedSetting:()=>({name:'Solitaire',shape:'round',price:'5900'})}},
+      {provide:ProductSelectionService,useValue:{getSelectedProduct:()=>null}},
+      {provide:VendorLibsService,useValue:{isBrowser:true}},
+    ]});
+  });
+  it('combines multiple shapes and certificates, toggles individual choices and clears them all',async()=>{
+    api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
+    const harness=await RouterTestingHarness.create();
+    const page=await harness.navigateByUrl('/diamonds',EngagementRing);
+    await harness.fixture.whenStable();harness.detectChanges();api.fetchDiamondsByShape.calls.reset();
+    const root=harness.routeNativeElement!;
+    const click=(selector:string)=>root.querySelector<HTMLButtonElement>(selector)!.click();
+    click('[data-shape="Round"]');click('[data-shape="Oval"]');
+    click('.cert-btn[data-value="GIA"]');click('.cert-btn[data-value="IGI"]');
+    await harness.fixture.whenStable();harness.detectChanges();
+    expect(root.querySelectorAll('#shape_filter .active').length).toBe(2);
+    expect(root.querySelectorAll('.cert-btn.active').length).toBe(2);
+    expect(api.fetchDiamondsByShape.calls.allArgs().map(args=>args[0]).sort()).toEqual(['OVAL','ROUND']);
+    expect(api.fetchDiamondsByShape.calls.mostRecent().args[1].certificate).toEqual({values:['GIA','IGI']});
+    api.fetchDiamondsByShape.calls.reset();click('[data-shape="Round"]');
+    await harness.fixture.whenStable();harness.detectChanges();
+    expect(api.fetchDiamondsByShape.calls.mostRecent().args[0]).toBe('OVAL');
+    page.clearFilters();await harness.fixture.whenStable();harness.detectChanges();
+    expect(root.querySelectorAll('.cert-btn[aria-pressed="true"]').length).toBe(1);
+    expect(root.querySelector('.cert-btn.active')?.getAttribute('data-value')).toBe('ANY');
+    expect(api.fetchDiamondsByShape.calls.mostRecent().args[1]).toEqual({});
+  });
+  it('loads the setting shape using only carat and price, with no previously chosen diamond',async()=>{
+    api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
+    const harness=await RouterTestingHarness.create();
+    const page=await harness.navigateByUrl('/jewelry/diamond-selection',EngagementRing);
+    await harness.fixture.whenStable();harness.detectChanges();
+    expect(api.fetchDiamondsByShape.calls.first().args[0]).toBe('ROUND');
+    expect(api.fetchDiamondsByShape.calls.first().args[1]).toEqual({carat:{min:0,max:12},price:{min:0,max:2000000}});
+    expect(page.diamondStatus()).toBe('ready');
+    expect(harness.routeNativeElement?.querySelectorAll('.product-item').length).toBe(1);
+    expect(harness.routeNativeElement?.querySelector('.isotope-container')).toBeNull();
+  });
+  it('keeps a visible empty result panel in normal document flow',async()=>{
+    api.fetchDiamondsByShape.and.resolveTo(response([]));
+    const harness=await RouterTestingHarness.create();
+    const page=await harness.navigateByUrl('/jewelry/diamond-selection',EngagementRing);
+    await harness.fixture.whenStable();harness.detectChanges();
+    const state=harness.routeNativeElement?.querySelector<HTMLElement>('.diamond-results-state')!;
+    expect(page.diamondStatus()).toBe('empty');
+    expect(state.getBoundingClientRect().height).toBeGreaterThanOrEqual(160);
+    expect(state.querySelector('a')?.getAttribute('href')).toBe('/jewelry/engagement-ring');
+    expect(state.getAttribute('role')).toBe('status');
+  });
+  it('shows a request failure separately from an empty catalog and retries successfully',async()=>{
+    spyOn(console,'error');
+    api.fetchDiamondsByShape.and.rejectWith(new Error('Network unavailable'));
+    const harness=await RouterTestingHarness.create();
+    const page=await harness.navigateByUrl('/jewelry/diamond-selection',EngagementRing);
+    await harness.fixture.whenStable();harness.detectChanges();
+    expect(page.diamondStatus()).toBe('error');
+    api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
+    harness.routeNativeElement?.querySelector<HTMLButtonElement>('.diamond-results-state button')!.click();
+    await harness.fixture.whenStable();harness.detectChanges();
+    expect(page.diamondStatus()).toBe('ready');
+    expect(harness.routeNativeElement?.querySelector('.diamond-results-state')).toBeNull();
+    expect(harness.routeNativeElement?.querySelectorAll('.product-item').length).toBe(1);
+  });
+});

@@ -6,10 +6,11 @@
       <div class="row align-items-center">
         <div class="col-lg-6 content-col" data-aos="fade-right" data-aos-delay="100">
           <div class="content top-content-white">
-            <h1>Create Your Perfect Ring</h1>
-            <p>Natural &amp; Lab Grown Diamonds <span> By YANIGA DIAMOND</span></p>
+            <span class="editorial-kicker">YANIGA · FINE JEWELRY</span>
+            <h1>{{ 'Create Your Perfect Piece' | translate }}</h1>
+            <p>{{ 'Fine diamonds. Jewelry made personal.' | translate }}</p>
             <div class="top-cta">
-              <a href="#" class="btn btn-collection">Start Create Your Ring</a>
+              <a routerLink="/jewelry" class="brand-button brand-button-hero">{{ 'Explore Jewelry' | translate }}</a>
             </div>
           </div>
         </div>
@@ -18,123 +19,55 @@
     </div>
   </section>
 
-  <!-- Categories section-->
   <section id="categories" class="best-sellers section mb-5">
-    <div class="container section-title mt-5" data-aos="fade-up">
-      <h2>Categories</h2>
-    </div>
-    <div class="container mb-5" data-aos="fade-up" data-aos-delay="100">
-      <div class="row gy-4 justify-content-center">
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-          <a routerLink="/jewelry/engagement-ring">
-            <div class="product-card">
-              <div class="product-image">
-                <img src="/assets/img/menu-tab/women-ring.jpg" class="img-fluid default-image" alt="Casual Ring" loading="lazy">
-                <div class="product-overlay">
-                  <h4 class="product-best-sellers-title">Women Ring</h4>
-                </div>
-              </div>
-            </div>
-          </a>
+    <div class="container section-title mt-5"><h2>{{ 'Categories' | translate }}</h2></div>
+    <div class="container mb-5"><div class="row gy-4 justify-content-center">
+      @for (category of categories; track category.id) {
+        <div class="col-lg-4 col-md-6"><a class="home-category-card" routerLink="/jewelry" [queryParams]="{category: category.id}">
+          <div class="home-category-image">
+            <img [src]="category.image" [style.object-position]="category.position" alt="" loading="lazy" width="800" height="600" decoding="async">
+          </div><div class="home-category-overlay"><h3 class="home-category-title">{{ category.title | translate }}</h3></div>
+        </a></div>
+      }
+    </div></div>
+  </section>
+  <section class="custom-jewelry" aria-labelledby="custom-jewelry-title">
+    <div class="container">
+      <div class="custom-jewelry-panel">
+        <div class="custom-jewelry-image">
+          <img src="/assets/editorial/bespoke-still-life-v2.jpg"
+            [alt]="'Ring sketch, diamond and gold setting on a jewelry design desk' | translate"
+            width="1448" height="1086" loading="lazy" decoding="async">
         </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
-          <div class="product-card">
-            <div class="product-image">
-              <img src="/assets/img/menu-tab/eternity-ring.jpg" class="img-fluid default-image" alt="Engagement Ring" loading="lazy">
-              <div class="product-overlay">
-                <h4 class="product-best-sellers-title">Eternity Ring</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="product-card">
-            <div class="product-image">
-              <img src="/assets/img/menu-tab/man-ring.jpg" class="img-fluid default-image" alt="Wedding Ring" loading="lazy">
-              <div class="product-overlay">
-                <h4 class="product-best-sellers-title">Men Ring</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
-          <div class="product-card">
-            <div class="product-image">
-              <img src="/assets/img/menu-tab/necklace.jpg" class="img-fluid default-image" alt="Necklace" loading="lazy">
-              <div class="product-overlay">
-                <h4 class="product-best-sellers-title">Necklace</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-          <div class="product-card">
-            <div class="product-image">
-              <img src="/assets/img/menu-tab/earring.jpg" class="img-fluid default-image" alt="Earrings" loading="lazy">
-              <div class="product-overlay">
-                <h4 class="product-best-sellers-title">Earrings</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
-          <div class="product-card">
-            <div class="product-image">
-              <img src="/assets/img/menu-tab/bracelets.jpg" class="img-fluid default-image" alt="Bracelet" loading="lazy">
-              <div class="product-overlay">
-                <h4 class="product-best-sellers-title">Bracelet</h4>
-              </div>
-            </div>
-          </div>
+        <div class="custom-jewelry-copy">
+          <h2 id="custom-jewelry-title">{{ 'Custom Jewelry' | translate }}</h2>
+          <p class="custom-jewelry-intro">{{ 'Jewelry that reflects your personal style and story.' | translate }}</p>
+          <p class="custom-jewelry-description">{{ 'From your first idea to the choice of diamonds and precious metals, create a piece that feels uniquely yours with our team.' | translate }}</p>
+          <a routerLink="/custom-jewelry" class="custom-jewelry-button">{{ 'Discover custom jewelry' | translate }}</a>
+          <nav class="custom-jewelry-links" [attr.aria-label]="'More about YANIGA' | translate">
+            <a routerLink="/contact">{{ 'Contact Us' | translate }}</a>
+            <a routerLink="/faq">{{ 'FAQs' | translate }}</a>
+          </nav>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Why YANIGA Section -->
-  <section id="YANIGA" class="info-cards section light-background">
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-      <div class="container section-title mb-1" data-aos="fade-up">
-        <h2>Why YANIGA DIAMOND</h2>
-      </div>
-
-      <div class="row g-3 justify-content-center">
-        <div class="col-12 col-sm-6 col-lg-2" data-aos="fade-up" data-aos-delay="200">
-          <div class="info-card text-center">
-            <div class="icon-box"><i class="bi bi-leaf"></i></div>
-            <h3>Eco-Conscious</h3>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-2" data-aos="fade-up" data-aos-delay="300">
-          <div class="info-card text-center">
-            <div class="icon-box"><i class="bi bi-peace"></i></div>
-            <h3>Conflict-Free</h3>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-2" data-aos="fade-up" data-aos-delay="400">
-          <div class="info-card text-center">
-            <div class="icon-box"><i class="bi bi-award"></i></div>
-            <h3>Credibility</h3>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-2" data-aos="fade-up" data-aos-delay="500">
-          <div class="info-card text-center">
-            <div class="icon-box"><i class="bi bi-shield-check"></i></div>
-            <h3>Security</h3>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-2" data-aos="fade-up" data-aos-delay="500">
-          <div class="info-card text-center">
-            <div class="icon-box"><i class="bi bi-gem"></i></div>
-            <h3>Value</h3>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-2" data-aos="fade-up" data-aos-delay="500">
-          <div class="info-card text-center">
-            <div class="icon-box"><i class="bi bi-patch-check"></i></div>
-            <h3>Certificated</h3>
-          </div>
-        </div>
+  <section class="yaniga-difference" aria-labelledby="yaniga-difference-title">
+    <div class="container">
+      <header class="difference-heading">
+        <span class="editorial-kicker">{{ 'The YANIGA Difference' | translate }}</span>
+        <h2 id="yaniga-difference-title">{{ 'Chosen with confidence. Made personal.' | translate }}</h2>
+        <p>{{ 'More than a beautiful piece. A considered choice, from your first idea to the day you wear it.' | translate }}</p>
+      </header>
+      <div class="difference-grid">
+        @for (promise of promises; track promise.title) {
+          <article class="difference-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path [attr.d]="promise.path"/></svg>
+            <h3>{{ promise.title | translate }}</h3>
+            <p>{{ promise.text | translate }}</p>
+          </article>
+        }
       </div>
     </div>
   </section>

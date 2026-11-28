@@ -24,7 +24,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["assets/diamond/products/**", "assets/diamond/references/bracelets-*"]
               }
             ],
             "styles": [
@@ -80,6 +81,24 @@
         },
         "test": {
           "builder": "@angular/build:karma",
+          "configurations": {
+            "editorial": {
+              "styles": [
+                "public/assets/vendor/bootstrap/css/bootstrap.min.css",
+                "public/assets/css/main.css",
+                "public/assets/css/engagement-theme.css",
+                "public/assets/css/header-actions.css",
+                "src/styles.css"
+              ]
+            },
+            "navigation": {
+              "styles": [
+                "src/styles.css",
+                "public/assets/vendor/bootstrap/css/bootstrap.min.css",
+                "public/assets/css/main.css"
+              ]
+            }
+          },
           "options": {
             "polyfills": [
               "zone.js",
@@ -89,7 +108,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["assets/diamond/products/**", "assets/diamond/references/bracelets-*"]
               }
             ],
             "styles": [

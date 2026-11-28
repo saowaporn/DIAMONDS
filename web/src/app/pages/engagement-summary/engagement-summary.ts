@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DiamondApiData, ProductSelectionService } from '../../shared/product-selection.service';
@@ -29,7 +30,7 @@ function parsePrice(value: unknown): number {
 @Component({
   selector: 'app-engagement-summary',
   standalone: true,
-  imports: [RouterLink, ConsultModal, RingFlowHeader, GoodToKnow],
+  imports: [TranslatePipe, RouterLink, ConsultModal, RingFlowHeader, GoodToKnow],
   templateUrl: './engagement-summary.html',
 })
 export class EngagementSummary {

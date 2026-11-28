@@ -1,0 +1,163 @@
+/* Shared brand controls. Bootstrap supplies layout utilities only. */
+:root {
+  --brand-wine: var(--redwine-color, #501022);
+  --brand-wine-dark: #340411;
+  --brand-gold: var(--gold-color, #d4b585);
+  --brand-paper: var(--surface-color, #fff);
+  --brand-ink: var(--default-color, #212529);
+  --brand-muted: #65595b;
+  --brand-line: #d8cfc1;
+  --brand-tint: #eee8de;
+}
+
+body {
+  --bs-primary: var(--brand-wine);
+  --bs-primary-rgb: 80, 16, 34;
+  --bs-link-color: var(--brand-wine);
+  --bs-link-hover-color: var(--brand-wine-dark);
+  --bs-focus-ring-color: rgb(80 16 34 / 15%);
+}
+
+.tr-theme {
+  --tr-primary: var(--brand-wine);
+  --tr-secondary: var(--brand-gold);
+  --tr-font-body: var(--default-font, 'Inter', sans-serif);
+}
+
+.brand-button,
+.contact-2 .php-email-form .brand-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 26px;
+  border: 1px solid var(--brand-wine);
+  border-radius: 3px;
+  background: var(--brand-wine);
+  color: #fff;
+  font-family: var(--default-font, 'Inter', sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.brand-button:hover,
+.contact-2 .php-email-form .brand-button:hover {
+  border-color: var(--brand-wine-dark);
+  background: var(--brand-wine-dark);
+  color: #fff;
+}
+
+.brand-button.brand-button-outline,
+.product-details .product-info .product-actions .brand-button-outline {
+  border-color: var(--brand-gold);
+  background: transparent;
+  color: var(--brand-wine);
+}
+
+.brand-button.brand-button-outline:hover,
+.product-details .product-info .product-actions .brand-button-outline:hover {
+  border-color: var(--brand-wine);
+  background: var(--brand-wine);
+  color: #fff;
+}
+
+.brand-button.brand-button-hero {
+  border-color: var(--brand-gold);
+  background: transparent;
+  color: var(--brand-gold);
+}
+
+.brand-button.brand-button-hero:hover { background: var(--brand-wine); color: #fff; }
+
+.brand-button:disabled,
+.contact-2 .php-email-form .brand-button:disabled {
+  border-color: var(--brand-line);
+  background: #eae7e7;
+  color: var(--brand-muted);
+  cursor: not-allowed;
+}
+
+.brand-field,
+.contact-2 .php-email-form .brand-field {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--brand-line);
+  border-radius: 3px;
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: none;
+}
+
+textarea.brand-field { min-height: 140px; resize: vertical; }
+.brand-field::placeholder,
+.contact-2 .php-email-form .brand-field::placeholder { color: var(--brand-muted); opacity: 1; }
+.brand-field:focus,
+.contact-2 .php-email-form .brand-field:focus { border-color: var(--brand-wine); outline: 2px solid rgb(80 16 34 / 15%); outline-offset: 1px; }
+
+:where(input, select, textarea) { accent-color: var(--brand-wine); }
+:where(input, select, textarea):focus-visible { outline: 2px solid var(--brand-wine); outline-offset: 2px; }
+
+.brand-button:focus-visible,
+.brand-tab:focus-visible,
+.source-disclosure summary:focus-visible { outline: 2px solid var(--brand-wine); outline-offset: 4px; }
+
+.brand-muted { color: var(--brand-muted); }
+.brand-status {
+  padding: 16px 20px;
+  border: 1px solid var(--brand-line);
+  border-inline-start: 3px solid var(--brand-gold);
+  border-radius: 3px;
+  background: var(--brand-paper);
+  color: var(--brand-muted);
+  line-height: 1.7;
+}
+.brand-status-error { border-inline-start-color: var(--brand-wine); color: var(--brand-wine); background: #fcf5f6; }
+.brand-status-success { background: #faf8f3; color: var(--brand-ink); }
+
+.brand-table-scroll { max-width: 100%; margin: 24px 0; }
+.brand-table { width: 100%; table-layout: fixed; border-collapse: collapse; color: var(--brand-ink); background: var(--brand-paper); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.brand-table td, .brand-table th { padding: 14px 16px; border: 1px solid var(--brand-line); vertical-align: top; text-align: start; }
+.brand-table thead th { background: #eee8de; color: var(--brand-wine); font-weight: 600; }
+.brand-table tbody th { font-weight: 500; }
+.brand-table tr:nth-child(even) { background: #faf8f7; }
+@media (max-width: 575px) { .brand-table { font-size: 12px; line-height: 1.65; } .brand-table td, .brand-table th { padding: 10px 7px; } }
+
+.brand-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; padding: 0; border-bottom: 1px solid var(--brand-line); list-style: none; }
+.brand-tab { min-height: 46px; padding: 14px 20px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--brand-muted); font: inherit; font-size: 14px; line-height: 1.6; cursor: pointer; }
+.brand-tab:hover { color: var(--brand-wine); background: #faf8f7; }
+.brand-tab[aria-selected=true] { border-bottom-color: var(--brand-wine); color: var(--brand-wine); font-weight: 600; }
+.brand-tab-panel { padding: 28px 0; line-height: 1.9; }
+.brand-tab-panel[hidden] { display: none; }
+
+.source-disclosure { background: var(--brand-paper); padding: 22px 24px; }
+.source-disclosure + .source-disclosure { margin-top: 12px; }
+.source-disclosure[open] { border-bottom-color: var(--brand-wine); }
+.source-disclosure summary::marker { color: var(--brand-wine); }
+.source-toc { border: 1px solid var(--brand-line); }
+
+.contact-2 .php-email-form { border: 1px solid var(--brand-line); border-radius: 3px; box-shadow: none; }
+.contact-2 .php-email-form .brand-status { margin-bottom: 20px; text-align: start; }
+.tr-theme .tr-btn-outline { color: var(--brand-wine); }
+
+@media (max-width: 575px) {
+  .brand-button { padding-inline: 20px; }
+  .brand-tabs { gap: 0; }
+  .brand-tabs li { flex: 1 1 100%; }
+  .brand-tab { width: 100%; text-align: start; }
+  .source-disclosure { padding: 18px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-button { transition: none; }
+}

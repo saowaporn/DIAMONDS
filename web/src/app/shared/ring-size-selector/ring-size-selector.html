@@ -1,0 +1,60 @@
+          <div class="tr-card" style="padding: 20px; margin: 24px 0;">
+            <div class="tr-eyebrow tr-filter-title" style="margin-bottom: 10px; display: flex; align-items: center;">
+              {{ 'Ring Size' | translate }}
+              <app-hint-button [label]="'How to find your ring size' | translate">
+                <p><strong>{{ 'How to find your ring size' | translate }}</strong></p>
+                <p>{{ 'Wrap a strip of paper or a piece of string snugly around the base of the finger you\'ll wear the ring on.' | translate }}</p>
+                <p>{{ 'Mark where it overlaps, then measure that length with an inch tape or a cm ruler &mdash; either works.' | translate }}</p>
+                <p>{{ 'Compare your measurement (in cm) to the size chart below and pick the matching number.' | translate }}</p>
+
+                <div class="tr-hint-diagram">
+                  <svg viewBox="0 0 320 110" role="img" [attr.aria-label]="'Steps to measure your ring size: wrap, mark, then measure' | translate">
+                    <g>
+                      <circle cx="50" cy="55" r="22" fill="none" style="stroke: var(--tr-outline); stroke-width: 2;"></circle>
+                      <circle cx="50" cy="55" r="30" fill="none" style="stroke: var(--tr-primary); stroke-width: 2; stroke-dasharray: 4 3;"></circle>
+                      <text x="50" y="102" text-anchor="middle" style="font-size: 11px; fill: var(--tr-on-surface-variant);">{{ '1. Wrap' | translate }}</text>
+                    </g>
+                    <g>
+                      <line x1="130" y1="55" x2="200" y2="55" style="stroke: var(--tr-outline); stroke-width: 2;"></line>
+                      <circle cx="200" cy="55" r="3.5" style="fill: var(--tr-primary);"></circle>
+                      <text x="165" y="102" text-anchor="middle" style="font-size: 11px; fill: var(--tr-on-surface-variant);">{{ '2. Mark' | translate }}</text>
+                    </g>
+                    <g>
+                      <rect x="240" y="45" width="60" height="18" fill="none" style="stroke: var(--tr-outline); stroke-width: 2;"></rect>
+                      <line x1="250" y1="45" x2="250" y2="63" style="stroke: var(--tr-outline); stroke-width: 1;"></line>
+                      <line x1="260" y1="45" x2="260" y2="57" style="stroke: var(--tr-outline); stroke-width: 1;"></line>
+                      <line x1="270" y1="45" x2="270" y2="63" style="stroke: var(--tr-outline); stroke-width: 1;"></line>
+                      <line x1="280" y1="45" x2="280" y2="57" style="stroke: var(--tr-outline); stroke-width: 1;"></line>
+                      <line x1="290" y1="45" x2="290" y2="63" style="stroke: var(--tr-outline); stroke-width: 1;"></line>
+                      <text x="270" y="102" text-anchor="middle" style="font-size: 11px; fill: var(--tr-on-surface-variant);">{{ '3. Measure' | translate }}</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <table class="tr-size-table">
+                  <thead>
+                    <tr><th>{{ 'Size' | translate }}</th><th>{{ 'Circumference' | translate }}</th></tr>
+                  </thead>
+                  <tbody>
+                    @for (size of ringSizes(); track size) {
+                      <tr [class.active]="ringSize() === size">
+                        <td>{{ size }}</td>
+                        <td>{{ circumferenceCm(size) }} {{ 'cm' | translate }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+
+                <p style="margin-top: 12px;">{{ 'For the most accurate fit &mdash; especially for wider bands &mdash; we recommend having your finger measured in person at a jewelry store.' | translate }}</p>
+              </app-hint-button>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              @for (size of ringSizes(); track size) {
+                <button type="button" class="tr-chip" [class.active]="ringSize() === size"
+                  (click)="selected.emit(size)">
+                  {{ size }}
+                </button>
+              }
+            </div>
+          </div>
+

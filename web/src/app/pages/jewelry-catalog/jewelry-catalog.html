@@ -1,0 +1,169 @@
+<main class="main collection-page" [class.collection-detail]="isDetail()" [class.product-selection-page]="isDetail()" [class.product-summary-page]="isSummary()">
+  @if (!isDetail()) {
+    <section appEditorialCover class="collection-masthead" [class.has-category-photo]="!!category()"
+      [kicker]="category() ? category()!.en.toUpperCase() : 'FINE JEWELRY'"
+      [title]="category() ? (language.language() === 'th' ? category()!.th : category()!.en) : label('เครื่องประดับเพชร','Fine Jewelry')"
+      [description]="label('ให้ประกายเพชรบอกเล่าเรื่องราวของคุณ ค้นพบเครื่องประดับในแบบที่เป็นคุณ','Let the diamond tell your story. Discover thoughtfully chosen pieces, made personal by you.')"
+      [image]="categoryCover()" [position]="categoryCoverPosition()"></section>
+  } @else if (directOrder()) {
+    <div class="tr-theme"><div class="tr-container jewel-order-heading"><span>02</span> {{ 'Order Summary' | translate }}</div></div>
+  } @else {
+    <app-jewelry-flow-header [step]="isSummary() ? 2 : 1" [name]="isSummary() ? ('Order Summary' | translate) : product()?.name ?? ''" />
+  }
+  <div class="tr-theme">
+    <div class="tr-container" style="padding-top: 24px; padding-bottom: 80px;">
+      @if (catalogLoading()) {
+        <p class="tr-lede" role="status">{{ label('กำลังโหลดสินค้า','Loading jewelry...') }}</p>
+      } @else if (catalogError()) {
+        <p class="tr-lede" role="alert">{{ catalogError() }}</p>
+        <button type="button" class="tr-btn tr-btn-outline" (click)="loadCatalog()">{{ label('ลองอีกครั้ง','Try again') }}</button>
+      } @else if (!isDetail()) {
+        <nav class="jewelry-category-links" [attr.aria-label]="label('หมวดหมู่เครื่องประดับ','Jewelry categories')">
+          <a routerLink="/jewelry" [queryParams]="{material:selectedMaterials().join(','),color:selectedColors().join(',')||null,minPrice:minPrice(),maxPrice:maxPrice()}" [class.active]="!category()">{{ 'All' | translate }}</a>
+          @for (cat of categories; track cat.id) {
+            <a routerLink="/jewelry" [queryParams]="{category:cat.id,material:selectedMaterials().join(','),color:selectedColors().join(',')||null,minPrice:minPrice(),maxPrice:maxPrice()}" [class.active]="category()?.id===cat.id">{{ cat[language.language()] }}</a>
+          }
+        </nav>
+        <section class="collection-refine">
+
+        <div class="tr-filter-bar">
+          <div class="collection-filter-layout">
+          <app-clear-filters (cleared)="clearFilters()" />
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="tr-filter-section">
+                <div class="tr-filter-title" style="display: flex; align-items: center;">
+                  {{ 'Material' | translate }}
+                  <app-hint-button [label]="'Material guide' | translate"><dl>
+                    @for (m of materialGuide; track m.key) { <dt>{{ m.label | translate }}</dt><dd>{{ m.description | translate }}</dd> }
+                  </dl></app-hint-button>
+                </div>
+                <div class="tr-filter-tile-grid tr-filter-tile-grid--balanced tr-tiles-material">
+                  @for (metal of materials; track metal.value) {
+                    <button type="button" class="tr-filter-tile" [class.active]="selectedMaterials().includes(metal.value)" [attr.aria-pressed]="selectedMaterials().includes(metal.value)" (click)="toggleMaterial(metal.value)">{{ metal.label | translate }}</button>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="tr-filter-section">
+                <div class="tr-filter-title" style="display: flex; align-items: center;">
+                  {{ 'Color' | translate }}
+                  <app-hint-button [label]="'Color guide' | translate"><dl>
+                    @for (c of colorGuide; track c.key) { <dt>{{ c.label | translate }}</dt><dd>{{ c.description | translate }}</dd> }
+                  </dl></app-hint-button>
+                </div>
+                <div class="tr-filter-tile-grid tr-tiles-color">
+                  @for (option of colors; track option.value) {
+                    <button type="button" class="tr-filter-tile" [class.active]="selectedColors().includes(option.value)" [attr.aria-pressed]="selectedColors().includes(option.value)" (click)="toggleColor(option.value)"><span [class]="'tr-swatch tr-swatch-'+option.swatch"></span>{{ option.label | translate }}</button>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-4"><div class="tr-filter-section collection-price-filter">
+              <app-price-range-filter [externalHeading]="true" prefix="jewelry-price" [min]="minPrice()" [max]="maxPrice()" [limit]="priceLimit()" (rangeChange)="setPriceRange($event)" />
+            </div></div>
+          </div>
+          </div>
+        </div>
+        </section>
+        <div class="tr-results-bar">
+          <div class="tr-results-count">{{ 'Showing' | translate }} {{ cards().length }} {{ label('ชิ้น','pieces') }}</div>
+          <app-catalog-sort [value]="sort()" (valueChange)="updateQuery('sort',$event)" />
+        </div>
+        <div class="row g-4">
+          @for (card of cards(); track card.product.id + card.material) {
+            <div class="col-6 col-lg-3">
+              <a class="tr-card collection-product" style="display: block; text-decoration: none; color: inherit; cursor: pointer;" [routerLink]="cardRoute(card.product)" [queryParams]="cardParams(card.product,card.material)">
+                <app-product-card-content [preview]="cardImage(card.product,false,card.material)" [hover]="cardImage(card.product,true,card.material)" [name]="card.product.name" [meta]="cardMeta(card.material,card.product)" [price]="cardPrice(card.product,card.material)" [colors]="cardSwatches(card.product,card.material)" />
+                @if (card.product.available === false) { <p class="tr-card-meta" style="padding: 0 16px 12px;">{{ label('สินค้าหมด','Sold out') }}</p> }
+              </a>
+            </div>
+          } @empty { <p class="tr-lede">{{ directOrder() ? label('ไม่พบสร้อยข้อมือตามตัวกรองที่เลือก','No bracelets found for the current filters.') : ('No settings found for the current filters.' | translate) }}</p> }
+        </div>
+        <p class="tr-card-meta" style="margin-top: 24px;">{{ label('ราคาและสต็อกจะได้รับการตรวจสอบอีกครั้งก่อนชำระเงิน','Prices and availability are confirmed again at secure checkout.') }}</p>
+      } @else if (product(); as item) {
+        <div class="jewel-layout">
+          <div class="jewel-gallery">
+            <app-product-gallery [images]="galleryImages()" [name]="item.name" [productId]="item.id" (imageChanged)="gallerySelection.set($event)" />
+          </div>
+          <div class="jewel-information">
+            @if (!isSummary()) {
+            <app-product-selection-heading [name]="item.name" [price]="displayPriceText()" />
+
+            <app-product-selection-details>
+              @for (row of productDetails().rows; track $index) { <div class="tr-price-row"><span>{{ row.label | translate }}</span><span>{{ row.value | translate }}</span></div> }
+              <div class="product-description-copy" [innerHTML]="productDetails().html"></div>
+              @if (item.shape && !productDetails().rows.length) { <div class="tr-price-row"><span>{{ 'Shape' | translate }}</span><span>{{ item.shape | translate }}</span></div> }
+            </app-product-selection-details>
+            }
+
+            @if (isSummary()) {
+              <section class="tr-card jewel-summary-card jewel-selection">
+                <div class="jewel-section-heading">
+                  <div class="tr-eyebrow">{{ label('เครื่องประดับที่คุณเลือก','Your Jewelry') }}</div>
+                  <a [routerLink]="directOrder() ? ['/jewelry'] : ['/jewelry/design',item.id]" [queryParams]="directOrder() ? {category:'bracelets'} : changeParams()">{{ 'Change' | translate }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="row g-3 align-items-center">
+                  <div class="col-4"><div class="tr-card-image" style="aspect-ratio:1"><img [src]="galleryImages()[0]?.src" [alt]="item.name" decoding="async"></div></div>
+                  <div class="col-8"><div class="tr-card-title">{{ item.name }}</div><div class="tr-card-meta">{{ materialLabel() }} · {{ colorLabel(color()) }} @if(isRing()) { · {{ 'Ring Size' | translate }} {{ size() }} }</div><div class="tr-card-price">{{ displayPriceText() }}</div></div>
+                </div>
+              </section>
+            }
+
+            @if (!isSummary() || (directOrder() && variants().length > 1)) {
+              <section class="tr-card jewel-section jewel-options" [attr.aria-label]="label('เลือกแบบที่ต้องการ','Personalize your piece')">
+                @for (group of selectionGroups(); track group.name) {
+                  <fieldset class="jewel-option-group">
+                    <legend class="tr-eyebrow tr-filter-title">
+                      {{ group.name | translate }}
+                      @if (group.name === 'Color') {
+                        <app-hint-button [label]="'Color guide' | translate"><dl>@for (c of colorGuide; track c.key) { <dt>{{ c.label | translate }}</dt><dd>{{ c.description | translate }}</dd> }</dl></app-hint-button>
+                      } @else {
+                        <app-hint-button [label]="'Material guide' | translate"><dl>@for (m of materialGuide; track m.key) { <dt>{{ m.label | translate }}</dt><dd>{{ m.description | translate }}</dd> }</dl></app-hint-button>
+                      }
+                    </legend>
+                    <div class="jewel-option-values">
+                      @for (option of group.values; track option.value) {
+                        <button type="button" class="tr-chip jewel-option" [class.active]="choiceSelected(group,option.value)"
+                          [attr.aria-pressed]="choiceSelected(group,option.value)" (click)="chooseOption(group,option.value)">
+                          @if (option.swatch) { <span class="jewel-swatch" [style.background]="option.swatch" aria-hidden="true"></span> }
+                          {{ option.label | translate }}
+                        </button>
+                      }
+                    </div>
+                  </fieldset>
+                }
+              </section>
+              @if (isRing()) { <app-ring-size-selector [sizes]="availableRingSizes()" [ringSize]="size()" (selected)="updateQuery('size',$event)" /> }
+            }
+
+            <div class="jewel-purchase">
+              @if (isSummary()) {
+                <div class="tr-price-breakdown" style="margin-bottom:20px"><div class="tr-price-row"><span>{{ label('ราคาเครื่องประดับ','Jewelry Price') }}</span><span>{{ displayPriceText() }}</span></div><div class="tr-price-row tr-total"><span>{{ 'Estimated Total' | translate }}</span><span>{{ displayPriceText() }}</span></div></div>
+                <button type="button" class="tr-btn tr-btn-primary jewel-primary" [disabled]="pricingStatus() === 'loading' || !validConfiguration()" (click)="addToCart(directOrder())">
+                  {{ !validConfiguration() ? label('ตัวเลือกนี้ยังไม่พร้อมจำหน่าย','Selection unavailable') : directOrder() ? label('สั่งซื้อ','Order now') : ((added() ? (editId() ? 'Updated ✓' : 'Added to Bag ✓') : (editId() ? 'Update Shopping Bag' : 'Add to Shopping Bag')) | translate) }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+                <div class="row g-2" style="margin-top:10px">
+                  <div class="col-6"><button type="button" class="tr-btn tr-btn-outline" style="width:100%" [disabled]="!validConfiguration()" (click)="saveFavorite()"><i class="bi bi-heart" aria-hidden="true"></i> {{ (saved() ? 'Saved ✓' : 'Save to Favorites') | translate }}</button></div>
+                  <div class="col-6"><button type="button" class="tr-btn tr-btn-outline" style="width:100%" (click)="consultModal.open()"><i class="bi bi-chat-dots" aria-hidden="true"></i> {{ 'Consult an Expert' | translate }}</button></div>
+                </div>
+                <div class="row g-2" style="margin-top:24px;text-align:center">@for(badge of trustBadges;track badge.label){<div class="col-4"><i class="bi {{badge.icon}}" style="color:var(--tr-secondary);font-size:18px"></i><div style="font-size:11px;color:var(--tr-on-surface-variant);margin-top:4px">{{ badge.label | translate }}</div></div>}</div>
+                <app-consult-modal #consultModal [summaryText]="summaryText()" />
+              } @else {
+                <button type="button" class="tr-btn tr-btn-primary jewel-primary" [disabled]="!validConfiguration()" (click)="toSummary()">{{ continueButtonLabel() === 'Save Changes' ? ('Save Changes' | translate) : label('ตรวจสอบเครื่องประดับที่เลือก','Review your selection') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+              }
+              @if (!validConfiguration()) { <p class="jewel-note" role="status">{{ isRing() && !size() ? ('Please select a ring size to continue.' | translate) : label('ตัวเลือกนี้ยังไม่พร้อมจำหน่าย กรุณาเลือกตัวเลือกอื่น','This option is unavailable. Please choose another option.') }}</p> }
+            <a routerLink="/jewelry" class="jewel-back">← {{ label('เลือกชมเครื่องประดับทั้งหมด','Explore all jewelry') }}</a>
+              <p class="jewel-checkout-note"><i class="bi bi-shield-check" aria-hidden="true"></i> {{ label('ราคาและสต็อกจะได้รับการตรวจสอบอีกครั้งก่อนชำระเงิน','Price and availability confirmed at secure checkout.') }}</p>
+            </div>
+
+
+
+          </div>
+        </div>
+        <app-good-to-know />
+      } @else { <p class="tr-lede">{{ label('ไม่พบสินค้า','Design not found') }} <a routerLink="/jewelry">{{ label('ดูเครื่องประดับทั้งหมด','View all jewelry') }}</a></p> }
+    </div>
+  </div>
+</main>

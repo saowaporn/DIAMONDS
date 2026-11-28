@@ -1,37 +1,27 @@
 <div class="tr-theme">
   <div class="tr-container" style="padding-top: 32px; padding-bottom: 0;">
-    <nav class="breadcrumbs tr-breadcrumb-slim">
-      <ol>
-        <li><a routerLink="/">Home</a></li>
-        @if (subLabel()) {
-          <li><a routerLink="/jewelry/engagement-ring">Engagement Rings</a></li>
-          <li class="current">{{ subLabel() }}</li>
-        } @else {
-          <li class="current">Engagement Rings</li>
-        }
-      </ol>
-    </nav>
+
 
     <div class="tr-flow-header">
-      <div class="tr-flow-header-label">Design Your Ring</div>
+      <div class="tr-flow-header-label">{{ 'Design Your Ring' | translate }}</div>
 
       <div class="tr-flow-step" [class.active]="activeStep() === 1">
-        <div class="tr-flow-step-title"><span class="tr-flow-step-number">1</span> Choose Setting</div>
-        <div class="tr-flow-step-meta">{{ settingMeta() }}</div>
+        <div class="tr-flow-step-title"><span class="tr-flow-step-number">1</span> {{ 'Choose Setting' | translate }}</div>
+        <div class="tr-flow-step-meta">{{ (settingMeta()) | translate }}</div>
       </div>
 
       <i class="bi bi-chevron-right tr-flow-chevron"></i>
 
       <div class="tr-flow-step" [class.active]="activeStep() === 2">
-        <div class="tr-flow-step-title"><span class="tr-flow-step-number">2</span> Choose Diamond</div>
-        <div class="tr-flow-step-meta">{{ diamondMeta() }}</div>
+        <div class="tr-flow-step-title"><span class="tr-flow-step-number">2</span> {{ 'Choose Diamond' | translate }}</div>
+        <div class="tr-flow-step-meta">{{ (diamondMeta()) | translate }}</div>
       </div>
 
       <i class="bi bi-chevron-right tr-flow-chevron"></i>
 
       <div class="tr-flow-step" [class.active]="activeStep() === 3">
-        <div class="tr-flow-step-title"><span class="tr-flow-step-number">3</span> Complete Ring</div>
-        <div class="tr-flow-step-meta">Size, personalize, payment</div>
+        <div class="tr-flow-step-title"><span class="tr-flow-step-number">3</span> {{ 'Complete Ring' | translate }}</div>
+        <div class="tr-flow-step-meta">{{ 'Size, personalize, payment' | translate }}</div>
       </div>
 
       <i class="bi bi-gem tr-flow-icon"></i>

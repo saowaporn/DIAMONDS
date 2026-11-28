@@ -47,17 +47,18 @@ describe('ShopifyCheckoutService', () => {
     });
 
     const result = await new ShopifyCheckoutService().createCheckout([{
-      settingId: 'ST0000001', diamondId: 'S0000001', ringSize: '6.5',
+      settingId: 'ST0000001', diamondId: 'S0000001', ringSize: '6.5', quantity:3,
       settingSnapshot: { color: 'white_gold' }, totalPrice: 1,
     }]);
     expect(result.checkoutUrl).toBe('https://checkout.shopify.com/checkouts/example');
     const cartRequest = requests.find((request) => request.query.includes('CreateYanigaCart'));
     const lines = (cartRequest!.variables.input as { lines: Array<{
-      merchandiseId: string; attributes: Array<{ key: string; value: string }>
+      merchandiseId: string; quantity:number; attributes: Array<{ key: string; value: string }>
     }> }).lines;
     expect(lines.map((line) => line.merchandiseId)).toEqual([
       'gid://shopify/ProductVariant/setting', 'gid://shopify/ProductVariant/diamond',
     ]);
+    expect(lines.map(line=>line.quantity)).toEqual([3,3]);
     const settingAttributes = Object.fromEntries(lines[0].attributes.map(({ key, value }) => [key, value]));
     const diamondAttributes = Object.fromEntries(lines[1].attributes.map(({ key, value }) => [key, value]));
     expect(settingAttributes['Ring Size']).toBe('6.5');
