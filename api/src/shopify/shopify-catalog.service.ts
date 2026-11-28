@@ -123,6 +123,8 @@ export class ShopifyCatalogService {
       throw new HttpException('Shopify catalog is not configured', HttpStatus.SERVICE_UNAVAILABLE);
     }
     return (await this.products()).flatMap((product) => {
+      // Owner-designated sample, excluded from the live jewelry collection.
+      if (product.handle === '1-5-ct-round-cut') return [];
       if (product.variants.nodes.some((variant) => /^YAN-[DS]-/.test(variant.sku || ''))) return [];
       const category = shopifyJewelryCategory(product);
       if (category === 'Engagement Rings') return [];

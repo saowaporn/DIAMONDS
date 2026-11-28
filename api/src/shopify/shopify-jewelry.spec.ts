@@ -46,6 +46,16 @@ describe('Shopify jewelry catalog and checkout', () => {
     } } }), { status: 200 }));
     expect((await catalog.loadJewelryProducts())[0].price).toBe(14000);
   });
+  it('excludes only the owner-designated sample while keeping real and newly published jewelry', async () => {
+    const nodes = [
+      {...product,handle:'1-5-ct-round-cut',title:'1.5 CT. Round Cut',productType:'Jewelry'},
+      product,
+      {...product,handle:'new-real-ring',title:'New Ring',productType:"Women's Rings"},
+    ];
+    jest.spyOn(global,'fetch').mockResolvedValue(new Response(JSON.stringify({data:{products:{nodes,pageInfo:{hasNextPage:false,endCursor:null}}}}),{status:200}));
+    const products = await new ShopifyCatalogService().loadJewelryProducts();
+    expect(products.map(product=>product.id)).toEqual([product.handle,'new-real-ring']);
+  });
   it('prefers explicit collections over a misleading product type or title', () => {
     expect(shopifyJewelryCategory({ ...product, title: 'Diamond', collections: { nodes: [{ handle: 'bracelets', title: 'Bracelets' }] } })).toBe('Bracelets');
     expect(shopifyJewelryCategory({ ...product, productType: 'Ring Setting' })).toBe('Bracelets');
