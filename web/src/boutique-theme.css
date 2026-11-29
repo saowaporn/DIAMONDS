@@ -109,3 +109,13 @@ body .header .main-header .navmenu > ul > li > a.active { text-decoration: under
 .header .main-header .navmenu .jewelry-menu-trigger.active { color: var(--boutique-gold); }
 body.mobile-nav-active .header .main-header .navmenu > ul > li > a.active { color: #8a652d !important; }
 body.mobile-nav-active .header .main-header .navmenu .jewelry-menu-trigger.active { color: #8a652d; }
+
+@media(max-width:1199px) {
+  body.mobile-nav-active .header .main-header .navmenu { background:rgb(16 3 6 / 88%); padding-top:76px; }
+  body.mobile-nav-active .header .main-header .navmenu > ul { background:var(--boutique-dark); border:1px solid rgb(199 176 139 / 35%); border-radius:4px; max-height:calc(100dvh - 100px); padding:12px; }
+  body.mobile-nav-active .header .main-header .navmenu > ul > li > a { color:var(--boutique-cream) !important; border-color:rgb(199 176 139 / 18%); }
+  body.mobile-nav-active .header .main-header .navmenu > ul > li > a:is(:hover,.active) { color:var(--boutique-gold) !important; background:rgb(199 176 139 / 8%); }
+  body.mobile-nav-active .header .main-header .navmenu .jewelry-menu-trigger { color:var(--boutique-cream); }
+  body.mobile-nav-active .header .main-header .navmenu .jewelry-menu-trigger:is(:hover,.active) { color:var(--boutique-gold); }
+  body.mobile-nav-active .header .mobile-nav-toggle { color:var(--boutique-gold); }
+}

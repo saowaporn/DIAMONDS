@@ -4,22 +4,20 @@
 .top-with-background .top-content-white p { max-width: 38ch; font-size: 17px; line-height: 1.8; margin-bottom: 24px; }
 .top-with-background .top-content-white .editorial-kicker { font-size: 10px; margin-bottom: 20px; }
 @media (max-width: 991px) {
-  .top-with-background { min-height: 0; display:block; padding:0; background-color:#160206; background-image:none; }
-  .top-with-background::after { content:''; display:block; height:clamp(320px,60vw,480px); background-image:var(--home-hero-image); background-repeat:no-repeat; background-size:auto 100%; background-position:right bottom; }
-  .top-with-background .top-overlay { display:none; }
-  .top-with-background .content-col .top-content-white { padding-block:32px; margin-bottom:0; text-align:left; }
+  .top-with-background { min-height:420px; display:flex; align-items:center; padding:0; background-color:#160206; background-size:cover; background-position:70% center; }
+  .top-with-background .top-overlay { display:block; background:linear-gradient(90deg, rgb(22 2 6 / 94%), rgb(22 2 6 / 68%) 50%, rgb(22 2 6 / 12%)); }
+  .top-with-background .content-col .top-content-white { padding-block:44px; margin-bottom:0; text-align:left; }
   .top-with-background .content-col .top-content-white .top-cta { margin-bottom:0; justify-content:flex-start; }
-  .top-with-background .top-content-white h1 { max-width:24ch; }
-  .top-with-background .top-content-white p { max-width:48ch; }
+  .top-with-background .top-content-white h1 { max-width:18ch; }
+  .top-with-background .top-content-white p { max-width:28ch; }
   .top-with-background .image-col { display:none; }
 }
 @media (max-width: 767px) {
-  .top-with-background .top-content-white h1 { font-size:30px; font-size:clamp(28px,8vw,34px); line-height:1.4; margin-bottom:16px; }
-  .top-with-background .top-content-white p { font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
-}
-@media (max-width:575px) {
-  .top-with-background::after { height:75vw; max-height:340px; }
-  .top-with-background .content-col .top-content-white { padding-block:28px; }
+  .top-with-background .top-content-white h1 { font-size:clamp(28px,7vw,34px); line-height:1.4; margin-bottom:16px; }
+  .top-with-background .top-content-white p { font-size:14px; line-height:1.7; margin-bottom:24px; }
+  .top-with-background .top-content-white h1 { max-width:15ch; }
+  .top-with-background .top-content-white p { max-width:25ch; }
+  .top-with-background .top-cta .brand-button { width:auto; min-height:44px; padding:12px 20px; }
 }
 
 .custom-jewelry {
@@ -31,6 +29,7 @@
 .difference-heading { max-width:740px; margin:0 auto 54px; text-align:center; }
 .difference-heading .editorial-kicker { display:block; margin-bottom:18px; color:#d4b679; font-size:11px; letter-spacing:.16em; }
 .difference-heading h2 { margin:0 0 22px; font-family:var(--heading-font); font-size:clamp(30px,3vw,44px); font-weight:400; line-height:1.45; color:#dec58f; text-wrap:balance; }
+.difference-heading h2::after { content:''; display:block; width:40px; height:1px; margin:22px auto 0; background:#d4b679; }
 .difference-heading p { max-width:60ch; margin:0 auto; font-size:15px; line-height:1.9; color:#d2c6bf; }
 .difference-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
 .difference-item { padding:0 28px; border-inline-start:1px solid rgb(212 182 121 / 25%); }
@@ -46,6 +45,7 @@
 @media(max-width:575px) {
   .yaniga-difference { padding:56px 0; }
   .difference-heading { margin-bottom:36px; text-align:start; }
+  .difference-heading h2::after { margin-inline:0; }
   .difference-grid { grid-template-columns:1fr; gap:0; }
   .difference-item, .difference-item:first-child { border:0; padding:26px 0; border-top:1px solid rgb(212 182 121 / 25%); }
   .difference-item svg { width:32px; height:32px; margin-bottom:16px; }
