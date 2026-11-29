@@ -25,7 +25,7 @@
 .product-selection-page .tr-theme .jewel-selection,
 .product-selection-page .tr-theme .jewel-details,
 .product-selection-page .tr-theme .jewel-information app-ring-size-selector .tr-card {
-  background:#fff;
+  background:var(--ui-control,#faf8f3);
   border:0;
   border-radius:var(--tr-radius-lg,8px);
   box-shadow:var(--tr-shadow-card,0 8px 28px #280b1108);
@@ -67,7 +67,7 @@
 .product-selection-page { --product-display-font:'Bellefair','Noto Sans Thai',serif; }
 .product-selection-page .jewel-intro h1,
 .product-selection-page .jewel-summary-card .tr-card-title { font-family:var(--product-display-font) !important; }
-.product-selection-page .tr-theme .jewel-summary-card { background:#fff; border:0; border-radius:var(--tr-radius-lg,8px); box-shadow:var(--tr-shadow-card); padding:20px; margin:0 0 16px; }
+.product-selection-page .tr-theme .jewel-summary-card { background:var(--ui-control,#faf8f3); border:0; border-radius:var(--tr-radius-lg,8px); box-shadow:var(--tr-shadow-card); padding:20px; margin:0 0 16px; }
 .product-selection-page .tr-theme .jewel-summary-card:hover { transform:none; }
 .product-selection-page .jewel-gallery .tr-thumb { padding:0; overflow:hidden; }
 .product-selection-page .jewel-gallery .tr-thumb img { display:block; width:100%; height:100%; object-fit:cover; }

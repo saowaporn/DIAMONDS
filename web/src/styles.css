@@ -3,6 +3,7 @@
 @import './knowledge-reading.css';
 @import './site-refinements.css';
 @import './jewelry-theme.css';
+@import './warm-surfaces.css';
 .jewelry-card-link { display:block; height:100%; text-decoration:none; color:inherit; }
 .jewelry-category-links { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
 .jewelry-category-links a { color:var(--tr-on-surface-variant); padding:8px 12px; border-bottom:2px solid transparent; }

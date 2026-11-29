@@ -1,6 +1,6 @@
 <main class="main collection-page" [class.collection-detail]="isDetail()" [class.product-selection-page]="isDetail()" [class.product-summary-page]="isSummary()">
   @if (!isDetail()) {
-    <section appEditorialCover class="collection-masthead" [class.has-category-photo]="!!category()"
+    <section appEditorialCover class="collection-masthead" [class.collection-earrings]="category()?.id === 'earrings'" [class.has-category-photo]="!!category()"
       [kicker]="category() ? category()!.en.toUpperCase() : 'FINE JEWELRY'"
       [title]="category() ? (language.language() === 'th' ? category()!.th : category()!.en) : label('เครื่องประดับเพชร','Fine Jewelry')"
       [description]="label('ให้ประกายเพชรบอกเล่าเรื่องราวของคุณ ค้นพบเครื่องประดับในแบบที่เป็นคุณ','Let the diamond tell your story. Discover thoughtfully chosen pieces, made personal by you.')"
@@ -160,14 +160,14 @@
                   <div class="col-6"><button type="button" class="tr-btn tr-btn-outline" style="width:100%" [disabled]="!validConfiguration()" (click)="saveFavorite()"><i class="bi bi-heart" aria-hidden="true"></i> {{ (saved() ? 'Saved ✓' : 'Save to Favorites') | translate }}</button></div>
                   <div class="col-6"><button type="button" class="tr-btn tr-btn-outline" style="width:100%" (click)="consultModal.open()"><i class="bi bi-chat-dots" aria-hidden="true"></i> {{ 'Consult an Expert' | translate }}</button></div>
                 </div>
-                <div class="row g-2" style="margin-top:24px;text-align:center">@for(badge of trustBadges;track badge.label){<div class="col-4"><i class="bi {{badge.icon}}" style="color:var(--tr-secondary);font-size:18px"></i><div style="font-size:11px;color:var(--tr-on-surface-variant);margin-top:4px">{{ badge.label | translate }}</div></div>}</div>
+
                 <app-consult-modal #consultModal [summaryText]="summaryText()" />
               } @else {
                 <button type="button" class="tr-btn tr-btn-primary jewel-primary" [disabled]="!validConfiguration()" (click)="toSummary()">{{ continueButtonLabel() === 'Save Changes' ? ('Save Changes' | translate) : label('ตรวจสอบเครื่องประดับที่เลือก','Review your selection') }} <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
               }
               @if (!validConfiguration()) { <p class="jewel-note" role="status">{{ isRing() && !size() ? ('Please select a ring size to continue.' | translate) : label('ตัวเลือกนี้ยังไม่พร้อมจำหน่าย กรุณาเลือกตัวเลือกอื่น','This option is unavailable. Please choose another option.') }}</p> }
-            <a routerLink="/jewelry" class="jewel-back">← {{ label('เลือกชมเครื่องประดับทั้งหมด','Explore all jewelry') }}</a>
-              <p class="jewel-checkout-note"><i class="bi bi-shield-check" aria-hidden="true"></i> {{ label('ราคาและสต็อกจะได้รับการตรวจสอบอีกครั้งก่อนชำระเงิน','Price and availability confirmed at secure checkout.') }}</p>
+            <app-product-aftercare />
+          <a routerLink="/jewelry" class="jewel-back">← {{ label('เลือกชมเครื่องประดับทั้งหมด','Explore all jewelry') }}</a>
             </div>
 
 

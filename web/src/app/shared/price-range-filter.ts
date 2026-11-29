@@ -4,7 +4,7 @@ import { TranslatePipe } from './i18n/translate.pipe';
 @Component({
   selector:'app-price-range-filter', standalone:true, imports:[TranslatePipe],
   styles:`:host { display:block; min-width:0; }
-    .price-range-controls { display:flex; flex-direction:column; justify-content:center; gap:6px; box-sizing:border-box; height:160px; background:#fff; box-shadow:none; padding:16px; border:1px solid var(--boutique-line,#d8cfc1); border-radius:5px; }
+    .price-range-controls { display:flex; flex-direction:column; justify-content:center; gap:6px; box-sizing:border-box; height:160px; background:var(--ui-control,#faf8f3); box-shadow:none; padding:16px; border:1px solid var(--boutique-line,#d8cfc1); border-radius:5px; }
     .price-range-controls .range-slider { margin:8px 0 12px; }
     .price-range-heading { font-family:var(--default-font); font-size:15px; font-weight:600; color:#3e1020; margin-bottom:8px; }`,
   template:`

@@ -1,6 +1,6 @@
-<div class="tr-card tr-card-image tr-zoom" style="aspect-ratio: 1 / 1; margin-bottom: 16px; position: relative;"
+<div appSwipeGallery (swipeNext)="step(1)" (swipePrevious)="step(-1)" class="tr-card tr-card-image tr-zoom" style="aspect-ratio: 1 / 1; margin-bottom: 16px; position: relative;"
   (mousemove)="onImageMouseMove($event)" (mouseleave)="onImageMouseLeave()">
-  <img #productImage [src]="active()?.src" [alt]="name()" class="tr-zoom-img" loading="eager" fetchpriority="high"
+  <img draggable="false" #productImage [src]="active()?.src" [alt]="name()" class="tr-zoom-img" loading="eager" fetchpriority="high"
     [class.tr-zoom-img--active]="isZooming()" [style.transform-origin]="zoomOrigin()">
   @if (images().length > 1) {
     <button type="button" class="tr-image-nav-btn tr-image-nav-btn--prev" [attr.aria-label]="'Previous image' | translate" (click)="step(-1)"><i class="bi bi-chevron-left"></i></button>

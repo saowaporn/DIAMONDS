@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { EditorialCover } from '../../shared/editorial-cover';
 import { ClearFilters } from '../../shared/clear-filters';
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
@@ -7,7 +8,7 @@ import { LanguageService } from '../../shared/i18n/language.service';
 import { ContentBlocks } from '../../shared/content/content-blocks';
 import { ABOUT, CUSTOM, DIAMONDS, FAQS, POLICIES } from '../../shared/content/diamond-content';
 
-@Component({selector: 'app-brand-content', standalone: true, imports: [ClearFilters, EditorialCover, RouterLink, ContentBlocks], templateUrl: './brand-content.html', styleUrl: './brand-content.css'})
+@Component({selector: 'app-brand-content', standalone: true, imports: [TranslatePipe, ClearFilters, EditorialCover, RouterLink, ContentBlocks], templateUrl: './brand-content.html', styleUrl: './brand-content.css'})
 export class BrandContent {
   readonly language = inject(LanguageService);
   private readonly route = inject(ActivatedRoute);

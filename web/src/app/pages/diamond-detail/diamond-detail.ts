@@ -1,3 +1,5 @@
+import { LanguageService } from '../../shared/i18n/language.service';
+import { ProductAftercare } from '../../shared/product-aftercare';
 import { DiamondHint } from '../../shared/diamond-hint';
 import { ProductSelectionHeading, ProductSelectionDetails } from '../../shared/product-selection-presentation';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
@@ -12,7 +14,6 @@ import { SavedRingItem } from '../../shared/saved-ring-item';
 import { FlyTargetKey, FlyToTargetService } from '../../shared/fly-to-target.service';
 import { ConsultModal } from '../../shared/consult-modal/consult-modal';
 import { GoodToKnow } from '../../shared/good-to-know/good-to-know';
-import { TRUST_BADGES } from '../../shared/trust-badges';
 
 function parsePriceNumber(value: unknown): number {
   if (value === null || value === undefined || value === '') return 0;
@@ -63,10 +64,11 @@ function getDiamondImages(apiData: DiamondApiData): string[] {
 @Component({
   selector: 'app-diamond-detail',
   standalone: true,
-  imports: [DiamondHint, ProductSelectionHeading, ProductSelectionDetails, TranslatePipe, RouterLink, RingFlowHeader, ConsultModal, GoodToKnow],
+  imports: [ProductAftercare, DiamondHint, ProductSelectionHeading, ProductSelectionDetails, TranslatePipe, RouterLink, RingFlowHeader, ConsultModal, GoodToKnow],
   templateUrl: './diamond-detail.html',
 })
 export class DiamondDetail {
+  private readonly language = inject(LanguageService);
   private readonly productSelection = inject(ProductSelectionService);
   private readonly settingSelection = inject(SettingSelectionService);
   private readonly router = inject(Router);
@@ -84,7 +86,6 @@ export class DiamondDetail {
   readonly hasSetting = computed(() => this.inEngagementFlow && Boolean(this.settingSelection.getSelectedSetting()));
   readonly addedToCart = signal(false);
   readonly addedToFavorites = signal(false);
-  readonly trustBadges = TRUST_BADGES;
 
   private readonly selected = this.productSelection.getSelectedProduct();
 
@@ -97,7 +98,7 @@ export class DiamondDetail {
   readonly title = computed(() => {
     const data = this.apiData();
     if (data) {
-      return `${data['carat'] || '-'} Carat ${String(data['shape'] || 'Diamond').toUpperCase()} Diamond`;
+      return this.language.translate('{carat} Carat {shape} Diamond', { carat: String(data['carat'] || '-'), shape: this.language.translate(String(data['shape'] || 'Diamond').toUpperCase()) });
     }
     return this.selected?.name || 'Diamond';
   });
@@ -110,7 +111,7 @@ export class DiamondDetail {
     return parsePriceNumber(this.selected?.price);
   });
 
-  readonly priceDisplay = computed(() => `THB ${this.basePrice().toLocaleString('th-TH')}`);
+  readonly priceDisplay = computed(() => `${this.language.translate('THB')} ${this.basePrice().toLocaleString('th-TH')}`);
 
   readonly consultSummaryText = computed(() => {
     const data = this.apiData();

@@ -1,3 +1,4 @@
+import { CatalogSort } from '../../shared/catalog-sort';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { ClearFilters } from '../../shared/clear-filters';
 import { Component, computed, inject, signal } from '@angular/core';
@@ -43,7 +44,7 @@ function parsePrice(price: string): number {
 @Component({
   selector: 'app-setting-selection',
   standalone: true,
-  imports: [ClearFilters, TranslatePipe, HintButton, RingFlowHeader, ProductCardContent],
+  imports: [CatalogSort, ClearFilters, TranslatePipe, HintButton, RingFlowHeader, ProductCardContent],
   templateUrl: './setting-selection.html',
 })
 export class SettingSelection {

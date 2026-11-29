@@ -11,11 +11,6 @@
 
         <div class="jewel-information">
           <app-product-selection-heading [name]="setting.name" [price]="('THB' | translate) + ' ' + formattedPrice()" />
-          <app-product-selection-details>
-            <div class="tr-price-row"><span>{{ 'Shape' | translate }}</span><span>{{ selectedShapeLabel() | translate }}</span></div>
-            <div class="tr-price-row"><span>{{ 'Material' | translate }}</span><span>{{ materialLabel(setting.material) | translate }}</span></div>
-            <div class="tr-price-row"><span>{{ 'Color' | translate }}</span><span>{{ colorLabel(setting.color) | translate }}</span></div>
-          </app-product-selection-details>
 
           <div class="tr-card jewel-options">
             <div style="margin-bottom: 16px;">
@@ -99,6 +94,7 @@
               {{ 'Please select a ring size to continue.' | translate }}
             </p>
           }
+          <app-product-aftercare />
           <a routerLink="/jewelry/engagement-ring" class="jewel-back">{{ '&larr; See All Settings' | translate }}</a>
         </div>
       </div>

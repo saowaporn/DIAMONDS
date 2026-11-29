@@ -44,7 +44,7 @@ export const ABOUT: Localized<ContentBlock[]> = {
     },
     {
       "kind": "text",
-      "text": "“We don’t just sell diamonds — we celebrate who you are.”"
+      "text": "“เราไม่ได้เพียงขายเพชร แต่เราร่วมเฉลิมฉลองความเป็นคุณ”"
     },
     {
       "kind": "heading",
@@ -356,7 +356,7 @@ export const DIAMONDS: Localized<ContentBlock[]> = {
     },
     {
       "kind": "text",
-      "text": "YANIGA DIAMOND — The brilliance you deserve."
+      "text": "YANIGA DIAMOND — ประกายเจิดจรัสที่คุณคู่ควร"
     }
   ],
   "en": [

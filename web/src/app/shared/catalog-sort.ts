@@ -24,9 +24,9 @@ import { TranslatePipe } from './i18n/translate.pipe';
     summary:focus { outline:none; box-shadow:none; }
     summary:focus-visible { text-decoration:underline; text-underline-offset:6px; text-decoration-color:var(--gold-color); }
     details[open] summary svg { transform:rotate(180deg); }
-    .sort-options { position:absolute; top:100%; right:0; width:max-content; min-width:240px; max-width:calc(100vw - 40px); padding:8px; background:var(--boutique-cream,#f5f1e8); border:1px solid var(--boutique-line); box-shadow:0 12px 24px rgb(36 8 14 / 12%); }
+    .sort-options { position:absolute; top:100%; right:0; width:max-content; min-width:240px; max-width:calc(100vw - 40px); padding:8px; background:var(--ui-control,var(--boutique-cream,#f5f1e8)); border:1px solid var(--boutique-line); box-shadow:0 12px 24px rgb(36 8 14 / 12%); }
     button { width:100%; display:flex; justify-content:space-between; gap:20px; border:0; background:transparent; color:var(--boutique-ink); font:inherit; font-size:13px; line-height:1.6; padding:12px; min-height:44px; text-align:start; cursor:pointer; }
-    button:hover, button:focus-visible { outline:none; background:#eae2d6; color:var(--boutique-red); }
+    button:hover, button:focus-visible { outline:none; background:var(--ui-hover,#eae2d6); color:var(--boutique-red); }
     button[aria-pressed=true] { background:var(--boutique-red); color:#ead5a3; }
     @media(max-width:575px) { summary { font-size:12px; gap:12px; } }
   `,

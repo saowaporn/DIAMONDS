@@ -451,8 +451,9 @@
       }
 
       <div class="row mt-5 mb-3">
-        <div class="col-12">
+        <div class="col-12 diamond-results-toolbar">
           <div id="result_count_text" class="small brand-muted">{{ 'found 0 diamonds' | translate }}</div>
+          <app-catalog-sort [value]="sortBy()" (valueChange)="setSortBy($event)" />
         </div>
       </div>
 

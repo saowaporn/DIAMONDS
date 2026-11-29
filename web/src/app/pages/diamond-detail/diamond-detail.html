@@ -33,7 +33,18 @@
             <div class="tr-price-row"><span class="diamond-detail-label">{{ 'Cut' | translate }} <app-diamond-hint topic="Cut" /></span><span>{{ (data['cut'] || '-') | translate }}</span></div>
             <div class="tr-price-row"><span class="diamond-detail-label">{{ 'Origin' | translate }} <app-diamond-hint topic="Origin" /></span><span>{{ (data['origin'] || 'Natural') | translate }}</span></div>
             <div class="tr-price-row"><span class="diamond-detail-label">{{ 'Certificate' | translate }} <app-diamond-hint topic="Certificate" /></span><span>{{ certificateLab() || '-' }}</span></div>
+
           </app-product-selection-details>
+
+          <section class="tr-card jewel-details diamond-additional-details" aria-labelledby="diamond-additional-title">
+              <h3 id="diamond-additional-title" class="jewel-details-title" style="font-size: 20px; margin-bottom: 16px;">{{ 'Additional Details' | translate }}</h3>
+              @for (row of leftRows(); track row.key) {
+                <div class="tr-price-row"><span class="diamond-detail-label">{{ row.key | translate }} <app-diamond-hint [topic]="row.key" /></span><span>{{ row.value | translate }}</span></div>
+              }
+              @for (row of rightRows(); track row.key) {
+                <div class="tr-price-row"><span class="diamond-detail-label">{{ row.key | translate }} <app-diamond-hint [topic]="row.key" /></span><span>{{ row.value | translate }}</span></div>
+              }
+          </section>
         }
 
         <button type="button" class="tr-btn tr-btn-primary jewel-primary" (click)="selectThisDiamond()">
@@ -54,46 +65,18 @@
             </div>
           </div>
 
-          <div class="row g-2" style="margin-top: 24px; text-align: center;">
-            @for (badge of trustBadges; track badge.label) {
-              <div class="col-4">
-                <i class="bi {{ badge.icon }}" style="color: var(--tr-secondary); font-size: 18px;"></i>
-                <div style="font-size: 11px; color: var(--tr-on-surface-variant); margin-top: 4px;">{{ (badge.label) | translate }}</div>
-              </div>
-            }
-          </div>
+
 
           <app-consult-modal #consultModal [summaryText]="consultSummaryText()"></app-consult-modal>
         }
 
-        <a [routerLink]="inEngagementFlow ? '/jewelry/diamond-selection' : '/diamonds'" class="jewel-back">← {{ 'Back' | translate }}</a>
+        <app-product-aftercare />
+          <a [routerLink]="inEngagementFlow ? '/jewelry/diamond-selection' : '/diamonds'" class="jewel-back">← {{ 'See All Diamonds' | translate }}</a>
       </div>
     </div>
 
-    @if (apiData(); as data) {
-      <div class="row mt-4">
-        <div class="col-12">
-          <div class="tr-card" style="padding: 24px;">
-            <h3 style="margin-bottom: 16px;">{{ 'Additional Details' | translate }}</h3>
-            <div class="row">
-              <div class="col-md-6">
-                @for (row of leftRows(); track row.key) {
-                  <div class="tr-price-row"><span class="diamond-detail-label">{{ row.key | translate }} <app-diamond-hint [topic]="row.key" /></span><span>{{ row.value | translate }}</span></div>
-                }
-              </div>
-              <div class="col-md-6">
-                @for (row of rightRows(); track row.key) {
-                  <div class="tr-price-row"><span class="diamond-detail-label">{{ row.key | translate }} <app-diamond-hint [topic]="row.key" /></span><span>{{ row.value | translate }}</span></div>
-                }
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      @if (!hasSetting()) {
-        <app-good-to-know></app-good-to-know>
-      }
+    @if (apiData() && !hasSetting()) {
+      <app-good-to-know></app-good-to-know>
     }
   </div>
   </div>

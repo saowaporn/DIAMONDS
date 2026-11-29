@@ -1,3 +1,4 @@
+import { ProductAftercare } from '../../shared/product-aftercare';
 import { PriceRangeFilter } from '../../shared/price-range-filter';
 import { ClearFilters } from '../../shared/clear-filters';
 import { ProductSelectionHeading, ProductSelectionDetails } from '../../shared/product-selection-presentation';
@@ -24,7 +25,6 @@ import { JewelryFlowHeader } from '../../shared/jewelry-flow-header';
 import { GoodToKnow } from '../../shared/good-to-know/good-to-know';
 import { CartService } from '../../shared/cart.service';
 import { FavoriteService } from '../../shared/favorite.service';
-import { TRUST_BADGES } from '../../shared/trust-badges';
 import { SavedRingItem } from '../../shared/saved-ring-item';
 import { JEWELRY_CATEGORY_PHOTOS } from '../../shared/jewelry-navigation';
 export const JEWELRY_CATEGORIES = [
@@ -35,7 +35,7 @@ export const JEWELRY_CATEGORIES = [
     { id: 'earrings', source: 'Earrings', th: 'ต่างหู', en: 'Earrings' },
     { id: 'bracelets', source: 'Bracelets', th: 'สร้อยข้อมือ', en: 'Bracelets' },
 ];
-@Component({ selector: 'app-jewelry-catalog', standalone: true, host: { '(document:pointerdown)': 'closeCategoryOutside($event)' }, imports: [ClearFilters, PriceRangeFilter, ProductSelectionHeading, ProductSelectionDetails, CatalogSort, EditorialCover, RouterLink, TranslatePipe, JewelryFlowHeader, GoodToKnow, ProductGallery, RingSizeSelector, HintButton, ProductCardContent, ConsultModal], templateUrl: './jewelry-catalog.html', styleUrl: './jewelry-catalog.css' })
+@Component({ selector: 'app-jewelry-catalog', standalone: true, host: { '(document:pointerdown)': 'closeCategoryOutside($event)' }, imports: [ProductAftercare, ClearFilters, PriceRangeFilter, ProductSelectionHeading, ProductSelectionDetails, CatalogSort, EditorialCover, RouterLink, TranslatePipe, JewelryFlowHeader, GoodToKnow, ProductGallery, RingSizeSelector, HintButton, ProductCardContent, ConsultModal], templateUrl: './jewelry-catalog.html', styleUrl: './jewelry-catalog.css' })
 export class JewelryCatalog {
     private readonly categoryPicker = viewChild<ElementRef<HTMLDetailsElement>>('categoryPicker');
     closeCategoryOutside(event: Event): void {
@@ -66,7 +66,6 @@ export class JewelryCatalog {
         return variants ? JEWELRY_MATERIALS.filter(m => variants.some(v => v.material === m.value)) : JEWELRY_MATERIALS;
     }
     readonly colors = JEWELRY_COLORS;
-    readonly trustBadges = TRUST_BADGES;
     readonly ringSizes = RING_SIZES;
     readonly materialGuide = MATERIAL_GUIDE;
     readonly colorGuide = COLOR_GUIDE;

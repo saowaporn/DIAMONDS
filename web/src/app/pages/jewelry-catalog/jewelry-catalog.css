@@ -17,7 +17,7 @@
 @media(max-width:767px) {
   .jewelry-category-links { display:none; }
   .mobile-category-picker { display:block; position:relative; z-index:20; margin:0 0 24px; }
-  .mobile-category-picker summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px; padding:12px 16px; list-style:none; border:1px solid var(--boutique-line); border-radius:var(--tr-radius-md,6px); background:#fff; color:var(--boutique-red); cursor:pointer; }
+  .mobile-category-picker summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px; padding:12px 16px; list-style:none; border:1px solid var(--boutique-line); border-radius:var(--tr-radius-md,6px); background:var(--ui-control,#faf8f3); color:var(--boutique-red); cursor:pointer; }
   .mobile-category-picker summary::-webkit-details-marker { display:none; }
   .category-picker-label { display:block; margin-bottom:4px; color:var(--boutique-muted); font-size:11px; line-height:1.5; }
   .mobile-category-picker strong { font-size:15px; line-height:1.5; font-weight:500; }
@@ -26,7 +26,7 @@
   .mobile-category-picker[open] summary>i { transform:rotate(180deg); }
   .mobile-category-picker summary:focus-visible { outline:2px solid #b69a67; outline-offset:3px; }
   .mobile-category-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; position:absolute; top:calc(100% + 8px); inset-inline:0; padding:12px; border:1px solid var(--boutique-line); border-radius:var(--tr-radius-md,6px); background:var(--boutique-cream); box-shadow:0 12px 24px rgb(36 8 14 / 12%); }
-  .mobile-category-options a { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; min-height:48px; padding:12px; border:1px solid var(--boutique-line); border-radius:var(--tr-radius-md,6px); background:#fff; color:var(--boutique-red); font-size:13px; line-height:1.5; text-decoration:none; }
+  .mobile-category-options a { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; min-height:48px; padding:12px; border:1px solid var(--boutique-line); border-radius:var(--tr-radius-md,6px); background:var(--ui-control,#faf8f3); color:var(--boutique-red); font-size:13px; line-height:1.5; text-decoration:none; }
   .mobile-category-options .category-option-all { grid-column:1 / -1; }
   .mobile-category-options a.active { background:var(--boutique-red); border-color:var(--boutique-red); color:#ead5a3; }
   .mobile-category-options a:focus-visible { outline:2px solid #b69a67; outline-offset:2px; }

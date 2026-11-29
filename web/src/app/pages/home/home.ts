@@ -1,5 +1,6 @@
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { LanguageService } from '../../shared/i18n/language.service';
 import { RouterLink } from '@angular/router';
 import { JEWELRY_NAVIGATION, JEWELRY_CATEGORY_PHOTOS } from '../../shared/jewelry-navigation';
 
@@ -11,6 +12,13 @@ import { JEWELRY_NAVIGATION, JEWELRY_CATEGORY_PHOTOS } from '../../shared/jewelr
   styleUrl: './home.css',
 })
 export class Home {
+  private readonly language = inject(LanguageService);
+  readonly heroHeading = computed(() => {
+    const title = this.language.translate('Create Your Perfect Piece');
+    const word = this.language.language() === 'th' ? 'สมบูรณ์แบบ' : 'Perfect Piece';
+    const [before, after = ''] = word ? title.split(word) : [title];
+    return { before, word, after };
+  });
   readonly promises = [
     { title: 'A diamond choice you understand', text: 'Compare natural and lab-grown diamonds, understand the 4Cs, and choose what matters to you.', path: 'M3 8l4-5h10l4 5-9 13L3 8zm0 0h18M7 3l5 18 5-18' },
     { title: 'Your style, in every detail', text: 'Shape your piece through your choice of diamond, precious metal and setting, with guidance along the way.', path: 'M12 20h9M16 3a2.1 2.1 0 013 3L8 17l-4 1 1-4L16 3z' },
