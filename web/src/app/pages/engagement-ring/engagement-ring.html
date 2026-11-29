@@ -11,6 +11,10 @@
 
   <section id="product-list" class="product-list section">
     <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="diamond-origin-tabs" role="group" [attr.aria-label]="'Diamond origin' | translate">
+        <button type="button" [class.active]="diamondOrigin() === 'NATURAL'" [attr.aria-pressed]="diamondOrigin() === 'NATURAL'" (click)="selectDiamondOrigin('NATURAL')">{{ 'Natural diamonds' | translate }}</button>
+        <button type="button" [class.active]="diamondOrigin() === 'LAB_GROWN'" [attr.aria-pressed]="diamondOrigin() === 'LAB_GROWN'" (click)="selectDiamondOrigin('LAB_GROWN')">{{ 'Lab-grown diamonds' | translate }}</button>
+      </div>
       <div class="row my-3 g-3">
         @if (!simpleFilters) {
           <div class="col-12">

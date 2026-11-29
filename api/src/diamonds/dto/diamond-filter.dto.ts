@@ -18,6 +18,7 @@ export type DiscreteFilterInput = FilterValue | FilterValue[] | RangeOrDiscreteF
 export type RangeFilterInput = FilterValue | RangeOrDiscreteFilter;
 
 export interface DiamondFilters {
+  origin?: DiscreteFilterInput;
   shape?: DiscreteFilterInput;
   carat?: RangeFilterInput;
   price?: RangeFilterInput;

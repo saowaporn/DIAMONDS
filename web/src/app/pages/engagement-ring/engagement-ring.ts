@@ -105,6 +105,12 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   private activeRequestToken = 0;
 
   readonly shapeLocked = signal(false);
+  readonly diamondOrigin = signal<'NATURAL' | 'LAB_GROWN'>('NATURAL');
+  selectDiamondOrigin(origin: 'NATURAL' | 'LAB_GROWN'): void {
+    if (this.diamondOrigin() === origin) return;
+    this.diamondOrigin.set(origin);
+    this.applyCombinedFilter();
+  }
   readonly priceRange = signal<NumberRange>({min:PRICE_CONFIG.range[0],max:PRICE_CONFIG.range[1]});
   setPriceRange(range:NumberRange):void { this.priceRange.set(range); this.applyCombinedFilter(); }
   readonly simpleFilters = Boolean(inject(ActivatedRoute).snapshot.data['shapeLocked']);
@@ -617,9 +623,11 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   }
 
   private buildFilterRequestBody(): DiamondFilters {
-    if(this.filtersCleared)return {};
-    if (this.simpleFilters) return { carat: this.readNumberPair('carat', CARAT_CONFIG.range), price: this.priceRange() };
+    const origin: DiamondFilters = { origin: this.diamondOrigin() };
+    if(this.filtersCleared)return origin;
+    if (this.simpleFilters) return { ...origin, carat: this.readNumberPair('carat', CARAT_CONFIG.range), price: this.priceRange() };
     return {
+      ...origin,
       carat: this.readNumberPair('carat', CARAT_CONFIG.range),
       price: this.priceRange(),
       color: { values: this.getScaleValuesFromRange(DIAMOND_COLOR_SCALE, this.selectedColorRange) },
@@ -770,6 +778,6 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     }
     this.isInitializingFilters=false;this.filtersCleared=true;
     this.activeFilterAbortController=new AbortController();
-    void this.loadProductData({},this.activeFilterAbortController.signal);
+    void this.loadProductData({origin:this.diamondOrigin()},this.activeFilterAbortController.signal);
   }
 }

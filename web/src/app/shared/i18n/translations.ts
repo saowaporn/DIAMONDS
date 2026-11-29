@@ -1,5 +1,9 @@
 /** English source text -> Thai. Keep product IDs, filter values and customer input untranslated. */
 export const TH_TRANSLATIONS: Readonly<Record<string, string>> = {
+  "Diamond origin": "ประเภทเพชร",
+  "All diamonds": "เพชรทั้งหมด",
+  "Natural diamonds": "เพชรธรรมชาติ",
+  "Lab-grown diamonds": "เพชรแล็บ",
   "A promise, made personal.": "คำสัญญาที่มีความหมายในแบบของคุณ",
   "Choose your setting and diamond to create a ring that tells your story.": "เลือกตัวเรือนและเพชร เพื่อสร้างแหวนที่บอกเล่าเรื่องราวของคุณ",
   "Create your ring": "ออกแบบแหวนของคุณ",

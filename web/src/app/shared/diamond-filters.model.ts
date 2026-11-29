@@ -8,6 +8,7 @@ export interface ScaleValuesFilter {
 }
 
 export interface DiamondFilters {
+  origin?: 'NATURAL' | 'LAB_GROWN';
   carat?: NumberRange;
   price?: NumberRange;
   color?: ScaleValuesFilter;

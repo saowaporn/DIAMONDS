@@ -121,7 +121,7 @@ describe('Storefront refinements', () => {
     expect(root.querySelector('.footer-consultation h2')!.textContent).toBe('Consult a Jewelry Specialist');
   });
 
-  it('limits the engagement diamond step to carat and price without filtering other qualities', () => {
+  it('limits the engagement diamond step to origin, carat and price without filtering other qualities', () => {
     TestBed.inject(ActivatedRoute).snapshot.data = { shapeLocked: true };
     const fixture = TestBed.createComponent(EngagementRing);
     fixture.detectChanges();
@@ -131,6 +131,6 @@ describe('Storefront refinements', () => {
       expect(root.querySelector('app-price-range-filter input[type="number"]')).not.toBeNull();
     expect(root.querySelector('#advanced_filters, .cert-grid, .shape-option, #color_min_range')).toBeNull();
     const request = (fixture.componentInstance as any).buildFilterRequestBody();
-    expect(Object.keys(request).sort()).toEqual(['carat', 'price']);
+    expect(Object.keys(request).sort()).toEqual(['carat', 'origin', 'price']);
   });
 });
