@@ -1,5 +1,13 @@
 /** English source text -> Thai. Keep product IDs, filter values and customer input untranslated. */
 export const TH_TRANSLATIONS: Readonly<Record<string, string>> = {
+  "A promise, made personal.": "คำสัญญาที่มีความหมายในแบบของคุณ",
+  "Choose your setting and diamond to create a ring that tells your story.": "เลือกตัวเรือนและเพชร เพื่อสร้างแหวนที่บอกเล่าเรื่องราวของคุณ",
+  "Create your ring": "ออกแบบแหวนของคุณ",
+  "Find the diamond that speaks to you.": "ค้นพบเพชรที่สะท้อนความเป็นคุณ",
+  "Explore natural and lab-grown diamonds by shape, carat and the details that matter to you.": "เลือกชมเพชรธรรมชาติและเพชรแล็บ ตามรูปทรง กะรัต และรายละเอียดที่คุณให้ความสำคัญ",
+  "Explore diamonds": "เลือกชมเพชร",
+  "Solitaire engagement ring in an open wine-colored ring box": "แหวนหมั้นเพชรเม็ดเดี่ยวในกล่องแหวนสีไวน์",
+  "Brilliant loose diamonds on smooth wine-colored silk satin": "เม็ดเพชรเจียระไนบนผ้าไหมซาตินสีไวน์เนื้อเรียบ",
   "Clear filters": "ล้างตัวกรองทั้งหมด",
   "Quantity": "จำนวน",
   "Decrease quantity": "ลดจำนวน",

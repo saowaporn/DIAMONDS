@@ -14,14 +14,14 @@ describe('Brand navigation and policy tabs', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([{ path: 'faq', component: Destination }, { path: 'contact', component: Destination }, { path: 'jewelry', component: Destination }]),
+        provideRouter([{ path: 'faq', component: Destination }, { path: 'contact', component: Destination }, { path: 'jewelry', component: Destination }, { path: 'jewelry/engagement-ring', component: Destination }, { path: 'diamonds', component: Destination }, { path: 'custom-jewelry', component: Destination }]),
         { provide: VendorLibsService, useValue: { createSwiper: () => undefined, initMobileNavigation: () => undefined } },
         { provide: ProductSelectionService, useValue: { getSelectedProduct: () => null, getSelectedRing: () => ({}) } },
       ],
     });
   });
 
-  it('opens FAQ from the header and Contact Us from Custom Jewelry', async () => {
+  it('opens FAQ from the header and all three Home features with Custom last', async () => {
     const header = TestBed.createComponent(Header);
     header.detectChanges();
     const faq = header.nativeElement.querySelector('#navmenu a[href="/faq"]') as HTMLAnchorElement;
@@ -32,11 +32,16 @@ describe('Brand navigation and policy tabs', () => {
 
     const home = TestBed.createComponent(Home);
     home.detectChanges();
-    const links = home.nativeElement.querySelector('.custom-jewelry-links') as HTMLElement;
-    expect(links.querySelector('a[href="/about"]')).toBeNull();
-    (links.querySelector('a[href="/contact"]') as HTMLAnchorElement).click();
-    await home.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/contact');
+    const features = home.nativeElement.querySelectorAll('.home-feature') as NodeListOf<HTMLElement>;
+    expect(features.length).toBe(3);
+    for (const [index, path] of ['/jewelry/engagement-ring', '/diamonds', '/custom-jewelry'].entries()) {
+      expect(features[index].querySelectorAll('a').length).toBe(1);
+      const link = features[index].querySelector('a')!;
+      expect(link.getAttribute('href')).toBe(path);
+      link.click();
+      await home.whenStable();
+      expect(TestBed.inject(Router).url).toBe(path);
+    }
   });
 
   it('switches policy content by mouse and keyboard without Bootstrap JavaScript', () => {

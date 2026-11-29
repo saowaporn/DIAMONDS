@@ -31,7 +31,29 @@
       }
     </div></div>
   </section>
-  <section class="custom-jewelry" aria-labelledby="custom-jewelry-title">
+  <section class="custom-jewelry home-feature" aria-labelledby="engagement-feature-title">
+    <div class="container"><div class="custom-jewelry-panel">
+      <div class="custom-jewelry-image"><img src="/assets/editorial/home-engagement-box-v1.jpg" [alt]="'Solitaire engagement ring in an open wine-colored ring box' | translate" width="1448" height="1086" loading="lazy" decoding="async"></div>
+      <div class="custom-jewelry-copy">
+        <h2 id="engagement-feature-title">{{ 'Engagement Rings' | translate }}</h2>
+        <p class="custom-jewelry-intro">{{ 'A promise, made personal.' | translate }}</p>
+        <p class="custom-jewelry-description">{{ 'Choose your setting and diamond to create a ring that tells your story.' | translate }}</p>
+        <a routerLink="/jewelry/engagement-ring" class="custom-jewelry-button">{{ 'Create your ring' | translate }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div></div>
+  </section>
+  <section class="custom-jewelry home-feature home-feature-reverse" aria-labelledby="diamonds-feature-title">
+    <div class="container"><div class="custom-jewelry-panel">
+      <div class="custom-jewelry-image"><img src="/assets/editorial/home-diamonds-satin-v1.jpg" [alt]="'Brilliant loose diamonds on smooth wine-colored silk satin' | translate" width="1448" height="1086" loading="lazy" decoding="async"></div>
+      <div class="custom-jewelry-copy">
+        <h2 id="diamonds-feature-title">{{ 'Diamonds' | translate }}</h2>
+        <p class="custom-jewelry-intro">{{ 'Find the diamond that speaks to you.' | translate }}</p>
+        <p class="custom-jewelry-description">{{ 'Explore natural and lab-grown diamonds by shape, carat and the details that matter to you.' | translate }}</p>
+        <a routerLink="/diamonds" class="custom-jewelry-button">{{ 'Explore diamonds' | translate }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div></div>
+  </section>
+  <section class="custom-jewelry home-feature home-feature-last" aria-labelledby="custom-jewelry-title">
     <div class="container">
       <div class="custom-jewelry-panel">
         <div class="custom-jewelry-image">
@@ -44,10 +66,7 @@
           <p class="custom-jewelry-intro">{{ 'Jewelry that reflects your personal style and story.' | translate }}</p>
           <p class="custom-jewelry-description">{{ 'From your first idea to the choice of diamonds and precious metals, create a piece that feels uniquely yours with our team.' | translate }}</p>
           <a routerLink="/custom-jewelry" class="custom-jewelry-button">{{ 'Discover custom jewelry' | translate }}</a>
-          <nav class="custom-jewelry-links" [attr.aria-label]="'More about YANIGA' | translate">
-            <a routerLink="/contact">{{ 'Contact Us' | translate }}</a>
-            <a routerLink="/faq">{{ 'FAQs' | translate }}</a>
-          </nav>
+
         </div>
       </div>
     </div>
