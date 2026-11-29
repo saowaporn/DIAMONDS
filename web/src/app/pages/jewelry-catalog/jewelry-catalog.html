@@ -1,6 +1,6 @@
 <main class="main collection-page" [class.collection-detail]="isDetail()" [class.product-selection-page]="isDetail()" [class.product-summary-page]="isSummary()">
   @if (!isDetail()) {
-    <section appEditorialCover class="collection-masthead" [class.has-category-photo]="!!category()"
+    <section appEditorialCover class="collection-masthead" [class.collection-earrings]="category()?.id === 'earrings'" [class.has-category-photo]="!!category()"
       [kicker]="category() ? category()!.en.toUpperCase() : 'FINE JEWELRY'"
       [title]="category() ? (language.language() === 'th' ? category()!.th : category()!.en) : label('เครื่องประดับเพชร','Fine Jewelry')"
       [description]="label('ให้ประกายเพชรบอกเล่าเรื่องราวของคุณ ค้นพบเครื่องประดับในแบบที่เป็นคุณ','Let the diamond tell your story. Discover thoughtfully chosen pieces, made personal by you.')"

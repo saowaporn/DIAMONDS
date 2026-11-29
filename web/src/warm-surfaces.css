@@ -79,3 +79,12 @@ body .brand-button, body .tr-btn, body .custom-jewelry-button { border-radius:6p
   background:linear-gradient(90deg,#1c060a 0%,rgb(28 6 10 / 94%) 28%,rgb(28 6 10 / 79%) 52%,rgb(28 6 10 / 32%) 100%);
  }
 }
+
+/* Earring photography needs a longer feather through the hair, without a tinted panel edge. */
+@media(min-width:768px) {
+ .collection-masthead.collection-earrings .editorial-masthead-photo {
+  border:0; outline:0; box-shadow:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 5%,rgb(0 0 0 / 8%) 16%,rgb(0 0 0 / 30%) 28%,rgb(0 0 0 / 66%) 42%,#000 60%);
+  mask-image:linear-gradient(90deg,transparent 0%,transparent 5%,rgb(0 0 0 / 8%) 16%,rgb(0 0 0 / 30%) 28%,rgb(0 0 0 / 66%) 42%,#000 60%);
+ }
+}
