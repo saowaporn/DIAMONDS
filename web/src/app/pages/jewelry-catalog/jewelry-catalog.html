@@ -18,6 +18,18 @@
         <p class="tr-lede" role="alert">{{ catalogError() }}</p>
         <button type="button" class="tr-btn tr-btn-outline" (click)="loadCatalog()">{{ label('ลองอีกครั้ง','Try again') }}</button>
       } @else if (!isDetail()) {
+        <details #categoryPicker class="mobile-category-picker" (keydown.escape)="categoryPicker.open=false; categoryTrigger.focus()">
+          <summary #categoryTrigger>
+            <span><span class="category-picker-label">{{ label('หมวดหมู่เครื่องประดับ','Jewelry categories') }}</span><strong>{{ category() ? category()![language.language()] : label('เครื่องประดับทั้งหมด','All jewelry') }}</strong></span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <nav class="mobile-category-options" [attr.aria-label]="label('เลือกหมวดหมู่','Choose a category')">
+            <a class="category-option-all" routerLink="/jewelry" [queryParams]="{material:selectedMaterials().join(','),color:selectedColors().join(',')||null,minPrice:minPrice(),maxPrice:maxPrice()}" [class.active]="!category()" [attr.aria-current]="!category() ? 'page' : null" (click)="categoryPicker.open=false">{{ label('เครื่องประดับทั้งหมด','All jewelry') }} @if (!category()) { <i class="bi bi-check2" aria-hidden="true"></i> }</a>
+            @for (cat of categories; track cat.id) {
+              <a routerLink="/jewelry" [queryParams]="{category:cat.id,material:selectedMaterials().join(','),color:selectedColors().join(',')||null,minPrice:minPrice(),maxPrice:maxPrice()}" [class.active]="category()?.id===cat.id" [attr.aria-current]="category()?.id===cat.id ? 'page' : null" (click)="categoryPicker.open=false">{{ cat[language.language()] }} @if (category()?.id===cat.id) { <i class="bi bi-check2" aria-hidden="true"></i> }</a>
+            }
+          </nav>
+        </details>
         <nav class="jewelry-category-links" [attr.aria-label]="label('หมวดหมู่เครื่องประดับ','Jewelry categories')">
           <a routerLink="/jewelry" [queryParams]="{material:selectedMaterials().join(','),color:selectedColors().join(',')||null,minPrice:minPrice(),maxPrice:maxPrice()}" [class.active]="!category()">{{ 'All' | translate }}</a>
           @for (cat of categories; track cat.id) {
