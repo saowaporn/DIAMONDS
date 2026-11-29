@@ -101,3 +101,7 @@ html[lang=th] { --editorial-font: 'Noto Sans Thai', 'Playfair Display', serif; }
 }
 
 @media(max-width:575px) { #shape_filter .shape-option span { font-size:11px; line-height:1.5; } }
+
+.footer .footer-main .social-icons { justify-content:flex-start; }
+.footer .footer-main .footer-about { text-align:left; }
+.footer .footer-main .footer-contact .contact-item { justify-content:flex-start; text-align:left; }

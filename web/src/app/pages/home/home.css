@@ -21,7 +21,7 @@
 }
 
 .custom-jewelry {
-  padding: 32px 0 80px;
+  padding: 0 0 32px;
   background: var(--background-color);
 }
 
@@ -47,7 +47,7 @@
   .difference-heading { margin-bottom:36px; text-align:start; }
   .difference-heading h2::after { margin-inline:0; }
   .difference-grid { grid-template-columns:1fr; gap:0; }
-  .difference-item, .difference-item:first-child { border:0; padding:26px 0; border-top:1px solid rgb(212 182 121 / 25%); }
+  .difference-grid .difference-item { border:0; padding:26px 0; border-top:1px solid rgb(212 182 121 / 25%); }
   .difference-item svg { width:32px; height:32px; margin-bottom:16px; }
 }
 
@@ -63,14 +63,16 @@
 
 .custom-jewelry-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  background: var(--surface-color);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--boutique-cream);
   border: 1px solid var(--gold-color);
 }
 
 .custom-jewelry-image {
   position: relative;
-  min-height: 520px;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  align-self: center;
   overflow: hidden;
 }
 
@@ -86,14 +88,14 @@
 
 .custom-jewelry-copy {
   align-self: center;
-  padding: 56px clamp(32px, 5vw, 72px);
+  padding: 32px clamp(24px, 3vw, 48px);
 }
 
 .custom-jewelry-copy h2 {
   margin: 0 0 24px;
   color: var(--redwine-color);
   font-family: var(--heading-font);
-  font-size: clamp(36px, 4vw, 52px);
+  font-size: clamp(30px, 3vw, 44px);
   font-weight: 400;
   line-height: 1.2;
 }
@@ -161,13 +163,12 @@
 }
 
 @media (max-width: 991px) {
-  .custom-jewelry-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .custom-jewelry-image { min-height: 460px; }
-  .custom-jewelry-copy { padding: 40px 28px; }
+  .custom-jewelry-copy h2 { font-size:30px; }
+  .custom-jewelry-copy { padding:28px 24px; }
 }
 
 @media (max-width: 767px) {
-  .custom-jewelry { padding: 16px 0 48px; }
+  .custom-jewelry { padding:0 0 24px; }
   .custom-jewelry-panel { grid-template-columns: minmax(0, 1fr); }
   .custom-jewelry-image { min-height: 0; aspect-ratio: 4 / 3; }
   .custom-jewelry-image img { object-position: 50% center; }
@@ -179,4 +180,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .custom-jewelry-button { transition: none; }
+}
+
+.home-feature-last { padding-bottom:64px; }
+.custom-jewelry-button { gap:16px; }
+@media(min-width:768px) {
+  .home-feature-reverse .custom-jewelry-image { grid-column:2; grid-row:1; }
+  .home-feature-reverse .custom-jewelry-copy { grid-column:1; grid-row:1; }
 }
