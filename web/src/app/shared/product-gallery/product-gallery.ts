@@ -1,10 +1,11 @@
+import { SwipeGallery } from '../swipe-gallery';
 import { Component, ElementRef, computed, effect, input, output, signal, viewChild } from '@angular/core';
 import { TranslatePipe } from '../i18n/translate.pipe';
 
 export interface ProductGalleryImage { key: string; label: string; src: string }
 
 @Component({
-  selector: 'app-product-gallery', standalone: true, imports: [TranslatePipe],
+  selector: 'app-product-gallery', standalone: true, imports: [TranslatePipe, SwipeGallery],
   templateUrl: './product-gallery.html',
 })
 export class ProductGallery {

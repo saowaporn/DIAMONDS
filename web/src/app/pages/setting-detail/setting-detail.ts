@@ -1,3 +1,4 @@
+import { ProductAftercare } from '../../shared/product-aftercare';
 import { ProductSelectionHeading, ProductSelectionDetails } from '../../shared/product-selection-presentation';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { Component, computed, inject, signal } from '@angular/core';
@@ -41,7 +42,7 @@ function formatCircumferenceCm(size: string): string {
 @Component({
   selector: 'app-setting-detail',
   standalone: true,
-  imports: [ProductSelectionHeading, ProductSelectionDetails, TranslatePipe, RouterLink, HintButton, RingFlowHeader, ProductGallery, RingSizeSelector],
+  imports: [ProductAftercare, ProductSelectionHeading, ProductSelectionDetails, TranslatePipe, RouterLink, HintButton, RingFlowHeader, ProductGallery, RingSizeSelector],
   templateUrl: './setting-detail.html',
 })
 export class SettingDetail {

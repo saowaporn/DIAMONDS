@@ -1,0 +1,81 @@
+/* Warm paper and stone tones shared with the Knowledge pages. */
+:root {
+  --ui-panel: #eee8de;
+  --ui-control: #faf8f3;
+  --ui-hover: #f0e9dd;
+  --ui-selected: #e5dac8;
+  --ui-outline: #d2c5b1;
+  --surface-color: var(--ui-control);
+  --brand-paper: var(--ui-control);
+}
+.tr-theme {
+  --tr-surface: var(--boutique-cream);
+  --tr-surface-bright: var(--ui-control);
+  --tr-surface-container-lowest: var(--ui-control);
+  --tr-surface-container-low: var(--ui-panel);
+  --tr-surface-container: var(--ui-panel);
+  --tr-surface-container-high: #e8dfd0;
+  --tr-surface-container-highest: var(--ui-selected);
+  --tr-primary-container: var(--ui-selected);
+  --tr-outline-variant: var(--ui-outline);
+  --tr-shadow-card: 0 8px 24px rgb(58 42 24 / 4%);
+}
+main .filter-card,
+main .contact-2 .info-item,
+main .contact-2 .php-email-form { background: var(--ui-panel); box-shadow: 0 8px 24px rgb(58 42 24 / 4%); }
+main :is(.minmax-field input, .brand-field, .form-control, .form-select, .tr-input, .tr-select),
+main .contact-2 .php-email-form :is(input,textarea,select) { background-color: var(--ui-control); border-color: var(--ui-outline); color: var(--boutique-ink); }
+main .shape-option { background: var(--ui-control); border-color: var(--ui-outline); }
+main .shape-option.active { background: var(--ui-selected); border-color: var(--boutique-red); }
+main .cert-btn:not(.active) { background: var(--ui-control); border-color: var(--ui-outline); }
+main #more_detail_btn { background:var(--ui-control); border-color:var(--ui-outline); }
+main .tr-filter-tile:not(.active):hover,
+main .shape-option:not(.active):hover { background: var(--ui-hover); }
+.tr-hint-dialog, .tr-hint-dialog-fallback { background: var(--ui-control); }
+.consult-dialog :is(input,textarea) { background: var(--ui-control); }
+/* Cover photos fill the entire frame, so the gradient has no hard image edge. */
+.route-cover .editorial-masthead .ring-cover-photo { left:0; right:0; width:100%; }
+
+.diamond-results-toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 24px; }
+
+/* Keep the final shape row anchored to the same left edge on every screen. */
+.tr-theme .tr-filter-tile-grid--shape, #shape_filter.shape-selector {
+ display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; justify-content:start;
+}
+.tr-theme .tr-filter-tile-grid--shape .tr-filter-tile, #shape_filter .shape-option { min-width:0; width:100%; }
+@media(max-width:575px){
+ .tr-theme .tr-filter-tile-grid--shape, #shape_filter.shape-selector {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+
+/* One corner treatment for rectangular actions; circular icon controls retain their shape. */
+.brand-button, .tr-theme .tr-btn, .custom-jewelry-button,
+.contact-2 .php-email-form .brand-button,
+.tr-theme .tr-chip, .tr-theme .tr-filter-tile, #shape_filter .shape-option { border-radius:6px; }
+
+#top.top-with-background .hero-word { white-space:nowrap; }
+#top.top-with-background .top-cta .brand-button-hero {
+ border-radius:6px; background:var(--boutique-gold); border-color:var(--boutique-gold); color:var(--boutique-dark); min-height:48px;
+}
+#top.top-with-background .top-cta .brand-button-hero:hover { background:#dfc99f; border-color:#dfc99f; }
+#top.top-with-background .top-cta .hero-secondary { background:rgb(26 5 10 / 30%); border-color:rgb(199 176 139 / 60%); color:var(--boutique-cream); }
+#top.top-with-background .top-cta .hero-secondary:hover { background:rgb(199 176 139 / 14%); border-color:var(--boutique-gold); }
+
+#top .hero-word::after { display:none; }
+
+/* Brand action corners stay consistent across page-specific and vendor styles. */
+body .brand-button, body .tr-btn, body .custom-jewelry-button { border-radius:6px !important; }
+
+/* Keep deployed photo geometry; fade its boundary into the wine backdrop at every size. */
+.collection-masthead.has-category-photo .editorial-masthead-photo {
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0 / 28%) 10%,rgb(0 0 0 / 75%) 23%,#000 36%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0 / 28%) 10%,rgb(0 0 0 / 75%) 23%,#000 36%);
+}
+@media(max-width:767px) {
+ .collection-masthead.has-category-photo .editorial-masthead-photo {
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0 / 35%) 10%,#000 28%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0 / 35%) 10%,#000 28%);
+ }
+ .collection-masthead.has-category-photo::after {
+  background:linear-gradient(90deg,#1c060a 0%,rgb(28 6 10 / 94%) 28%,rgb(28 6 10 / 79%) 52%,rgb(28 6 10 / 32%) 100%);
+ }
+}

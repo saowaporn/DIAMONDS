@@ -1,3 +1,5 @@
+import { ProductAftercare } from '../../shared/product-aftercare';
+import { SwipeGallery } from '../../shared/swipe-gallery';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -16,7 +18,6 @@ import { SavedRingItem } from '../../shared/saved-ring-item';
 import { ConsultModal } from '../../shared/consult-modal/consult-modal';
 import { RingFlowHeader } from '../../shared/ring-flow-header/ring-flow-header';
 import { GoodToKnow } from '../../shared/good-to-know/good-to-know';
-import { TRUST_BADGES } from '../../shared/trust-badges';
 import { FlyTargetKey, FlyToTargetService } from '../../shared/fly-to-target.service';
 
 function parsePrice(value: unknown): number {
@@ -30,7 +31,7 @@ function parsePrice(value: unknown): number {
 @Component({
   selector: 'app-engagement-summary',
   standalone: true,
-  imports: [TranslatePipe, RouterLink, ConsultModal, RingFlowHeader, GoodToKnow],
+  imports: [ProductAftercare, SwipeGallery, TranslatePipe, RouterLink, ConsultModal, RingFlowHeader, GoodToKnow],
   templateUrl: './engagement-summary.html',
 })
 export class EngagementSummary {
@@ -64,7 +65,6 @@ export class EngagementSummary {
   }
 
   readonly angles = RING_IMAGE_ANGLES;
-  readonly trustBadges = TRUST_BADGES;
 
   readonly setting = () => this.settingValue;
   readonly diamond = () => this.diamondValue;

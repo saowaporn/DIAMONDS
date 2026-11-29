@@ -19,7 +19,10 @@ describe('Supplier diamond specification guides',()=>{
         const dialog=root.querySelector<HTMLDialogElement>('dialog')!;
         expect(dialog.open).toBeTrue();
         const labels=Array.from(dialog.querySelectorAll('dt'),x=>x.textContent?.trim());
-        for(const code of codes)expect(labels).toContain(code);
+        const expectedLabels = language === 'th' && topic === 'Comment'
+          ? ['กลุ่มมลทินลักษณะเมฆ (Cloud)', 'มลทินจุดเล็ก (Pinpoint)', 'กลุ่มมลทินเมฆ / มลทินจุดเล็ก']
+          : codes;
+        for(const label of expectedLabels)expect(labels).toContain(label);
         expect(dialog.textContent).not.toContain('This is a supplier-provided specification.');
         expect(dialog.querySelector('a')).toBeNull();
         expect(dialog.textContent).not.toMatch(/supplier|seller|Rapaport|ผู้ขาย|แหล่งอ้างอิง/i);

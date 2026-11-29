@@ -28,6 +28,18 @@ describe('Shared Engagement gallery behavior', () => {
     expect(page.active()?.src).toBe('/side.webp');
     expect(thumbnails[1].classList.contains('active')).toBeTrue();
   });
+  it('swipes both directions, ignores vertical scroll, short taps and cancelled gestures',()=>{
+    const fixture=gallery();const hero=fixture.nativeElement.querySelector('.tr-zoom') as HTMLElement;
+    const event=(type:string,x:number,y:number)=>hero.dispatchEvent(new PointerEvent(type,{pointerType:'touch',pointerId:1,isPrimary:true,clientX:x,clientY:y,bubbles:true}));
+    event('pointerdown',260,150);event('pointerup',100,155);fixture.detectChanges();
+    expect(fixture.componentInstance.active()?.key).toBe('side');
+    event('pointerdown',100,150);event('pointerup',260,150);fixture.detectChanges();
+    expect(fixture.componentInstance.active()?.key).toBe('front');
+    event('pointerdown',200,150);event('pointerup',180,330);
+    event('pointerdown',200,150);event('pointerup',185,150);
+    event('pointerdown',260,150);event('pointercancel',200,150);event('pointerup',80,150);
+    expect(fixture.componentInstance.active()?.key).toBe('front');
+  });
   it('follows the cursor, disables zoom within the 56px arrow zones and resets on mouse leave',()=>{
     const fixture=gallery();const page=fixture.componentInstance;
     const hero=fixture.nativeElement.querySelector('.tr-zoom') as HTMLElement;

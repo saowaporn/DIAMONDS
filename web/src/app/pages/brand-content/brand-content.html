@@ -39,14 +39,14 @@
     <section class="editorial-shell bespoke-intro" aria-labelledby="bespoke-intro-title">
       <div class="bespoke-intro-image"><img src="/assets/editorial/bespoke-design-v3.jpg" [alt]="language.language() === 'th' ? 'สร้อยเพชรและต่างหูบนแบบร่างเครื่องประดับสั่งทำ' : 'A diamond necklace and earring alongside their bespoke design sketches'" width="1448" height="1086" loading="eager"></div>
       <div class="bespoke-intro-copy">
-        <span class="editorial-kicker">MADE PERSONAL</span>
+        <span class="editorial-kicker">{{ 'MADE PERSONAL' | translate }}</span>
         <h2 id="bespoke-intro-title">{{ language.language() === 'th' ? 'เริ่มจากเรื่องราวของคุณ' : 'It begins with your story.' }}</h2>
         <p>{{ customIntro() }}</p>
         <a class="bespoke-text-link" routerLink="/custom-jewelry" fragment="bespoke-process">{{ language.language() === 'th' ? 'รู้จักขั้นตอนงานสั่งทำ' : 'Explore the bespoke process' }} <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
       </div>
     </section>
     <section class="editorial-shell bespoke-process-section" id="bespoke-process" aria-labelledby="bespoke-process-title">
-      <div class="bespoke-section-heading"><span class="editorial-kicker">THE BESPOKE JOURNEY</span>
+      <div class="bespoke-section-heading"><span class="editorial-kicker">{{ 'THE BESPOKE JOURNEY' | translate }}</span>
         <h2 id="bespoke-process-title">{{ language.language() === 'th' ? 'จากไอเดีย สู่ชิ้นงานที่เป็นคุณ' : 'From your first idea to the final piece.' }}</h2>
         <p>{{ language.language() === 'th' ? 'ร่วมเลือกทุกรายละเอียดกับทีมงานของเรา ตั้งแต่แบบร่างจนถึงวันรับเครื่องประดับ' : 'A considered process, guided by our team and shaped around you.' }}</p>
       </div>
@@ -57,7 +57,7 @@
       </ol>
     </section>
     <section class="bespoke-assurances" aria-labelledby="bespoke-care-title"><div class="editorial-shell bespoke-care-layout">
-      <div class="bespoke-section-heading"><span class="editorial-kicker">CONSIDERED IN EVERY DETAIL</span><h2 id="bespoke-care-title">{{ language.language() === 'th' ? 'ความใส่ใจ ที่อยู่ในทุกชิ้นงาน' : 'Personal service. Thoughtful craftsmanship.' }}</h2></div>
+      <div class="bespoke-section-heading"><span class="editorial-kicker">{{ 'CONSIDERED IN EVERY DETAIL' | translate }}</span><h2 id="bespoke-care-title">{{ language.language() === 'th' ? 'ความใส่ใจ ที่อยู่ในทุกชิ้นงาน' : 'Personal service. Thoughtful craftsmanship.' }}</h2></div>
       <div class="bespoke-quality-grid">@for (quality of customQualities(); track $index) {
         <div><i class="bi" [class]="'bi ' + quality.icon" aria-hidden="true"></i><h3>{{ quality.title }}</h3><p>{{ quality.text }}</p></div>
       }</div>

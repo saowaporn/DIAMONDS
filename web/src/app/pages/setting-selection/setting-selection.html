@@ -116,11 +116,7 @@
     <div>
         <div class="tr-results-bar">
           <div class="tr-results-count">{{ 'Showing' | translate }} {{ cards().length }} {{ 'Settings' | translate }}</div>
-          <select class="tr-sort-select" [value]="sortBy()" (change)="setSortBy($any($event.target).value)">
-            <option value="featured">{{ 'Sort By: Featured' | translate }}</option>
-            <option value="price-asc">{{ 'Price: Low to High' | translate }}</option>
-            <option value="price-desc">{{ 'Price: High to Low' | translate }}</option>
-          </select>
+          <app-catalog-sort [value]="sortBy()" (valueChange)="setSortBy($event)" />
         </div>
 
         @if (loading()) {

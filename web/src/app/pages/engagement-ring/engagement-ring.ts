@@ -1,4 +1,5 @@
 import { PriceRangeFilter } from '../../shared/price-range-filter';
+import { CatalogSort } from '../../shared/catalog-sort';
 import { ClearFilters } from '../../shared/clear-filters';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { AfterViewInit, Component, effect, ElementRef, inject, OnDestroy, signal } from '@angular/core';
@@ -68,7 +69,7 @@ function clampValue(value: number, min: number, max: number): number {
 @Component({
   selector: 'app-engagement-ring',
   standalone: true,
-  imports: [ClearFilters, PriceRangeFilter, TranslatePipe, RingFlowHeader, HintButton],
+  imports: [CatalogSort, ClearFilters, PriceRangeFilter, TranslatePipe, RingFlowHeader, HintButton],
   templateUrl: './engagement-ring.html',
 })
 export class EngagementRing implements AfterViewInit, OnDestroy {
@@ -88,6 +89,15 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   private filtersCleared=false;
 
   readonly diamondStatus = signal<'loading' | 'ready' | 'empty' | 'error'>('loading');
+  readonly sortBy = signal<'featured' | 'price-asc' | 'price-desc'>('featured');
+  setSortBy(value: string): void {
+    if (!['featured', 'price-asc', 'price-desc'].includes(value) || value === this.sortBy()) return;
+    this.sortBy.set(value as 'featured' | 'price-asc' | 'price-desc');
+    if (this.filterApplyTimer) clearTimeout(this.filterApplyTimer);
+    this.activeFilterAbortController?.abort();
+    this.activeFilterAbortController = new AbortController();
+    void this.loadProductData(this.buildFilterRequestBody(), this.activeFilterAbortController.signal);
+  }
   private filterApplyTimer: ReturnType<typeof setTimeout> | null = null;
   private activeFilterAbortController: AbortController | null = null;
   private isInitializingFilters = true;
@@ -288,6 +298,10 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
   }
 
   private async fetchDiamondPage(page: number, signal?: AbortSignal, requestToken = this.activeRequestToken): Promise<void> {
+    if (this.sortBy() !== 'featured') {
+      await this.fetchSortedDiamonds(signal, requestToken);
+      return;
+    }
     if (this.selectedShape === '*') {
       await this.fetchAllShapesRound(signal, requestToken);
       return;
@@ -309,6 +323,28 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     if (Array.isArray(response.data) && response.data.length) {
       this.filteredProducts = this.filteredProducts.concat(response.data);
     }
+  }
+
+  private async fetchSortedDiamonds(signal: AbortSignal | undefined, requestToken: number): Promise<void> {
+    const shapes = this.selectedShape === '*'
+      ? (this.selectedShapes.size ? [...this.selectedShapes] : RING_SETTING_SHAPES).map(shape => shape.toUpperCase())
+      : [this.getShapeRouteParam()];
+    const groups = await Promise.all(shapes.map(async shape => {
+      const rows: Record<string, unknown>[] = [];
+      let page = 1;
+      while (requestToken === this.activeRequestToken) {
+        const response = await this.diamondApi.fetchDiamondsByShape(shape, this.currentFilterRequestBody, { page, limit: API_PAGE_SIZE, signal });
+        rows.push(...response.data);
+        if (!response.hasNextPage) break;
+        page = response.page + 1;
+      }
+      return rows;
+    }));
+    if (requestToken !== this.activeRequestToken) return;
+    const direction = this.sortBy() === 'price-asc' ? 1 : -1;
+    this.filteredProducts = groups.flat().sort((a,b) => direction * (parsePriceNumber(a['price']) - parsePriceNumber(b['price'])));
+    this.backendTotalCount = this.filteredProducts.length;
+    this.backendHasNextPage = false;
   }
 
   /**
@@ -760,6 +796,7 @@ export class EngagementRing implements AfterViewInit, OnDestroy {
     }, 220);
   }
   clearFilters():void {
+    this.sortBy.set('featured');
     this.isInitializingFilters=true;
     if(this.filterApplyTimer)clearTimeout(this.filterApplyTimer);
     this.activeFilterAbortController?.abort();

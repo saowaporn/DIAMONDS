@@ -8,6 +8,25 @@ import { ProductSelectionService } from '../../shared/product-selection.service'
 import { VendorLibsService } from '../../shared/vendor-libs.service';
 
 describe('Choosing a diamond for an empty setting', () => {
+  it('sorts the entire filtered result, including later server pages, in both price directions', async () => {
+    api.fetchDiamondsByShape.and.callFake(async (_shape, _filters, options) => {
+      const page = options?.page || 1;
+      return { ...response([{ ...diamond, id: page === 1 ? 'expensive' : 'cheap', price: page === 1 ? 100000 : 5000 }]), total: 2, page, totalPages: 2, hasNextPage: page === 1, hasPrevPage: page > 1 };
+    });
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl('/jewelry/diamond-selection', EngagementRing);
+    await harness.fixture.whenStable(); harness.detectChanges();
+    const prices = () => Array.from(harness.routeNativeElement!.querySelectorAll('.product-price span'), element => Number(element.textContent!.replace(/[^0-9.]/g, '')));
+    page.setSortBy('price-asc');
+    await harness.fixture.whenStable(); harness.detectChanges();
+    expect(prices()).toEqual([5000,100000]);
+    page.setSortBy('price-desc');
+    await harness.fixture.whenStable(); harness.detectChanges();
+    expect(prices()).toEqual([100000,5000]);
+    expect(api.fetchDiamondsByShape.calls.mostRecent().args[1].origin).toBe('NATURAL');
+    page.clearFilters();
+    expect(page.sortBy()).toBe('featured');
+  });
   it('filters origin on both diamond pages, preserves the price and keeps the selected origin when clearing filters', async () => {
     api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
     const harness = await RouterTestingHarness.create();

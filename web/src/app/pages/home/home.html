@@ -4,17 +4,18 @@
     <div class="top-overlay"></div>
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-lg-6 content-col" data-aos="fade-right" data-aos-delay="100">
+        <div class="col-lg-9 content-col" data-aos="fade-right" data-aos-delay="100">
           <div class="content top-content-white">
             <span class="editorial-kicker">YANIGA · FINE JEWELRY</span>
-            <h1>{{ 'Create Your Perfect Piece' | translate }}</h1>
+            <h1>{{ heroHeading().before }}<span class="hero-word">{{ heroHeading().word }}</span>{{ heroHeading().after }}</h1>
             <p>{{ 'Fine diamonds. Jewelry made personal.' | translate }}</p>
             <div class="top-cta">
               <a routerLink="/jewelry" class="brand-button brand-button-hero">{{ 'Explore Jewelry' | translate }}</a>
+              <a routerLink="/custom-jewelry" class="brand-button brand-button-hero hero-secondary">{{ 'Custom Jewelry' | translate }}</a>
             </div>
           </div>
         </div>
-        <div class="col-lg-6 image-col" data-aos="fade-left" data-aos-delay="200"></div>
+        <div class="col-lg-3 image-col" data-aos="fade-left" data-aos-delay="200"></div>
       </div>
     </div>
   </section>
@@ -33,12 +34,12 @@
   </section>
   <section class="custom-jewelry home-feature home-feature-mobile" aria-labelledby="engagement-feature-title">
     <div class="container"><div class="custom-jewelry-panel">
-      <div class="custom-jewelry-image"><img src="/assets/editorial/home-engagement-box-v1.jpg" [alt]="'Solitaire engagement ring in an open wine-colored ring box' | translate" width="1448" height="1086" loading="lazy" decoding="async"></div>
+      <div class="custom-jewelry-image"><img src="/assets/editorial/home-engagement-box-v2.jpg" [alt]="'Solitaire engagement ring in an open wine-colored ring box' | translate" width="1448" height="1086" loading="lazy" decoding="async"></div>
       <div class="custom-jewelry-copy">
         <h2 id="engagement-feature-title">{{ 'Engagement Rings' | translate }}</h2>
-        <p class="custom-jewelry-intro">{{ 'A promise, made personal.' | translate }}</p>
-        <p class="custom-jewelry-description">{{ 'Choose your setting and diamond to create a ring that tells your story.' | translate }}</p>
-        <a routerLink="/jewelry/engagement-ring" class="custom-jewelry-button">{{ 'Create your ring' | translate }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <p class="custom-jewelry-intro">{{ 'A promise of love, made personal.' | translate }}</p>
+        <p class="custom-jewelry-description">{{ 'Choose your setting, diamond and precious metal to create an engagement ring that tells your story, with meaning in every detail.' | translate }}</p>
+        <a routerLink="/jewelry/engagement-ring" class="custom-jewelry-button">{{ 'Create your ring' | translate }}</a>
       </div>
     </div></div>
   </section>
@@ -47,9 +48,9 @@
       <div class="custom-jewelry-image"><img src="/assets/editorial/home-diamonds-satin-v1.jpg" [alt]="'Brilliant loose diamonds on smooth wine-colored silk satin' | translate" width="1448" height="1086" loading="lazy" decoding="async"></div>
       <div class="custom-jewelry-copy">
         <h2 id="diamonds-feature-title">{{ 'Diamonds' | translate }}</h2>
-        <p class="custom-jewelry-intro">{{ 'Find the diamond that speaks to you.' | translate }}</p>
-        <p class="custom-jewelry-description">{{ 'Explore natural and lab-grown diamonds by shape, carat and the details that matter to you.' | translate }}</p>
-        <a routerLink="/diamonds" class="custom-jewelry-button">{{ 'Explore diamonds' | translate }} <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <p class="custom-jewelry-intro">{{ 'Beautiful brilliance begins with the right diamond.' | translate }}</p>
+        <p class="custom-jewelry-description">{{ 'Explore natural and lab-grown diamonds. Compare shape, carat and the 4Cs to find the right balance of beauty and quality.' | translate }}</p>
+        <a routerLink="/diamonds" class="custom-jewelry-button">{{ 'Explore diamonds' | translate }}</a>
       </div>
     </div></div>
   </section>
