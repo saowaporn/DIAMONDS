@@ -5,6 +5,7 @@ import { DiamondRow } from './diamond-data.service';
 import { DiamondFilters, RangeFilterInput, DiscreteFilterInput } from './dto/diamond-filter.dto';
 
 interface NormalizedDiamond {
+  origin: string;
   shape: string;
   carat: number | null;
   price: number | null;
@@ -27,6 +28,7 @@ export class DiamondFilterService {
       const normalized = this.normalizeDiamondForFiltering(row);
 
       return (
+        this.matchesDiscreteFilter(normalized.origin, filters.origin) &&
         this.matchesDiscreteFilter(normalized.shape, filters.shape) &&
         this.matchesRangeFilter(normalized.carat, filters.carat) &&
         this.matchesRangeFilter(normalized.price, filters.price) &&
@@ -50,6 +52,7 @@ export class DiamondFilterService {
   private normalizeDiamondForFiltering(row: DiamondRow): NormalizedDiamond {
     return {
       ...row,
+      origin: this.normalizeOrigin(row.origin),
       shape: normalizeText(row.shape),
       carat: parseNumberOrNull(row.carat),
       price: parseNumberOrNull(row.price),
@@ -64,6 +67,13 @@ export class DiamondFilterService {
       depth: parseNumberOrNull(row.td),
       lengthWidthRatio: parseNumberOrNull(row['l/w ratio']),
     };
+  }
+
+  private normalizeOrigin(value: unknown): string {
+    const token = normalizeText(value).replace(/[\s_-]+/g, '');
+    if (['LAB', 'LABGROWN', 'LABGROWNDIAMOND', 'SYNTHETIC', 'CVD', 'HPHT'].includes(token)) return 'LAB_GROWN';
+    if (['NATURAL', 'NATURALDIAMOND'].includes(token)) return 'NATURAL';
+    return token;
   }
 
   private resolveScaleValue(value: unknown, scaleKey: string): number | null {

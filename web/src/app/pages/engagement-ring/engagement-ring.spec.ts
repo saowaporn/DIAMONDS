@@ -8,6 +8,29 @@ import { ProductSelectionService } from '../../shared/product-selection.service'
 import { VendorLibsService } from '../../shared/vendor-libs.service';
 
 describe('Choosing a diamond for an empty setting', () => {
+  it('filters origin on both diamond pages, preserves the price and keeps the selected origin when clearing filters', async () => {
+    api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
+    const harness = await RouterTestingHarness.create();
+    for (const route of ['/diamonds', '/jewelry/diamond-selection']) {
+      const page = await harness.navigateByUrl(route, EngagementRing);
+      await harness.fixture.whenStable(); harness.detectChanges();
+      expect(harness.routeNativeElement!.querySelectorAll('.diamond-origin-tabs button').length).toBe(2);
+      page.setPriceRange({ min: 10000, max: 50000 });
+      harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('.diamond-origin-tabs button')[1].click();
+      await new Promise(resolve => setTimeout(resolve, 300));
+      await harness.fixture.whenStable(); harness.detectChanges();
+      expect(api.fetchDiamondsByShape.calls.mostRecent().args[1].origin).toBe('LAB_GROWN');
+      expect(api.fetchDiamondsByShape.calls.mostRecent().args[1].price).toEqual({ min: 10000, max: 50000 });
+      harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('.diamond-origin-tabs button')[0].click();
+      await new Promise(resolve => setTimeout(resolve, 300));
+      await harness.fixture.whenStable(); harness.detectChanges();
+      expect(api.fetchDiamondsByShape.calls.mostRecent().args[1].origin).toBe('NATURAL');
+      page.clearFilters();
+      await harness.fixture.whenStable(); harness.detectChanges();
+      expect(page.diamondOrigin()).toBe('NATURAL');
+      expect(api.fetchDiamondsByShape.calls.mostRecent().args[1].origin).toBe('NATURAL');
+    }
+  });
   it('clears every range and requests all diamonds compatible with the selected setting',async()=>{
     api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
     const harness=await RouterTestingHarness.create();
@@ -16,7 +39,7 @@ describe('Choosing a diamond for an empty setting', () => {
     page.setPriceRange({min:10000,max:20000});
     page.clearFilters();await harness.fixture.whenStable();harness.detectChanges();
     const last=api.fetchDiamondsByShape.calls.mostRecent().args;
-    expect(last[0]).toBe('ROUND');expect(last[1]).toEqual({});
+    expect(last[0]).toBe('ROUND');expect(last[1]).toEqual({origin:'NATURAL'});
     expect(page.priceRange()).toEqual({min:0,max:2000000});
     expect(harness.routeNativeElement!.querySelector<HTMLInputElement>('#carat_min')!.value).toBe('0.00');
     expect(page.diamondStatus()).toBe('ready');
@@ -54,7 +77,7 @@ describe('Choosing a diamond for an empty setting', () => {
     page.clearFilters();await harness.fixture.whenStable();harness.detectChanges();
     expect(root.querySelectorAll('.cert-btn[aria-pressed="true"]').length).toBe(1);
     expect(root.querySelector('.cert-btn.active')?.getAttribute('data-value')).toBe('ANY');
-    expect(api.fetchDiamondsByShape.calls.mostRecent().args[1]).toEqual({});
+    expect(api.fetchDiamondsByShape.calls.mostRecent().args[1]).toEqual({origin:'NATURAL'});
   });
   it('loads the setting shape using only carat and price, with no previously chosen diamond',async()=>{
     api.fetchDiamondsByShape.and.resolveTo(response([diamond]));
@@ -62,7 +85,7 @@ describe('Choosing a diamond for an empty setting', () => {
     const page=await harness.navigateByUrl('/jewelry/diamond-selection',EngagementRing);
     await harness.fixture.whenStable();harness.detectChanges();
     expect(api.fetchDiamondsByShape.calls.first().args[0]).toBe('ROUND');
-    expect(api.fetchDiamondsByShape.calls.first().args[1]).toEqual({carat:{min:0,max:12},price:{min:0,max:2000000}});
+    expect(api.fetchDiamondsByShape.calls.first().args[1]).toEqual({origin:'NATURAL',carat:{min:0,max:12},price:{min:0,max:2000000}});
     expect(page.diamondStatus()).toBe('ready');
     expect(harness.routeNativeElement?.querySelectorAll('.product-item').length).toBe(1);
     expect(harness.routeNativeElement?.querySelector('.isotope-container')).toBeNull();
