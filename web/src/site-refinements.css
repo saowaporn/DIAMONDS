@@ -54,9 +54,9 @@ html[lang=th] { --editorial-font: 'Noto Sans Thai', 'Playfair Display', serif; }
   .jewelry-flow .tr-flow-header { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:575px) {
-  .tr-theme .tr-filter-tile-grid--shape { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-  .tr-theme .tr-filter-tile-grid--shape .tr-filter-tile { min-width:0; width:100%; padding:8px 4px; font-size:11px; line-height:1.5; }
-  .tr-theme .tr-filter-tile-grid--shape .tr-filter-tile img { width:36px; height:36px; }
+  .tr-theme .tr-filter-tile-grid--shape, #shape_filter.shape-selector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .tr-theme .tr-filter-tile-grid--shape .tr-filter-tile, #shape_filter .shape-option { min-width:0; width:100%; padding:8px 4px; font-size:11px; line-height:1.5; }
+  .tr-theme .tr-filter-tile-grid--shape .tr-filter-tile img, #shape_filter .shape-option img { width:36px; height:36px; }
   .tr-theme .tr-flow-step-meta { display:none; }
   .tr-theme .tr-flow-step-title { font-size:12px; }
   .footer .footer-consultation-actions { max-width:none; }
@@ -99,3 +99,5 @@ html[lang=th] { --editorial-font: 'Noto Sans Thai', 'Playfair Display', serif; }
   .input-currency-prefix { position:static; display:block; margin-bottom:6px; }
   .input-currency-wrapper input[type=number] { padding-inline:10px; }
 }
+
+@media(max-width:575px) { #shape_filter .shape-option span { font-size:11px; line-height:1.5; } }
