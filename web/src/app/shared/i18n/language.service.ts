@@ -13,7 +13,7 @@ export const LANGUAGE_STORAGE_KEY = 'yaniga.language';
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly selectedLanguage = signal<Language>('th');
+  private readonly selectedLanguage = signal<Language>('en');
   readonly language = this.selectedLanguage.asReadonly();
 
   constructor() {

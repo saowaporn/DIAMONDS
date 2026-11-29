@@ -31,14 +31,14 @@ describe('Thai / English language switching', () => {
 
   afterEach(() => localStorage.removeItem(LANGUAGE_STORAGE_KEY));
 
-  it('renders Thai by default and switches existing text, placeholders and help without recreating the page', () => {
+  it('renders English by default and switches existing text, placeholders and help without recreating the page', () => {
     const fixture = TestBed.createComponent(LanguageHarness);
     fixture.detectChanges();
     const element: HTMLElement = fixture.nativeElement;
     const service = fixture.componentInstance.language;
-    expect(element.querySelector('h1')?.textContent).toBe('สร้างแหวนที่สมบูรณ์แบบสำหรับคุณ');
-    expect(element.querySelector('input')?.placeholder).toBe('ชื่อของคุณ');
-    expect(element.querySelector('h4')?.textContent).toBe('คู่มือขนาดแหวน');
+    expect(element.querySelector('h1')?.textContent).toBe('Create Your Perfect Ring');
+    expect(element.querySelector('input')?.placeholder).toBe('Your Name');
+    expect(element.querySelector('h4')?.textContent).toBe('Ring Size Guide');
     expect(element.querySelector('p')?.textContent).toBe('12500');
 
     service.setLanguage('en');
@@ -50,6 +50,9 @@ describe('Thai / English language switching', () => {
 
     service.setLanguage('th');
     fixture.detectChanges();
+    expect(element.querySelector('h1')?.textContent).toBe('สร้างแหวนที่สมบูรณ์แบบสำหรับคุณ');
+    expect(element.querySelector('input')?.placeholder).toBe('ชื่อของคุณ');
+    expect(element.querySelector('h4')?.textContent).toBe('คู่มือขนาดแหวน');
     expect(element.querySelector('option')?.textContent).toBe('ทรงกลม');
     expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('th');
   });
@@ -71,23 +74,23 @@ describe('Thai / English language switching', () => {
   });
 
   it('persists a selection and restores it after rendering a new application instance', () => {
-    TestBed.inject(LanguageService).setLanguage('en');
-    expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en');
+    TestBed.inject(LanguageService).setLanguage('th');
+    expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('th');
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({ imports: [LanguageHarness] });
-    expect(TestBed.inject(LanguageService).language()).toBe('th');
+    expect(TestBed.inject(LanguageService).language()).toBe('en');
     const fixture = TestBed.createComponent(LanguageHarness);
     fixture.detectChanges();
     fixture.detectChanges();
-    expect(fixture.componentInstance.language.language()).toBe('en');
-    expect(fixture.nativeElement.querySelector('h1').textContent).toBe('Create Your Perfect Ring');
+    expect(fixture.componentInstance.language.language()).toBe('th');
+    expect(fixture.nativeElement.querySelector('h1').textContent).toBe('สร้างแหวนที่สมบูรณ์แบบสำหรับคุณ');
   });
 
   it('ignores invalid saved preferences', () => {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, 'xx');
     const fixture = TestBed.createComponent(LanguageHarness);
     fixture.detectChanges();
-    expect(fixture.componentInstance.language.language()).toBe('th');
+    expect(fixture.componentInstance.language.language()).toBe('en');
   });
 
   it('can switch languages even when browser storage is blocked', () => {
@@ -102,6 +105,7 @@ describe('Thai / English language switching', () => {
 
   it('supports unknown text, uppercase API grades and parameterized result counts', () => {
     const service = TestBed.inject(LanguageService);
+    service.setLanguage('th');
     expect(service.translate('New collection')).toBe('New collection');
     expect(service.translate('constructor')).toBe('constructor');
     expect(service.translate('EXCELLENT')).toBe('ยอดเยี่ยม');
