@@ -3,7 +3,7 @@ import { ClearFilters } from '../../shared/clear-filters';
 import { ProductSelectionHeading, ProductSelectionDetails } from '../../shared/product-selection-presentation';
 import { EditorialCover } from '../../shared/editorial-cover';
 import { CatalogSort } from '../../shared/catalog-sort';
-import { Component, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { DOCUMENT, Location } from '@angular/common';
 import { productDescription } from '../../shared/product-description';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
@@ -35,8 +35,13 @@ export const JEWELRY_CATEGORIES = [
     { id: 'earrings', source: 'Earrings', th: 'ต่างหู', en: 'Earrings' },
     { id: 'bracelets', source: 'Bracelets', th: 'สร้อยข้อมือ', en: 'Bracelets' },
 ];
-@Component({ selector: 'app-jewelry-catalog', standalone: true, imports: [ClearFilters, PriceRangeFilter, ProductSelectionHeading, ProductSelectionDetails, CatalogSort, EditorialCover, RouterLink, TranslatePipe, JewelryFlowHeader, GoodToKnow, ProductGallery, RingSizeSelector, HintButton, ProductCardContent, ConsultModal], templateUrl: './jewelry-catalog.html', styleUrl: './jewelry-catalog.css' })
+@Component({ selector: 'app-jewelry-catalog', standalone: true, host: { '(document:pointerdown)': 'closeCategoryOutside($event)' }, imports: [ClearFilters, PriceRangeFilter, ProductSelectionHeading, ProductSelectionDetails, CatalogSort, EditorialCover, RouterLink, TranslatePipe, JewelryFlowHeader, GoodToKnow, ProductGallery, RingSizeSelector, HintButton, ProductCardContent, ConsultModal], templateUrl: './jewelry-catalog.html', styleUrl: './jewelry-catalog.css' })
 export class JewelryCatalog {
+    private readonly categoryPicker = viewChild<ElementRef<HTMLDetailsElement>>('categoryPicker');
+    closeCategoryOutside(event: Event): void {
+        const picker = this.categoryPicker()?.nativeElement;
+        if (picker?.open && !picker.contains(event.target as Node)) picker.open = false;
+    }
     private readonly document = inject(DOCUMENT);
     readonly productDetails = computed(() => productDescription(this.product()?.descriptionHtml ?? '',this.document));
     readonly language = inject(LanguageService);
