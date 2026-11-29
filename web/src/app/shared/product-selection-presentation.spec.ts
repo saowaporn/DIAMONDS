@@ -42,7 +42,7 @@ describe('Consistent product selection presentation', () => {
   });
 
   for (const language of ['en','th'] as const) {
-    it(`shows the same heading, price, static details and back pattern on every detail page in ${language}`,async()=>{
+    it(`shows consistent headings, prices and navigation with details only where needed on every detail page in ${language}`,async()=>{
       const harness=await RouterTestingHarness.create();
       TestBed.inject(LanguageService).setLanguage(language);
       for (const path of ['/jewelry/setting-detail','/jewelry/diamond-detail','/jewelry/design/earrings']) {
@@ -56,13 +56,19 @@ describe('Consistent product selection presentation', () => {
         expect(intro.querySelector('h1')?.textContent?.trim()).toBeTruthy();
         expect(getComputedStyle(intro.querySelector('h1')!).fontFamily).toContain('Bellefair');
         expect(intro.querySelector('.jewel-price')?.textContent).toMatch(/\d/);
-        expect(intro.compareDocumentPosition(details)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-        expect(details.querySelector('h2')?.textContent).toBe(language==='th'?'รายละเอียดสินค้า':'The finer details');
-        expect(details.tagName).toBe('SECTION');
+        const options=info.querySelector('.jewel-options');
+        if(path.includes('setting-detail')) {
+          expect(details).toBeNull();
+          expect(options).not.toBeNull();
+          expect(intro.compareDocumentPosition(options!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        } else {
+          expect(intro.compareDocumentPosition(details)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+          expect(details.querySelector('h2')?.textContent).toBe(language==='th'?'รายละเอียดสินค้า':'The finer details');
+          expect(details.tagName).toBe('SECTION');
+          if(options) expect(details.compareDocumentPosition(options)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        }
         expect(info.querySelector('.jewel-primary')).not.toBeNull();
         expect(info.querySelector('a.jewel-back')).not.toBeNull();
-        const options=info.querySelector('.jewel-options');
-        if(options) expect(details.compareDocumentPosition(options)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(!!info.querySelector('app-ring-size-selector')).toBe(path.includes('setting-detail'));
       }
     });
